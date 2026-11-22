@@ -1,0 +1,98 @@
+{
+  "note": {
+    "zh": "以下内容仅为科普性介绍，不构成任何投资、理财或操作建议，也不承诺任何收益。虚拟货币交易在中国大陆属于非法金融活动，不受法律保护，请务必遵守所在地法律法规并自行承担全部风险。",
+    "en": "The following is for general educational purposes only. It is not investment, financial or trading advice and promises no returns. Virtual currency trading is restricted or illegal in many jurisdictions, including mainland China, and is not protected by law. Know and follow the rules where you live; you bear all risk yourself."
+  },
+  "hero": {
+    "zh": {
+      "title": "泰达币（USDT）搬砖：原理、成本与风险科普",
+      "desc": "「搬砖」指在多个平台之间利用同一资产的短期价差低买高卖赚差价。听起来简单，但扣掉手续费、提币费、滑点和到账时间后，利润往往很薄，甚至亏损。这里只讲清原理与风险，不做收益承诺。"
+    },
+    "en": {
+      "title": "USDT Arbitrage: How It Works, Costs and Risks",
+      "desc": "\"Arbitrage\" means buying low and selling high on the same asset across platforms to capture short-lived price gaps. It sounds simple, but after fees, withdrawal costs, slippage and transfer delays, margins are thin or negative. This page explains the mechanics and risks only — no return promises."
+    }
+  },
+  "steps": [
+    {
+      "icon": "1",
+      "title": { "zh": "认识价差", "en": "Understand the gap" },
+      "desc": { "zh": "同一时刻，USDT 在不同平台、不同法币渠道的报价可能不同，这个差额就是所谓「搬砖空间」。", "en": "At the same moment, USDT can be priced differently across exchanges and fiat channels. That gap is the so-called \"arbitrage room\"." }
+    },
+    {
+      "icon": "2",
+      "title": { "zh": "算清全部成本", "en": "Count every cost" },
+      "desc": { "zh": "把买卖手续费、提币网络费、汇率差、滑点和到账时间都算进去，价差常常所剩无几。", "en": "Factor in trading fees, network withdrawal fees, FX spread, slippage and transfer time — the gap often disappears." }
+    },
+    {
+      "icon": "3",
+      "title": { "zh": "小额验证", "en": "Test with a small amount" },
+      "desc": { "zh": "若仍想了解流程，先用极小金额验证真实成交价与到账速度，切勿一开始就投入大额资金。", "en": "If you still want to learn the flow, verify real fill prices and transfer speed with a tiny amount before ever considering more." }
+    },
+    {
+      "icon": "4",
+      "title": { "zh": "控制风险", "en": "Control risk" },
+      "desc": { "zh": "价差随时会消失，行情会剧烈波动。不借贷、不加杠杆、不满仓单一平台，是基本底线。", "en": "Gaps vanish and markets swing. No borrowing, no leverage, no all-in on one platform — these are the bare minimum." }
+    },
+    {
+      "icon": "5",
+      "title": { "zh": "合规优先", "en": "Compliance first" },
+      "desc": { "zh": "先弄清所在地对虚拟货币交易的规定。在明令禁止的地区，任何所谓「项目」都不应参与。", "en": "First check local rules on virtual currency. Where it is prohibited, no \"project\" is worth joining." }
+    }
+  ],
+  "plays": {
+    "head": [
+      { "zh": "常见玩法", "en": "Common approach" },
+      { "zh": "基本思路", "en": "Basic idea" },
+      { "zh": "主要风险", "en": "Main risks" }
+    ],
+    "rows": [
+      [
+        { "zh": "跨平台价差", "en": "Cross-exchange gap" },
+        { "zh": "在 A 平台低价买入，在 B 平台高价卖出。", "en": "Buy cheap on exchange A, sell higher on exchange B." },
+        { "zh": "到账慢导致价差消失、提币限额、平台跑路。", "en": "Gap closes during transfer, withdrawal limits, platform exit scams." }
+      ],
+      [
+        { "zh": "法币出金差价", "en": "Fiat cash-out gap" },
+        { "zh": "不同出金渠道对 USDT 的法币报价存在差异。", "en": "Different cash-out channels quote different fiat prices for USDT." },
+        { "zh": "银行卡被冻结、收到黑钱、遭遇诈骗。", "en": "Frozen bank accounts, tainted funds, outright fraud." }
+      ],
+      [
+        { "zh": "程序化搬砖", "en": "Bot-based arbitrage" },
+        { "zh": "用软件自动盯盘、自动下单。", "en": "Software watches prices and places orders automatically." },
+        { "zh": "程序故障、API 密钥被盗、行情插针造成亏损。", "en": "Bugs, stolen API keys, wick-induced losses." }
+      ],
+      [
+        { "zh": "活动 / 拉新套利", "en": "Promo / referral " },
+        { "zh": "利用平台活动奖励或邀请返利获利。", "en": "Profit from platform bonuses or referral rebates." },
+        { "zh": "条件苛刻、提现受阻，甚至演变为拉人头的庞氏结构。", "en": "Harsh conditions, blocked withdrawals, even Ponzi-style referral schemes." }
+      ]
+    ]
+  },
+  "risks": [
+    { "zh": "监管风险：中国大陆明确虚拟货币相关业务活动属非法金融活动，参与交易不受法律保护。", "en": "Regulation: mainland China treats virtual-currency business as illegal financial activity; trading is not legally protected." },
+    { "zh": "资金安全：平台跑路、被盗、账户或银行卡被冻结的情况并不少见。", "en": "Fund safety: exchange collapses, hacks and frozen accounts/bank cards are common." },
+    { "zh": "市场风险：价差瞬间消失、剧烈波动与「插针」都可能让盈利变亏损。", "en": "Market risk: gaps close instantly; volatility and sudden wicks can turn profit into loss." },
+    { "zh": "诈骗风险：假冒平台、收费「搬砖教程」、杀猪盘层出不穷。", "en": "Scams: fake platforms, paid \"arbitrage courses\" and long-con schemes are rampant." },
+    { "zh": "成本风险：手续费、提币费、滑点与汇率差会悄悄吞掉几乎全部利润。", "en": "Cost risk: fees, withdrawal charges, slippage and FX spread quietly eat almost all margin." },
+    { "zh": "税务与合规：相关收益可能涉及申报义务，请咨询专业人士。", "en": "Tax & compliance: gains may carry reporting obligations; consult a professional." }
+  ],
+  "faq": [
+    {
+      "q": { "zh": "USDT 搬砖稳赚不赔吗？", "en": "Is USDT arbitrage risk-free profit?" },
+      "a": { "zh": "不是。价差扣除各项成本后常常所剩无几，还可能亏损。任何宣称「稳赚」「保本」「月入过万」的说法都不可信。", "en": "No. After costs the gap is often negligible or negative. Any claim of \"guaranteed\", \"capital-protected\" or huge monthly income is not credible." }
+    },
+    {
+      "q": { "zh": "在国内做 USDT 搬砖合法吗？", "en": "Is USDT arbitrage legal in China?" },
+      "a": { "zh": "中国大陆对虚拟货币交易采取严格监管，相关业务活动属非法金融活动，参与交易不受法律保护。请务必了解并遵守所在地法规。", "en": "Mainland China strictly regulates virtual-currency trading and treats related business as illegal financial activity; participants are not legally protected. Know and follow local rules." }
+    },
+    {
+      "q": { "zh": "需要多少本金？", "en": "How much capital does it need?" },
+      "a": { "zh": "本站不提供任何资金建议。搬砖对资金效率与到账速度要求高，小额往往不划算，但加大本金等于放大风险，切勿借贷参与。", "en": "We give no capital advice. Efficiency and speed matter, so small amounts rarely pay — but more capital only amplifies risk. Never borrow to try it." }
+    },
+    {
+      "q": { "zh": "网上卖的「搬砖软件 / 教程」靠谱吗？", "en": "Are the \"arbitrage bots / courses\" sold online legit?" },
+      "a": { "zh": "绝大多数不靠谱。常见套路是收培训费、卖失效软件、诱导到黑平台。请勿付费购买，也不要向陌生人透露账户信息。", "en": "Most are not. Common tricks include training fees, dead software and steering users to shady platforms. Do not pay, and never share account details with strangers." }
+    }
+  ]
+}

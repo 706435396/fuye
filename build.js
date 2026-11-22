@@ -24,6 +24,7 @@ const posts = JSON.parse(fs.readFileSync(path.join(DATA, 'posts.json'), 'utf8'))
 const platforms = JSON.parse(fs.readFileSync(path.join(DATA, 'platforms.json'), 'utf8'));
 const scams = JSON.parse(fs.readFileSync(path.join(DATA, 'scams.json'), 'utf8'));
 const blogColumns = JSON.parse(fs.readFileSync(path.join(DATA, 'blog-columns.json'), 'utf8'));
+const usdt = JSON.parse(fs.readFileSync(path.join(DATA, 'usdt.json'), 'utf8'));
 
 const S = site.site;
 const BASE = S.url.replace(/\/$/, '');
@@ -36,6 +37,7 @@ function assetHash(rel) {
   } catch (e) { return 'dev'; }
 }
 const CSS_HASH = assetHash('css/style.css');
+const USDT_CSS_HASH = assetHash('css/usdt.css');
 const JS_HASH = assetHash('js/main.js');
 
 /* ---------- 工具函数 ---------- */
@@ -260,7 +262,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
   const topNav = [
     { href: '/', zh: '首页', en: 'Home', cls: 'c-blue' },
     ...site.nav.map(n => ({ href: n.href, zh: n.label, en: n.labelEn,
-      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : 'c-orange' }))
+      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : n.href === '/usdt.html' ? 'c-teal' : 'c-orange' }))
   ];
   const navHtml = topNav.map(n =>
     `<a href="${link(n.href, lang, prefix)}" class="top-link ${n.cls}${canonicalHref === n.href ? ' active' : ''}">${lang === 'en' ? n.en : n.zh}</a>`
@@ -297,6 +299,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
 <link rel="stylesheet" href="${prefix}assets/css/style.css?v=${CSS_HASH}">
+<link rel="stylesheet" href="${prefix}assets/css/usdt.css?v=${USDT_CSS_HASH}">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
@@ -437,6 +440,7 @@ function siteTabs(lang, prefix, current, firstHref, homePanels) {
   const defs = [
     { key: 'home', zh: '最新文章', en: 'Latest', href: '/' },
     { key: 'platforms', zh: '靠谱赚钱', en: 'Legit Earnings', href: '/platforms.html' },
+    { key: 'usdt', zh: '泰达币搬砖', en: 'USDT Arbitrage', href: '/usdt.html' },
     { key: 'submit', zh: '投稿平台', en: 'Submit', href: '/submit.html' }
   ];
   return `<nav class="portal-tabs"${homePanels ? ' id="homeTabs"' : ''}>${defs.map(d => {
@@ -541,6 +545,34 @@ function portalSubmitRows(lang, prefix) {
     <div class="portal-submit-mail">${L('邮箱', 'Email')}: <a href="mailto:${esc(mail)}">${esc(mail)}</a></div>`;
 }
 
+// 泰达币搬砖板块：要点紧凑行（原理/算成本/小额验证/控风险/合规）
+function portalUsdtRows(lang, prefix) {
+  const L = (zh, en) => lang === 'en' ? en : zh;
+  const href = link('/usdt.html', lang, prefix);
+  const hero = `<div class="portal-submit-hero ps-usdt">
+      <div class="psh-icon">₮</div>
+      <div class="psh-text">
+        <h2>${esc(L(usdt.hero.zh.title, usdt.hero.en.title))}</h2>
+        <p>${esc(L(usdt.hero.zh.desc, usdt.hero.en.desc))}</p>
+      </div>
+      <a href="${href}" class="btn btn-primary">${L('查看完整科普', 'Read the full guide')} →</a>
+    </div>`;
+  const steps = usdt.steps.map(s => `<article class="portal-row portal-row-step">
+      <div class="pr-step-no">${esc(s.icon)}</div>
+      <div class="pr-body">
+        <div class="pr-title"><h3>${esc(L(s.title.zh, s.title.en))}</h3></div>
+        <p class="pr-excerpt">${esc(L(s.desc.zh, s.desc.en))}</p>
+      </div>
+    </article>`).join('');
+  return `${hero}
+    <div class="portal-group-title">${L('搬砖基本流程', 'How arbitrage works')}</div>
+    ${steps}
+    <div class="notice-box notice-warn" style="margin-top:14px">
+      <strong>${L('风险提示', 'Risk warning')}</strong>
+      <p>${esc(L(usdt.note.zh, usdt.note.en))}</p>
+    </div>`;
+}
+
 // 门户框架：横幅 + 红Tab + 两栏（左侧内容 + 右侧栏）
 function portalShell({ banner, tabs, main, lang, prefix, mainClass, mainId }) {
   const cls = `portal-main${mainClass ? ' ' + mainClass : ''}`;
@@ -562,7 +594,7 @@ function buildHome(lang) {
   const prefix = lang === 'en' ? '../' : '';
   const L = (zh, en) => lang === 'en' ? en : zh;
 
-  // 切换面板（与"最新文章"同款紧凑列表风格）：最新文章 / 靠谱赚钱 / 投稿平台
+  // 切换面板（与"最新文章"同款紧凑列表风格）：最新文章 / 靠谱赚钱 / 泰达币搬砖 / 投稿平台
   const panels = `
   <div class="portal-panel is-active" data-panel="home">
     ${portalRowsHtml(sortedPosts().slice(0, 12), lang, prefix, { firstTop: true })}
@@ -571,6 +603,9 @@ function buildHome(lang) {
   <div class="portal-panel" data-panel="platforms" hidden>
     ${portalPlatformRows(lang, prefix)}
     <div class="panel-more"><a href="${link('/platforms.html', lang, prefix)}">${L('进入靠谱赚钱', 'Explore legit earnings')} →</a></div>
+  </div>
+  <div class="portal-panel" data-panel="usdt" hidden>
+    ${portalUsdtRows(lang, prefix)}
   </div>
   <div class="portal-panel" data-panel="submit" hidden>
     ${portalSubmitRows(lang, prefix)}
@@ -809,6 +844,59 @@ function buildPlatformsIndex(lang) {
     lang, title: lang === 'en' ? 'Legit Earnings' : '靠谱赚钱',
     description: lang === 'en' ? 'A vetted directory of side hustle platforms with withdrawal thresholds, settlement methods, pros and real downsides.' : '靠谱赚钱：分类整理问卷、接单、内容分成、分销等正规副业平台，写清提现门槛与真实坑点。',
     keywords: '副业平台,问卷平台,接单平台,平台提现,surveys,affiliate', canonicalHref: '/platforms.html', prefix, body
+  });
+}
+
+// 泰达币搬砖专题页 /usdt.html
+function buildUsdt(lang) {
+  const prefix = lang === 'en' ? '../' : '';
+  const L = (zh, en) => lang === 'en' ? en : zh;
+
+  const stepsHtml = usdt.steps.map(s => `<article class="usdt-step">
+      <div class="us-step-no">${esc(s.icon)}</div>
+      <div><h3>${esc(L(s.title.zh, s.title.en))}</h3><p>${esc(L(s.desc.zh, s.desc.en))}</p></div>
+    </article>`).join('');
+
+  const headHtml = usdt.plays.head.map(h => `<th>${esc(L(h.zh, h.en))}</th>`).join('');
+  const rowsHtml = usdt.plays.rows.map(r =>
+    `<tr>${r.map(c => `<td>${esc(L(c.zh, c.en))}</td>`).join('')}</tr>`
+  ).join('');
+
+  const risksHtml = usdt.risks.map(r => `<li>${esc(L(r.zh, r.en))}</li>`).join('');
+
+  const faqHtml = usdt.faq.map(f => `<div class="usdt-faq">
+      <h3>${esc(L(f.q.zh, f.q.en))}</h3>
+      <p>${esc(L(f.a.zh, f.a.en))}</p>
+    </div>`).join('');
+
+  const main = `<div class="portal-content usdt-page">
+  <div class="page-hero page-hero-sm">
+    <div class="page-icon">₮</div>
+    <h1>${esc(L(usdt.hero.zh.title, usdt.hero.en.title))}</h1>
+    <p>${esc(L(usdt.hero.zh.desc, usdt.hero.en.desc))}</p>
+  </div>
+  <div class="notice-box notice-warn">
+    <strong>${L('先看风险提示', 'Read the risk warning first')}</strong>
+    <p>${esc(L(usdt.note.zh, usdt.note.en))}</p>
+  </div>
+  <h2 class="usdt-h2">${L('搬砖基本流程', 'How arbitrage works')}</h2>
+  <div class="usdt-steps">${stepsHtml}</div>
+  <h2 class="usdt-h2">${L('常见玩法与风险', 'Common approaches and their risks')}</h2>
+  <div class="table-wrap"><table><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>
+  <h2 class="usdt-h2">${L('主要风险清单', 'Key risks')}</h2>
+  <ul class="usdt-risks">${risksHtml}</ul>
+  <h2 class="usdt-h2">${L('常见问题', 'FAQ')}</h2>
+  <div class="usdt-faqs">${faqHtml}</div>
+</div>`;
+
+  const body = portalShell({
+    banner: `₮ ${L('泰达币搬砖', 'USDT Arbitrage')}`, tabs: siteTabs(lang, prefix, 'usdt'), main, lang, prefix
+  });
+  return layout({
+    lang, title: L('泰达币搬砖', 'USDT Arbitrage'),
+    description: L(usdt.hero.zh.desc, usdt.hero.en.desc),
+    keywords: '泰达币,USDT,搬砖,套利,虚拟货币风险,USDT arbitrage,crypto risk',
+    canonicalHref: '/usdt.html', prefix, body
   });
 }
 
@@ -1078,6 +1166,7 @@ function buildSitemap() {
     add('/', lang, '1.0', 'daily');
     add('/all.html', lang, '0.8', 'daily');
     add('/platforms.html', lang, '0.9', 'weekly');
+    add('/usdt.html', lang, '0.7', 'monthly');
     add('/scams.html', lang, '0.9', 'daily');
     add('/blog.html', lang, '0.8', 'weekly');
     add('/submit.html', lang, '0.5', 'monthly');
@@ -1194,6 +1283,7 @@ function main() {
   writeFile('index.html', buildHome('zh'));
   writeFile('all.html', buildAll('zh'));
   writeFile('platforms.html', buildPlatformsIndex('zh'));
+  writeFile('usdt.html', buildUsdt('zh'));
   writeFile('scams.html', buildScamsIndex('zh'));
   writeFile('blog.html', buildBlogIndex('zh'));
   writeFile('submit.html', buildSubmit('zh'));
@@ -1211,6 +1301,7 @@ function main() {
   writeFile('en/index.html', buildHome('en'));
   writeFile('en/all.html', buildAll('en'));
   writeFile('en/platforms.html', buildPlatformsIndex('en'));
+  writeFile('en/usdt.html', buildUsdt('en'));
   writeFile('en/scams.html', buildScamsIndex('en'));
   writeFile('en/blog.html', buildBlogIndex('en'));
   writeFile('en/submit.html', buildSubmit('en'));

@@ -24,6 +24,7 @@
   },
   "nav": [
     { "label": "靠谱赚钱", "labelEn": "Legit Earnings", "href": "/platforms.html" },
+    { "label": "泰达币搬砖", "labelEn": "USDT Arbitrage", "href": "/usdt.html" },
     { "label": "投稿", "labelEn": "Submit", "href": "/submit.html" }
   ]
 }

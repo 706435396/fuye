@@ -1,0 +1,19 @@
+/* ===== 泰达币搬砖专题页 / 首页面板样式 ===== */
+.ps-usdt { background: linear-gradient(120deg,#ecfdf5,#f0fdfa); }
+html[data-theme="dark"] .ps-usdt { background: linear-gradient(120deg,#132a26,#112a2f); }
+.ps-usdt .psh-icon { color: #0d9488; font-weight: 800; }
+
+.usdt-page .usdt-h2 { font-size: 1.2rem; margin: 26px 0 12px; padding-left: 10px; border-left: 3px solid #0d9488; }
+.usdt-steps { display: grid; gap: 10px; }
+.usdt-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+.us-step-no { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg,#0d9488,#14b8a6); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.usdt-step h3 { font-size: .98rem; margin: 2px 0 5px; }
+.usdt-step p { font-size: .86rem; color: var(--text-2); margin: 0; line-height: 1.65; }
+
+.usdt-page .table-wrap { overflow-x: auto; }
+.usdt-risks { margin: 0; padding-left: 20px; }
+.usdt-risks li { margin: 8px 0; line-height: 1.7; color: var(--text-2); font-size: .9rem; }
+.usdt-faqs { display: grid; gap: 12px; }
+.usdt-faq { padding: 14px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+.usdt-faq h3 { font-size: .96rem; margin: 0 0 6px; }
+.usdt-faq p { font-size: .88rem; color: var(--text-2); margin: 0; line-height: 1.7; }

@@ -634,6 +634,7 @@ code { background: var(--bg-soft); padding: 2px 8px; border-radius: 6px; font-si
 .top-link.c-purple { color: #8358e8; }
 .top-link.c-red { color: #e5484d; }
 .top-link.c-orange { color: #ef8b16; }
+.top-link.c-teal { color: #0d9488; }
 .topbar-right { display: flex; align-items: center; gap: 14px; }
 .top-login { font-size: .82rem; color: var(--text-3); }
 .theme-switch { width: 38px; height: 20px; border-radius: 20px; border: none; cursor: pointer; padding: 0; position: relative; background: linear-gradient(90deg, #3aa0ff, #22b573); transition: background .2s; }
