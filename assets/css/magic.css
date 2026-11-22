@@ -1,0 +1,17 @@
+/* ===== 魔法工具专题页 / 首页面板样式 ===== */
+.ps-magic { background: linear-gradient(120deg,#faf5ff,#fdf2f8); }
+html[data-theme="dark"] .ps-magic { background: linear-gradient(120deg,#2a1f38,#331f2e); }
+.ps-magic .psh-icon { color: #a855f7; }
+
+.magic-cat { margin: 26px 0 0; }
+.magic-cat-title { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; margin: 0 0 6px; }
+.mct-icon { font-size: 1.3rem; }
+.magic-cat-desc { font-size: .88rem; color: var(--text-3); margin: 0 0 12px; line-height: 1.6; }
+.magic-tools { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 10px; }
+.magic-tool { padding: 14px 15px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+.mt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.mt-head h3 { font-size: .96rem; margin: 0; }
+.mt-type { font-size: .72rem; color: #a855f7; background: rgba(168,85,247,.1); padding: 2px 7px; border-radius: 10px; }
+html[data-theme="dark"] .mt-type { color: #d8b4fe; }
+.mt-spec { font-size: .78rem; color: var(--text-3); margin-bottom: 6px; }
+.mt-note { font-size: .82rem; color: var(--text-2); margin: 0; line-height: 1.65; }

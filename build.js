@@ -25,6 +25,7 @@ const platforms = JSON.parse(fs.readFileSync(path.join(DATA, 'platforms.json'), 
 const scams = JSON.parse(fs.readFileSync(path.join(DATA, 'scams.json'), 'utf8'));
 const blogColumns = JSON.parse(fs.readFileSync(path.join(DATA, 'blog-columns.json'), 'utf8'));
 const usdt = JSON.parse(fs.readFileSync(path.join(DATA, 'usdt.json'), 'utf8'));
+const magic = JSON.parse(fs.readFileSync(path.join(DATA, 'magic.json'), 'utf8'));
 
 const S = site.site;
 const BASE = S.url.replace(/\/$/, '');
@@ -38,6 +39,7 @@ function assetHash(rel) {
 }
 const CSS_HASH = assetHash('css/style.css');
 const USDT_CSS_HASH = assetHash('css/usdt.css');
+const MAGIC_CSS_HASH = assetHash('css/magic.css');
 const JS_HASH = assetHash('js/main.js');
 
 /* ---------- 工具函数 ---------- */
@@ -262,7 +264,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
   const topNav = [
     { href: '/', zh: '首页', en: 'Home', cls: 'c-blue' },
     ...site.nav.map(n => ({ href: n.href, zh: n.label, en: n.labelEn,
-      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : n.href === '/usdt.html' ? 'c-teal' : 'c-orange' }))
+      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : n.href === '/usdt.html' ? 'c-teal' : n.href === '/magic.html' ? 'c-magenta' : 'c-orange' }))
   ];
   const navHtml = topNav.map(n =>
     `<a href="${link(n.href, lang, prefix)}" class="top-link ${n.cls}${canonicalHref === n.href ? ' active' : ''}">${lang === 'en' ? n.en : n.zh}</a>`
@@ -300,6 +302,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
 <link rel="stylesheet" href="${prefix}assets/css/style.css?v=${CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/usdt.css?v=${USDT_CSS_HASH}">
+<link rel="stylesheet" href="${prefix}assets/css/magic.css?v=${MAGIC_CSS_HASH}">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
@@ -441,6 +444,7 @@ function siteTabs(lang, prefix, current, firstHref, homePanels) {
     { key: 'home', zh: '最新文章', en: 'Latest', href: '/' },
     { key: 'platforms', zh: '靠谱赚钱', en: 'Legit Earnings', href: '/platforms.html' },
     { key: 'usdt', zh: '泰达币搬砖', en: 'USDT Arbitrage', href: '/usdt.html' },
+    { key: 'magic', zh: '魔法工具', en: 'Magic Tools', href: '/magic.html' },
     { key: 'submit', zh: '投稿平台', en: 'Submit', href: '/submit.html' }
   ];
   return `<nav class="portal-tabs"${homePanels ? ' id="homeTabs"' : ''}>${defs.map(d => {
@@ -573,6 +577,36 @@ function portalUsdtRows(lang, prefix) {
     </div>`;
 }
 
+// 魔法工具板块：工具分类紧凑行（每个分类展示代表工具 + 用途）
+function portalMagicRows(lang, prefix) {
+  const L = (zh, en) => lang === 'en' ? en : zh;
+  const href = link('/magic.html', lang, prefix);
+  const hero = `<div class="portal-submit-hero ps-magic">
+      <div class="psh-icon">🪄</div>
+      <div class="psh-text">
+        <h2>${esc(L(magic.hero.zh.title, magic.hero.en.title))}</h2>
+        <p>${esc(L(magic.hero.zh.desc, magic.hero.en.desc))}</p>
+      </div>
+      <a href="${href}" class="btn btn-primary">${L('查看完整工具箱', 'Open the toolkit')} →</a>
+    </div>`;
+  let groups = '';
+  magic.categories.forEach((cat, ci) => {
+    const tools = cat.tools.slice(0, 2).map(t => `<article class="portal-row portal-row-step">
+        <div class="pr-step-no" style="background:linear-gradient(135deg,#a855f7,#ec4899)">${esc(cat.icon)}</div>
+        <div class="pr-body">
+          <div class="pr-title"><span class="pr-tag" style="background:#a855f7">${esc(L(t.type.zh, t.type.en))}</span><h3>${esc(t.name)}</h3></div>
+          <p class="pr-excerpt">${esc(L(t.note.zh, t.note.en))}</p>
+        </div>
+      </article>`).join('');
+    groups += `<div class="portal-group-title"><span class="pgt-icon">${cat.icon}</span>${esc(L(cat.name.zh, cat.name.en))}<a class="pgt-more" href="${href}">${L('更多', 'More')} →</a></div>${tools}`;
+  });
+  return `${hero}${groups}
+    <div class="notice-box notice-warn" style="margin-top:14px">
+      <strong>${L('使用提醒', 'A note')}</strong>
+      <p>${esc(L(magic.note.zh, magic.note.en))}</p>
+    </div>`;
+}
+
 // 门户框架：横幅 + 红Tab + 两栏（左侧内容 + 右侧栏）
 function portalShell({ banner, tabs, main, lang, prefix, mainClass, mainId }) {
   const cls = `portal-main${mainClass ? ' ' + mainClass : ''}`;
@@ -594,7 +628,7 @@ function buildHome(lang) {
   const prefix = lang === 'en' ? '../' : '';
   const L = (zh, en) => lang === 'en' ? en : zh;
 
-  // 切换面板（与"最新文章"同款紧凑列表风格）：最新文章 / 靠谱赚钱 / 泰达币搬砖 / 投稿平台
+  // 切换面板（与"最新文章"同款紧凑列表风格）：最新文章 / 靠谱赚钱 / 泰达币搬砖 / 魔法工具 / 投稿平台
   const panels = `
   <div class="portal-panel is-active" data-panel="home">
     ${portalRowsHtml(sortedPosts().slice(0, 12), lang, prefix, { firstTop: true })}
@@ -606,6 +640,9 @@ function buildHome(lang) {
   </div>
   <div class="portal-panel" data-panel="usdt" hidden>
     ${portalUsdtRows(lang, prefix)}
+  </div>
+  <div class="portal-panel" data-panel="magic" hidden>
+    ${portalMagicRows(lang, prefix)}
   </div>
   <div class="portal-panel" data-panel="submit" hidden>
     ${portalSubmitRows(lang, prefix)}
@@ -900,6 +937,58 @@ function buildUsdt(lang) {
   });
 }
 
+// 魔法工具专题页 /magic.html
+function buildMagic(lang) {
+  const prefix = lang === 'en' ? '../' : '';
+  const L = (zh, en) => lang === 'en' ? en : zh;
+
+  const catsHtml = magic.categories.map(cat => {
+    const tools = cat.tools.map(t => `<article class="magic-tool">
+        <div class="mt-head"><h3>${esc(t.name)}</h3><span class="mt-type">${esc(L(t.type.zh, t.type.en))}</span></div>
+        <div class="mt-spec"><span>💲 ${esc(L(t.cost.zh, t.cost.en))}</span></div>
+        <p class="mt-note">${esc(L(t.note.zh, t.note.en))}</p>
+      </article>`).join('');
+    return `<section class="magic-cat">
+      <h2 class="magic-cat-title"><span class="mct-icon">${cat.icon}</span>${esc(L(cat.name.zh, cat.name.en))}</h2>
+      <p class="magic-cat-desc">${esc(L(cat.desc.zh, cat.desc.en))}</p>
+      <div class="magic-tools">${tools}</div>
+    </section>`;
+  }).join('');
+
+  const principlesHtml = magic.principles.map(p => `<li>${esc(L(p.zh, p.en))}</li>`).join('');
+  const faqHtml = magic.faq.map(f => `<div class="usdt-faq">
+      <h3>${esc(L(f.q.zh, f.q.en))}</h3>
+      <p>${esc(L(f.a.zh, f.a.en))}</p>
+    </div>`).join('');
+
+  const main = `<div class="portal-content magic-page">
+  <div class="page-hero page-hero-sm">
+    <div class="page-icon">🪄</div>
+    <h1>${esc(L(magic.hero.zh.title, magic.hero.en.title))}</h1>
+    <p>${esc(L(magic.hero.zh.desc, magic.hero.en.desc))}</p>
+  </div>
+  <div class="notice-box notice-warn">
+    <strong>${L('先看使用提醒', 'Read this first')}</strong>
+    <p>${esc(L(magic.note.zh, magic.note.en))}</p>
+  </div>
+  ${catsHtml}
+  <h2 class="usdt-h2">${L('选用原则', 'How to choose')}</h2>
+  <ul class="usdt-risks">${principlesHtml}</ul>
+  <h2 class="usdt-h2">${L('常见问题', 'FAQ')}</h2>
+  <div class="usdt-faqs">${faqHtml}</div>
+</div>`;
+
+  const body = portalShell({
+    banner: `🪄 ${L('魔法工具', 'Magic Tools')}`, tabs: siteTabs(lang, prefix, 'magic'), main, lang, prefix
+  });
+  return layout({
+    lang, title: L('魔法工具', 'Magic Tools'),
+    description: L(magic.hero.zh.desc, magic.hero.en.desc),
+    keywords: '魔法工具,副业工具,AI工具,效率工具,AI writing tools,productivity tools,side hustle tools',
+    canonicalHref: '/magic.html', prefix, body
+  });
+}
+
 // 平台分类页 /platform/{id}.html
 function buildPlatformCategory(c, lang) {
   const prefix = lang === 'en' ? '../../' : '../';
@@ -1167,6 +1256,7 @@ function buildSitemap() {
     add('/all.html', lang, '0.8', 'daily');
     add('/platforms.html', lang, '0.9', 'weekly');
     add('/usdt.html', lang, '0.7', 'monthly');
+    add('/magic.html', lang, '0.7', 'monthly');
     add('/scams.html', lang, '0.9', 'daily');
     add('/blog.html', lang, '0.8', 'weekly');
     add('/submit.html', lang, '0.5', 'monthly');
@@ -1284,6 +1374,7 @@ function main() {
   writeFile('all.html', buildAll('zh'));
   writeFile('platforms.html', buildPlatformsIndex('zh'));
   writeFile('usdt.html', buildUsdt('zh'));
+  writeFile('magic.html', buildMagic('zh'));
   writeFile('scams.html', buildScamsIndex('zh'));
   writeFile('blog.html', buildBlogIndex('zh'));
   writeFile('submit.html', buildSubmit('zh'));
@@ -1302,6 +1393,7 @@ function main() {
   writeFile('en/all.html', buildAll('en'));
   writeFile('en/platforms.html', buildPlatformsIndex('en'));
   writeFile('en/usdt.html', buildUsdt('en'));
+  writeFile('en/magic.html', buildMagic('en'));
   writeFile('en/scams.html', buildScamsIndex('en'));
   writeFile('en/blog.html', buildBlogIndex('en'));
   writeFile('en/submit.html', buildSubmit('en'));

@@ -1,0 +1,93 @@
+{
+  "note": {
+    "zh": "以下工具仅为效率科普与信息整理，不构成推荐或背书，也不保证任何收益。工具只是杠杆，真正决定结果的是你的选题、执行与坚持。价格、功能与政策随时变化，请以官网最新信息为准；付费前先用免费额度验证是否适合自己。",
+    "en": "The tools below are for general information only, not endorsements, and promise no results. Tools are only a lever — your topic, execution and consistency decide the outcome. Prices, features and policies change; always check the official site. Try the free tier before paying."
+  },
+  "hero": {
+    "zh": {
+      "title": "副业魔法工具箱：让效率翻倍的利器",
+      "desc": "\"魔法工具\"指的是能大幅提升副业效率的软件：AI 写作、绘图、自动化、SEO 调研与协作工具。用对了事半功倍，用错了既费钱又费时。这里按用途分类盘点，讲清能做什么、常见收费方式和注意事项，不夸大、不承诺收益。"
+    },
+    "en": {
+      "title": "Side Hustle Magic Toolkit: Tools That Multiply Your Efficiency",
+      "desc": "\"Magic tools\" are software that greatly boosts side-hustle productivity: AI writing, image generation, automation, SEO research and collaboration. Used well they save time; used poorly they waste money. Here they are grouped by purpose, with what they do, typical pricing and cautions — no hype, no return promises."
+    }
+  },
+  "categories": [
+    {
+      "icon": "✍️",
+      "name": { "zh": "AI 写作与文案", "en": "AI Writing & Copy" },
+      "desc": { "zh": "辅助起草、改写、润色与多语言翻译，适合做内容副业的人提速。", "en": "Help draft, rewrite, polish and translate — useful for speeding up content side hustles." },
+      "tools": [
+        { "name": "ChatGPT / Claude", "type": { "zh": "通用对话写作", "en": "General writing" }, "cost": { "zh": "免费额度 + 订阅", "en": "Free tier + subscription" }, "note": { "zh": "产出需人工核对，避免直接复制；不要输入个人隐私或客户机密。", "en": "Fact-check output, never copy verbatim; do not enter private or client data." } },
+        { "name": "通义千问 / 豆包", "type": { "zh": "中文写作助手", "en": "Chinese writing aides" }, "cost": { "zh": "多为免费", "en": "Mostly free" }, "note": { "zh": "中文语境友好，适合本地化文案；同样需人工校对。", "en": "Good for Chinese copy and localization; still needs proofreading." } },
+        { "name": "秘塔写作猫 /  Grammarly", "type": { "zh": "校对润色", "en": "Proofreading" }, "cost": { "zh": "免费额度 + 订阅", "en": "Free tier + subscription" }, "note": { "zh": "改错别字和语病效率高，但风格仍需自己把控。", "en": "Great for typos and grammar; you still control the tone." } }
+      ]
+    },
+    {
+      "icon": "🎨",
+      "name": { "zh": "AI 绘图与设计", "en": "AI Images & Design" },
+      "desc": { "zh": "生成配图、封面、头像与社媒素材，降低设计门槛。", "en": "Generate illustrations, covers, avatars and social assets with a lower design barrier." },
+      "tools": [
+        { "name": "Midjourney / Stable Diffusion", "type": { "zh": "AI 图像生成", "en": "AI image generation" }, "cost": { "zh": "订阅或算力成本", "en": "Subscription or compute cost" }, "note": { "zh": "注意商用授权条款与肖像、商标风险；各地合规要求不同。", "en": "Check commercial licensing and portrait/trademark risks; rules vary by region." } },
+        { "name": "Canva / 稿定设计", "type": { "zh": "模板化设计", "en": "Template design" }, "cost": { "zh": "免费 + 付费素材", "en": "Free + paid assets" }, "note": { "zh": "上手快，适合社媒图；留意模板和字体的商用授权。", "en": "Easy to learn for social graphics; check asset and font licenses." } },
+        { "name": "Remove.bg / 抠图工具", "type": { "zh": "一键抠图去底", "en": "Background removal" }, "cost": { "zh": "免费额度 + 按量", "en": "Free tier + pay per use" }, "note": { "zh": "处理电商图效率高，批量使用前先算清成本。", "en": "Efficient for product images; calculate cost before bulk jobs." } }
+      ]
+    },
+    {
+      "icon": "⚙️",
+      "name": { "zh": "自动化与效率", "en": "Automation & Productivity" },
+      "desc": { "zh": "把重复流程交给机器：数据采集、通知、表单流转与笔记管理。", "en": "Automate repetitive flows: data collection, notifications, forms and notes." },
+      "tools": [
+        { "name": "n8n / Make", "type": { "zh": "工作流自动化", "en": "Workflow automation" }, "cost": { "zh": "免费额度 + 订阅", "en": "Free tier + subscription" }, "note": { "zh": "连通多个应用省时，但授权密钥要妥善保管。", "en": "Connects apps to save time; keep API credentials safe." } },
+        { "name": "Notion / 飞书多维表格", "type": { "zh": "知识库与项目管理", "en": "Notes & project management" }, "cost": { "zh": "免费 + 订阅", "en": "Free + subscription" }, "note": { "zh": "适合搭建内容日历和客户台账，模板别贪多。", "en": "Good for content calendars and client trackers; avoid template overload." } },
+        { "name": "浏览器自动化插件", "type": { "zh": "批量操作辅助", "en": "Batch browser tasks" }, "cost": { "zh": "多为免费或低价", "en": "Mostly free or low cost" }, "note": { "zh": "仅用于合规场景，遵守目标网站的服务条款与 robots 规则。", "en": "Use only where compliant; respect target sites' terms and robots rules." } }
+      ]
+    },
+    {
+      "icon": "🔍",
+      "name": { "zh": "SEO 与选品调研", "en": "SEO & Research" },
+      "desc": { "zh": "找关键词、看趋势、分析竞品，帮内容和服务选对方向。", "en": "Find keywords, spot trends and analyze competitors to pick the right direction." },
+      "tools": [
+        { "name": "Google Trends / 百度指数", "type": { "zh": "趋势洞察", "en": "Trend insight" }, "cost": { "zh": "免费", "en": "Free" }, "note": { "zh": "判断需求冷热，注意区分短期热点与长期需求。", "en": "Gauge demand, but tell short-term spikes from lasting demand." } },
+        { "name": "Ahrefs / Semrush / 5118", "type": { "zh": "关键词与竞品分析", "en": "Keyword & competitor analysis" }, "cost": { "zh": "订阅制，价格较高", "en": "Subscription, relatively pricey" }, "note": { "zh": "数据全面但成本高，新手可先用免费替代试水。", "en": "Comprehensive but costly; beginners can start with free alternatives." } },
+        { "name": "站长 / 搜索控制台", "type": { "zh": "站点表现监测", "en": "Site performance" }, "cost": { "zh": "免费", "en": "Free" }, "note": { "zh": "看真实流量与收录，是验证内容效果最可靠的来源。", "en": "Real traffic and indexing data — the most reliable way to measure content." } }
+      ]
+    },
+    {
+      "icon": "🤝",
+      "name": { "zh": "协作与交付", "en": "Collaboration & Delivery" },
+      "desc": { "zh": "远程沟通、文件共享与作品交付，让接单更顺畅。", "en": "Remote communication, file sharing and delivery to smooth out client work." },
+      "tools": [
+        { "name": "腾讯文档 / Google Docs", "type": { "zh": "在线协作文档", "en": "Collaborative docs" }, "cost": { "zh": "免费 + 订阅", "en": "Free + subscription" }, "note": { "zh": "实时协作方便，注意文档权限与分享范围。", "en": "Easy real-time collaboration; mind permissions and sharing scope." } },
+        { "name": "剪映 / CapCut", "type": { "zh": "视频剪辑", "en": "Video editing" }, "cost": { "zh": "免费 + 付费素材", "en": "Free + paid assets" }, "note": { "zh": "短视频门槛低，商用素材需看清授权。", "en": "Low barrier for short video; check licenses on commercial assets." } },
+        { "name": "文件格式转换工具", "type": { "zh": "格式处理", "en": "File conversion" }, "cost": { "zh": "多为免费", "en": "Mostly free" }, "note": { "zh": "上传前确认隐私政策，敏感文件尽量本地处理。", "en": "Check privacy policy before uploading; process sensitive files locally." } }
+      ]
+    }
+  ],
+  "principles": [
+    { "zh": "先明确副业场景再选工具，别为「囤积一堆神器」而付费。", "en": "Define your use case before choosing tools; don't pay just to hoard \"magic tools\"." },
+    { "zh": "免费额度够用就不升级，按真实产出决定投入。", "en": "Stay on the free tier if it suffices; spend based on real output." },
+    { "zh": "AI 产出一律人工核对，尤其事实、数据与引用来源。", "en": "Always fact-check AI output, especially facts, figures and sources." },
+    { "zh": "注意隐私与授权：不上传敏感数据，商用看清风格式条款。", "en": "Watch privacy and licensing: no sensitive uploads; read commercial terms." },
+    { "zh": "警惕「躺赚神器」营销，工具不会替你完成执行与获客。", "en": "Beware \"passive income tool\" marketing — tools won't replace execution and outreach." }
+  ],
+  "faq": [
+    {
+      "q": { "zh": "用了这些工具就能赚钱吗？", "en": "Will these tools make me money?" },
+      "a": { "zh": "不能。工具只提升效率，收益取决于你的选题、技能、执行和市场需求。任何承诺「用工具躺赚」的说法都不可信。", "en": "No. Tools only improve efficiency; results depend on your topic, skills, execution and market demand. Claims of earning passively with a tool are not credible." }
+    },
+    {
+      "q": { "zh": "付费工具值得买吗？", "en": "Are paid tools worth it?" },
+      "a": { "zh": "先用免费版或试用验证是否用得上，再按真实产出决定。很多副业在早期用免费工具完全够用。", "en": "Try the free tier first and buy only if it fits your workflow. Most side hustles can start fully free." }
+    },
+    {
+      "q": { "zh": "AI 生成的内容能直接商用吗？", "en": "Can AI-generated content be used commercially?" },
+      "a": { "zh": "取决于工具的授权条款和当地法规。商用前看清许可，涉及肖像、商标、事实性内容要人工核实并自行担责。", "en": "It depends on the tool's license and local rules. Check permissions before commercial use, and verify portraits, trademarks and factual claims yourself." }
+    },
+    {
+      "q": { "zh": "如何避免隐私和数据泄露？", "en": "How do I avoid privacy and data leaks?" },
+      "a": { "zh": "不把客户资料、账号密码等敏感信息粘贴到不明工具；上传文件先看隐私政策；密钥妥善保管并定期更换。", "en": "Never paste client data or credentials into unknown tools; read privacy policies before uploading; store and rotate API keys carefully." }
+    }
+  ]
+}
