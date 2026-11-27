@@ -1,0 +1,102 @@
+name: 每日项目原文发文 (Daily Project Post)
+
+# 每天从 315 项目库取 1-2 个未发布项目，生成中英双语文章 -> 构建 -> 提交 main
+# -> Cloudflare Pages 自动部署 -> 等新文章 URL 上线 -> IndexNow 增量推送
+#
+# 依赖数据（已随仓库提交，供 Actions 读取）：
+#   data/315-raw/project-originals.json   项目原文 passages
+#   data/project-posts.json               项目元数据（类型/时间跨度/来源）
+#
+# 说明：由 GITHUB_TOKEN 产生的 commit 不会再次触发本 workflow，无循环风险。
+
+on:
+  schedule:
+    - cron: '30 0 * * *'   # UTC 00:30 = 北京时间 08:30
+  workflow_dispatch:       # 支持手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  daily-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate daily posts
+        id: gen
+        run: |
+          set -o pipefail
+          node scripts/daily-post.js --count 2 | tee daily-post.log
+          if [ ! -s data/last-post-urls.txt ]; then
+            echo "has_new=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::队列已全部发完，本次无新文章"
+          else
+            echo "has_new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify build
+        if: steps.gen.outputs.has_new == 'true'
+        run: npm run build
+
+      - name: Commit & push
+        if: steps.gen.outputs.has_new == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posts.json data/post-state.json data/last-post-urls.txt
+          if git diff --cached --quiet; then
+            echo "has_commit=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::无文件变更，跳过提交"
+          else
+            git commit -m "chore(daily): 项目原文自动发文 $(date -u +%Y-%m-%d)"
+            git push origin HEAD:main
+            echo "has_commit=true" >> "$GITHUB_OUTPUT"
+          fi
+        id: commit
+
+      - name: Wait for Cloudflare Pages deploy
+        if: steps.gen.outputs.has_new == 'true' && steps.commit.outputs.has_commit == 'true'
+        run: |
+          FIRST_URL=$(head -n1 data/last-post-urls.txt | tr -d '\r' | cut -d',' -f1)
+          echo "等待部署: $FIRST_URL"
+          for i in $(seq 1 40); do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" "$FIRST_URL" || true)
+            if [ "$CODE" = "200" ]; then
+              echo "✓ 新文章已上线 (HTTP 200)"
+              exit 0
+            fi
+            echo "  第 $i 次检查: HTTP $CODE，60 秒后重试..."
+            sleep 60
+          done
+          echo "::warning::等待 40 分钟后新文章仍未返回 200，跳过 IndexNow（可下次手动补推）"
+
+      - name: IndexNow push (incremental)
+        if: steps.gen.outputs.has_new == 'true' && steps.commit.outputs.has_commit == 'true'
+        run: |
+          URLS=$(tr -d '\r\n' < data/last-post-urls.txt)
+          echo "推送 URL: $URLS"
+          node scripts/indexnow-push.js --urls "$URLS"
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## 每日发文结果" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f daily-post.log ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat daily-post.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi

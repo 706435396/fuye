@@ -1,0 +1,22 @@
+{
+  "publishedIds": [
+    1,
+    2
+  ],
+  "log": [
+    {
+      "date": "2026-11-27",
+      "count": 2,
+      "slugs": [
+        "daily-1",
+        "daily-2"
+      ],
+      "urls": [
+        "https://fuye.72tool.com/post/daily-1.html",
+        "https://fuye.72tool.com/en/post/daily-1.html",
+        "https://fuye.72tool.com/post/daily-2.html",
+        "https://fuye.72tool.com/en/post/daily-2.html"
+      ]
+    }
+  ]
+}
