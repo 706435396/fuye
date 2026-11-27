@@ -73,7 +73,7 @@ jobs:
           FIRST_URL=$(head -n1 data/last-post-urls.txt | tr -d '\r' | cut -d',' -f1)
           echo "等待部署: $FIRST_URL"
           for i in $(seq 1 40); do
-            CODE=$(curl -s -o /dev/null -w "%{http_code}" "$FIRST_URL" || true)
+            CODE=$(curl -sL -o /dev/null -w "%{http_code}" "$FIRST_URL" || true)
             if [ "$CODE" = "200" ]; then
               echo "✓ 新文章已上线 (HTTP 200)"
               exit 0
