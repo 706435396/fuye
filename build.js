@@ -26,6 +26,7 @@ const scams = JSON.parse(fs.readFileSync(path.join(DATA, 'scams.json'), 'utf8'))
 const blogColumns = JSON.parse(fs.readFileSync(path.join(DATA, 'blog-columns.json'), 'utf8'));
 const usdt = JSON.parse(fs.readFileSync(path.join(DATA, 'usdt.json'), 'utf8'));
 const magic = JSON.parse(fs.readFileSync(path.join(DATA, 'magic.json'), 'utf8'));
+const adsterra = JSON.parse(fs.readFileSync(path.join(DATA, 'adsterra.json'), 'utf8'));
 
 const S = site.site;
 const BASE = S.url.replace(/\/$/, '');
@@ -40,6 +41,7 @@ function assetHash(rel) {
 const CSS_HASH = assetHash('css/style.css');
 const USDT_CSS_HASH = assetHash('css/usdt.css');
 const MAGIC_CSS_HASH = assetHash('css/magic.css');
+const ADSTERRA_CSS_HASH = assetHash('css/adsterra.css');
 const JS_HASH = assetHash('js/main.js');
 
 /* ---------- 工具函数 ---------- */
@@ -264,7 +266,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
   const topNav = [
     { href: '/', zh: '首页', en: 'Home', cls: 'c-blue' },
     ...site.nav.map(n => ({ href: n.href, zh: n.label, en: n.labelEn,
-      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : n.href === '/usdt.html' ? 'c-teal' : n.href === '/magic.html' ? 'c-magenta' : 'c-orange' }))
+      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : n.href === '/usdt.html' ? 'c-teal' : n.href === '/magic.html' ? 'c-magenta' : n.href === '/adsterra.html' ? 'c-indigo' : 'c-orange' }))
   ];
   const navHtml = topNav.map(n =>
     `<a href="${link(n.href, lang, prefix)}" class="top-link ${n.cls}${canonicalHref === n.href ? ' active' : ''}">${lang === 'en' ? n.en : n.zh}</a>`
@@ -303,6 +305,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 <link rel="stylesheet" href="${prefix}assets/css/style.css?v=${CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/usdt.css?v=${USDT_CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/magic.css?v=${MAGIC_CSS_HASH}">
+<link rel="stylesheet" href="${prefix}assets/css/adsterra.css?v=${ADSTERRA_CSS_HASH}">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
@@ -445,6 +448,7 @@ function siteTabs(lang, prefix, current, firstHref, homePanels) {
     { key: 'platforms', zh: '靠谱赚钱', en: 'Legit Earnings', href: '/platforms.html' },
     { key: 'usdt', zh: '泰达币搬砖', en: 'USDT Arbitrage', href: '/usdt.html' },
     { key: 'magic', zh: '魔法工具', en: 'Magic Tools', href: '/magic.html' },
+    { key: 'adsterra', zh: 'Adsterra变现', en: 'Adsterra', href: '/adsterra.html' },
     { key: 'submit', zh: '投稿平台', en: 'Submit', href: '/submit.html' }
   ];
   return `<nav class="portal-tabs"${homePanels ? ' id="homeTabs"' : ''}>${defs.map(d => {
@@ -607,6 +611,34 @@ function portalMagicRows(lang, prefix) {
     </div>`;
 }
 
+// Adsterra 变现板块：入门要点紧凑行（本质/注册/选格式/看数据/合规）
+function portalAdsterraRows(lang, prefix) {
+  const L = (zh, en) => lang === 'en' ? en : zh;
+  const href = link('/adsterra.html', lang, prefix);
+  const hero = `<div class="portal-submit-hero ps-adsterra">
+      <div class="psh-icon">📣</div>
+      <div class="psh-text">
+        <h2>${esc(L(adsterra.hero.zh.title, adsterra.hero.en.title))}</h2>
+        <p>${esc(L(adsterra.hero.zh.desc, adsterra.hero.en.desc))}</p>
+      </div>
+      <a href="${href}" class="btn btn-primary">${L('查看完整指南', 'Read the full guide')} →</a>
+    </div>`;
+  const steps = adsterra.steps.map(s => `<article class="portal-row portal-row-step">
+      <div class="pr-step-no" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">${esc(s.icon)}</div>
+      <div class="pr-body">
+        <div class="pr-title"><h3>${esc(L(s.title.zh, s.title.en))}</h3></div>
+        <p class="pr-excerpt">${esc(L(s.desc.zh, s.desc.en))}</p>
+      </div>
+    </article>`).join('');
+  return `${hero}
+    <div class="portal-group-title">${L('变现基本流程', 'How monetization works')}</div>
+    ${steps}
+    <div class="notice-box notice-warn" style="margin-top:14px">
+      <strong>${L('风险提示', 'Risk warning')}</strong>
+      <p>${esc(L(adsterra.note.zh, adsterra.note.en))}</p>
+    </div>`;
+}
+
 // 门户框架：横幅 + 红Tab + 两栏（左侧内容 + 右侧栏）
 function portalShell({ banner, tabs, main, lang, prefix, mainClass, mainId }) {
   const cls = `portal-main${mainClass ? ' ' + mainClass : ''}`;
@@ -643,6 +675,9 @@ function buildHome(lang) {
   </div>
   <div class="portal-panel" data-panel="magic" hidden>
     ${portalMagicRows(lang, prefix)}
+  </div>
+  <div class="portal-panel" data-panel="adsterra" hidden>
+    ${portalAdsterraRows(lang, prefix)}
   </div>
   <div class="portal-panel" data-panel="submit" hidden>
     ${portalSubmitRows(lang, prefix)}
@@ -989,6 +1024,61 @@ function buildMagic(lang) {
   });
 }
 
+// Adsterra 变现专题页 /adsterra.html
+function buildAdsterra(lang) {
+  const prefix = lang === 'en' ? '../' : '';
+  const L = (zh, en) => lang === 'en' ? en : zh;
+
+  const stepsHtml = adsterra.steps.map(s => `<article class="adsterra-step">
+      <div class="ad-step-no">${esc(s.icon)}</div>
+      <div><h3>${esc(L(s.title.zh, s.title.en))}</h3><p>${esc(L(s.desc.zh, s.desc.en))}</p></div>
+    </article>`).join('');
+
+  const tableHtml = (t) => {
+    const head = t.head.map(h => `<th>${esc(L(h.zh, h.en))}</th>`).join('');
+    const rows = t.rows.map(r => `<tr>${r.map(c => `<td>${esc(L(c.zh, c.en))}</td>`).join('')}</tr>`).join('');
+    return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
+
+  const risksHtml = adsterra.risks.map(r => `<li>${esc(L(r.zh, r.en))}</li>`).join('');
+  const faqHtml = adsterra.faq.map(f => `<div class="adsterra-faq">
+      <h3>${esc(L(f.q.zh, f.q.en))}</h3>
+      <p>${esc(L(f.a.zh, f.a.en))}</p>
+    </div>`).join('');
+
+  const main = `<div class="portal-content adsterra-page">
+  <div class="page-hero page-hero-sm">
+    <div class="page-icon">📣</div>
+    <h1>${esc(L(adsterra.hero.zh.title, adsterra.hero.en.title))}</h1>
+    <p>${esc(L(adsterra.hero.zh.desc, adsterra.hero.en.desc))}</p>
+  </div>
+  <div class="notice-box notice-warn">
+    <strong>${L('先看风险提示', 'Read the risk warning first')}</strong>
+    <p>${esc(L(adsterra.note.zh, adsterra.note.en))}</p>
+  </div>
+  <h2 class="adsterra-h2">${L('变现基本流程', 'How monetization works')}</h2>
+  <div class="adsterra-steps">${stepsHtml}</div>
+  <h2 class="adsterra-h2">${L('常见广告格式', 'Common ad formats')}</h2>
+  ${tableHtml(adsterra.plays)}
+  <h2 class="adsterra-h2">${L('计费方式', 'Pricing models')}</h2>
+  ${tableHtml(adsterra.models)}
+  <h2 class="adsterra-h2">${L('主要风险与注意点', 'Key risks and cautions')}</h2>
+  <ul class="adsterra-risks">${risksHtml}</ul>
+  <h2 class="adsterra-h2">${L('常见问题', 'FAQ')}</h2>
+  <div class="adsterra-faqs">${faqHtml}</div>
+</div>`;
+
+  const body = portalShell({
+    banner: `📣 ${L('Adsterra变现', 'Adsterra Monetization')}`, tabs: siteTabs(lang, prefix, 'adsterra'), main, lang, prefix
+  });
+  return layout({
+    lang, title: L('Adsterra变现', 'Adsterra Monetization'),
+    description: L(adsterra.hero.zh.desc, adsterra.hero.en.desc),
+    keywords: 'Adsterra,广告联盟,流量变现,CPM,CPA,弹窗广告,ad network,publisher monetization',
+    canonicalHref: '/adsterra.html', prefix, body
+  });
+}
+
 // 平台分类页 /platform/{id}.html
 function buildPlatformCategory(c, lang) {
   const prefix = lang === 'en' ? '../../' : '../';
@@ -1257,6 +1347,7 @@ function buildSitemap() {
     add('/platforms.html', lang, '0.9', 'weekly');
     add('/usdt.html', lang, '0.7', 'monthly');
     add('/magic.html', lang, '0.7', 'monthly');
+    add('/adsterra.html', lang, '0.7', 'monthly');
     add('/scams.html', lang, '0.9', 'daily');
     add('/blog.html', lang, '0.8', 'weekly');
     add('/submit.html', lang, '0.5', 'monthly');
@@ -1375,6 +1466,7 @@ function main() {
   writeFile('platforms.html', buildPlatformsIndex('zh'));
   writeFile('usdt.html', buildUsdt('zh'));
   writeFile('magic.html', buildMagic('zh'));
+  writeFile('adsterra.html', buildAdsterra('zh'));
   writeFile('scams.html', buildScamsIndex('zh'));
   writeFile('blog.html', buildBlogIndex('zh'));
   writeFile('submit.html', buildSubmit('zh'));
@@ -1394,6 +1486,7 @@ function main() {
   writeFile('en/platforms.html', buildPlatformsIndex('en'));
   writeFile('en/usdt.html', buildUsdt('en'));
   writeFile('en/magic.html', buildMagic('en'));
+  writeFile('en/adsterra.html', buildAdsterra('en'));
   writeFile('en/scams.html', buildScamsIndex('en'));
   writeFile('en/blog.html', buildBlogIndex('en'));
   writeFile('en/submit.html', buildSubmit('en'));

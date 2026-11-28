@@ -1,0 +1,158 @@
+{
+  "note": {
+    "zh": "以下内容仅为信息整理与科普，不构成推荐或背书，也不保证任何收益。广告联盟收入高度依赖流量规模、访客地区、广告填充率与用户行为，波动很大；弹窗、推送等广告形式在部分地区受严格限制，请以所在地法律法规与平台条款为准。费率、结算门槛与广告政策随时调整，决策前务必核对 Adsterra 官网的最新说明。",
+    "en": "The following is for general information only, not an endorsement, and promises no earnings. Ad network revenue depends heavily on traffic volume, visitor geography, fill rate and user behavior, and varies widely. Popunder and push formats are restricted in some regions, so follow local laws and the platform terms. Rates, payout thresholds and ad policies change; always check Adsterra's official site for the latest terms before deciding."
+  },
+  "hero": {
+    "zh": {
+      "title": "Adsterra 变现：海外广告联盟流量变现入门",
+      "desc": "Adsterra 是面向全球发布商与广告主的广告网络，把网站、落地页或社交流量通过展示广告、弹窗、推送等形式换成收入。这里讲清它是什么、常见广告格式、计费与结算方式，以及新手容易踩的坑——只做信息整理，不承诺收益。"
+    },
+    "en": {
+      "title": "Adsterra Monetization: A Publisher's Guide to the Ad Network",
+      "desc": "Adsterra is a global ad network connecting publishers and advertisers. It turns website, landing page or social traffic into revenue through display, popunder and push ads. This page explains what it is, the common ad formats, pricing and payout terms, and the traps beginners miss. Information only, no earnings promises."
+    }
+  },
+  "steps": [
+    {
+      "icon": "1",
+      "title": { "zh": "了解广告变现的本质", "en": "Understand ad monetization" },
+      "desc": {
+        "zh": "广告联盟按你带来的展示、点击或转化付费。访客越多、地区越优质、内容越垂直，通常单价越高；没有稳定流量，任何联盟都难以产生可观收入。",
+        "en": "Ad networks pay for the impressions, clicks or conversions you deliver. More visitors, stronger geos and focused content usually mean higher rates. Without steady traffic, no network generates meaningful income."
+      }
+    },
+    {
+      "icon": "2",
+      "title": { "zh": "注册发布商并提交站点", "en": "Sign up as a publisher" },
+      "desc": {
+        "zh": "注册发布商账号、验证邮箱，然后在后台添加网站或 Smartlink 并等待审核。审核通过后才可放置广告代码。",
+        "en": "Create a publisher account, verify your email, then add your site or a Smartlink and wait for approval. Ad code can only be placed after approval."
+      }
+    },
+    {
+      "icon": "3",
+      "title": { "zh": "选择合适的广告格式", "en": "Pick the right formats" },
+      "desc": {
+        "zh": "横幅、弹窗（Popunder）、Social Bar、页内推送、插屏、Smartlink 各有特点。按设备与流量来源选择，并控制广告密度，避免牺牲用户体验。",
+        "en": "Banners, popunders, Social Bar, in-page push, interstitials and Smartlinks each behave differently. Match them to your devices and traffic sources, and keep density reasonable to protect user experience."
+      }
+    },
+    {
+      "icon": "4",
+      "title": { "zh": "放代码并观察数据", "en": "Install code and watch the data" },
+      "desc": {
+        "zh": "把生成的脚本放到页面指定位置，通过后台统计查看展示量、点击率、CPM 与收入。用数据判断哪些格式和流量来源真正有效。",
+        "en": "Place the generated script as instructed, then watch impressions, CTR, CPM and revenue in the dashboard. Let the data tell you which formats and traffic sources actually work."
+      }
+    },
+    {
+      "icon": "5",
+      "title": { "zh": "合规结算与长期经营", "en": "Get paid and stay compliant" },
+      "desc": {
+        "zh": "达到最低门槛后按平台周期结算。持续经营的关键是真实流量、合规内容与良好体验；诱导点击或虚假流量会导致封号与收入清零。",
+        "en": "Once you pass the minimum threshold, payouts follow the platform schedule. Long-term results come from real traffic, compliant content and good UX. Induced clicks or fake traffic can get you banned with earnings forfeited."
+      }
+    }
+  ],
+  "plays": {
+    "head": [
+      { "zh": "广告格式", "en": "Format" },
+      { "zh": "展示方式", "en": "How it shows" },
+      { "zh": "常见用途", "en": "Common use" },
+      { "zh": "注意点", "en": "Cautions" }
+    ],
+    "rows": [
+      [
+        { "zh": "展示横幅 Banner", "en": "Display banner" },
+        { "zh": "页面固定位置的标准图片广告", "en": "Standard image creative in a fixed slot" },
+        { "zh": "博客、资讯站常驻广告位", "en": "Always-on slots on blogs and news sites" },
+        { "zh": "单价通常较低，靠展示量积累", "en": "Usually lower rates; relies on volume" }
+      ],
+      [
+        { "zh": "弹窗 Popunder", "en": "Popunder" },
+        { "zh": "在新标签页或浏览器后台打开", "en": "Opens in a new tab or behind the window" },
+        { "zh": "影视、下载、工具类站点常见", "en": "Common on media, download and tool sites" },
+        { "zh": "频次过高易惹反感，部分地区受限", "en": "High frequency annoys users; restricted in some regions" }
+      ],
+      [
+        { "zh": "Social Bar", "en": "Social Bar" },
+        { "zh": "页面内浮层式创意，点击率较高", "en": "In-page floating creative with higher CTR" },
+        { "zh": "移动端与桌面端通用", "en": "Works on both mobile and desktop" },
+        { "zh": "避免遮挡正文与导航按钮", "en": "Do not cover content or navigation" }
+      ],
+      [
+        { "zh": "页内推送 In-Page Push", "en": "In-Page Push" },
+        { "zh": "无需用户授权的浏览器式通知样式", "en": "Browser-like notifications without permission" },
+        { "zh": "移动端流量补充变现", "en": "Extra monetization for mobile traffic" },
+        { "zh": "与传统订阅推送不同，勿混淆", "en": "Different from subscribed push; do not confuse" }
+      ],
+      [
+        { "zh": "插屏 Interstitial", "en": "Interstitial" },
+        { "zh": "覆盖整页的全屏广告", "en": "Full-screen ad covering the page" },
+        { "zh": "视频、游戏类页面", "en": "Video and gaming pages" },
+        { "zh": "频繁插屏会抬高跳出率", "en": "Frequent interstitials raise bounce rate" }
+      ],
+      [
+        { "zh": "智能链接 Smartlink", "en": "Smartlink" },
+        { "zh": "一个链接自动匹配多个广告 offer", "en": "One URL auto-matches multiple offers" },
+        { "zh": "无网站的社交或应用流量", "en": "Social or app traffic without a site" },
+        { "zh": "遵守平台推广规则，勿放在导航按钮", "en": "Follow platform rules; not on nav buttons" }
+      ]
+    ]
+  },
+  "models": {
+    "head": [
+      { "zh": "计费方式", "en": "Pricing" },
+      { "zh": "含义", "en": "Meaning" },
+      { "zh": "适合", "en": "Best for" }
+    ],
+    "rows": [
+      [
+        { "zh": "CPM", "en": "CPM" },
+        { "zh": "按每千次广告展示计费", "en": "Paid per thousand impressions" },
+        { "zh": "流量稳定、展示量大的站点", "en": "Sites with steady, high impressions" }
+      ],
+      [
+        { "zh": "CPC", "en": "CPC" },
+        { "zh": "按广告点击计费", "en": "Paid per click" },
+        { "zh": "用户互动意愿高的内容", "en": "Content with engaged users" }
+      ],
+      [
+        { "zh": "CPA", "en": "CPA" },
+        { "zh": "按用户完成转化行为计费", "en": "Paid for completed actions" },
+        { "zh": "垂直、高意向的流量", "en": "Vertical, high-intent traffic" }
+      ]
+    ]
+  },
+  "risks": [
+    { "zh": "收入不稳定：CPM 随访客地区、季节与广告需求大幅波动，官网案例只是个别发布商经验，不代表普遍水平。", "en": "Uneven income: CPM swings with geography, season and advertiser demand. Official case studies are individual stories, not typical results." },
+    { "zh": "账号合规：虚假流量、诱导点击、自我点击都可能导致封号并扣留未结算收入。", "en": "Account compliance: fake traffic, induced or self clicks can lead to bans and forfeited earnings." },
+    { "zh": "内容合规：盗版、侵权、成人或其他违规内容通常不被接受；不同国家对弹窗与推送广告的限制不同。", "en": "Content compliance: pirated, infringing, adult or otherwise disallowed content is usually rejected; popunder and push rules differ by country." },
+    { "zh": "用户体验：广告过密会拉高跳出率、损害长期流量，短期收益可能换来长期损失。", "en": "User experience: too many ads raise bounce rate and hurt long-term traffic; short-term gains can cost you later." },
+    { "zh": "结算与税务：最低提现门槛、收款方式与到账周期随地区变化，跨境收入还可能涉及本地申报义务。", "en": "Payouts and tax: minimum thresholds, payment methods and timing vary by region; cross-border income may create local filing duties." },
+    { "zh": "信息时效：费率、政策与广告格式会调整，本文仅为整理，决策前请核对 Adsterra 官网最新条款。", "en": "Information ages: rates, policies and formats change. This page is a summary; verify current terms on Adsterra's official site." }
+  ],
+  "faq": [
+    {
+      "q": { "zh": "Adsterra 是什么？", "en": "What is Adsterra?" },
+      "a": { "zh": "一家成立于 2013 年的全球广告网络，连接广告主与发布商。发布商在自有站点或合规流量上展示广告，按展示、点击或转化获得收入。", "en": "A global ad network founded in 2013 that connects advertisers and publishers. Publishers show ads on their own sites or permitted traffic and earn from impressions, clicks or conversions." }
+    },
+    {
+      "q": { "zh": "没有网站可以做吗？", "en": "Can I earn without a website?" },
+      "a": { "zh": "平台提供 Smartlink，一个链接可放在社交媒体、落地页或应用中。但前提是遵守相应平台的推广规则，避免误导点击。", "en": "Yes, via Smartlink. One URL can be placed on social media, a landing page or an app, provided you follow each platform's promotion rules and avoid misleading clicks." }
+    },
+    {
+      "q": { "zh": "一般怎么计费？", "en": "How does pricing work?" },
+      "a": { "zh": "常见有 CPM（千次展示）、CPC（点击）、CPA（转化）等模式，实际以具体广告活动与后台数据为准。", "en": "Common models are CPM (per thousand impressions), CPC (per click) and CPA (per conversion). Actual terms depend on the campaign and your dashboard data." }
+    },
+    {
+      "q": { "zh": "多久能收到钱？", "en": "When do payouts arrive?" },
+      "a": { "zh": "平台采用自动结算（官方说明为每月两次、NET15 一类周期），设有最低提现门槛，支持 PayPal、电汇、本地转账等多种方式。具体周期与方式以账号后台为准。", "en": "The platform uses automated payouts (officially described as twice monthly on a NET15-style schedule) with a minimum withdrawal threshold and methods such as PayPal, wire and local transfers. Check your own account for exact terms." }
+    },
+    {
+      "q": { "zh": "能保证赚多少？", "en": "Can I guarantee earnings?" },
+      "a": { "zh": "不能。收入取决于流量规模、质量、访客地区与广告需求，没有任何平台能保证固定收益。对任何「稳赚」「躺赚」的说法都应保持警惕。", "en": "No. Earnings depend on traffic volume, quality, geography and advertiser demand; no platform can guarantee a fixed income. Be skeptical of any 'guaranteed' or 'passive' money claims." }
+    }
+  ]
+}

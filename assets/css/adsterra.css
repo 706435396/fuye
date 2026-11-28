@@ -1,0 +1,25 @@
+/* ===== Adsterra 变现专题页 / 首页面板样式 ===== */
+.top-link.c-indigo { color: #6366f1; }
+.ps-adsterra { background: linear-gradient(120deg,#eef2ff,#f5f3ff); }
+html[data-theme="dark"] .ps-adsterra { background: linear-gradient(120deg,#1b2040,#241f42); }
+.ps-adsterra .psh-icon { color: #6366f1; font-weight: 800; }
+
+.adsterra-page .adsterra-h2 { font-size: 1.2rem; margin: 26px 0 12px; padding-left: 10px; border-left: 3px solid #6366f1; }
+.adsterra-steps { display: grid; gap: 10px; }
+.adsterra-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+.ad-step-no { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg,#6366f1,#8b5cf6); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.adsterra-step h3 { font-size: .98rem; margin: 2px 0 5px; }
+.adsterra-step p { font-size: .86rem; color: var(--text-2); margin: 0; line-height: 1.65; }
+
+.adsterra-page .table-wrap { overflow-x: auto; }
+.adsterra-page table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.adsterra-page th, .adsterra-page td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.6; }
+.adsterra-page th { background: var(--bg-elevated); font-weight: 700; white-space: nowrap; }
+.adsterra-page td { color: var(--text-2); }
+
+.adsterra-risks { margin: 0; padding-left: 20px; }
+.adsterra-risks li { margin: 8px 0; line-height: 1.7; color: var(--text-2); font-size: .9rem; }
+.adsterra-faqs { display: grid; gap: 12px; }
+.adsterra-faq { padding: 14px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+.adsterra-faq h3 { font-size: .96rem; margin: 0 0 6px; }
+.adsterra-faq p { font-size: .88rem; color: var(--text-2); margin: 0; line-height: 1.7; }
