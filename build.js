@@ -181,7 +181,7 @@ function t(key, lang) {
       home: '首页', categories: '分类', latest: '最新文章', featured: '精选',
       readMore: '阅读全文', minRead: '分钟阅读', allPosts: '全部文章',
       about: '关于我们', backHome: '返回首页', related: '相关文章',
-      toc: '本文目录', latestPosts: '网站上的最新帖子', communityTitle: '社群分享入口', communityDesc: '加入社群，分享你的副业经验与项目，和大家一起交流成长。', communityBtn: '立即分享',
+      toc: '本文目录', latestPosts: '最新文章', communityTitle: '社群分享入口', communityDesc: '加入社群，分享你的副业经验与项目，和大家一起交流成长。', communityBtn: '立即分享',
       search: '搜索文章', searchPh: '输入关键词搜索...', noResult: '没有找到相关文章',
       postsIn: '下的文章', prev: '上一篇', next: '下一篇', share: '分享',
       darkMode: '切换深色模式', langSwitch: 'English', readTime: '分钟',
