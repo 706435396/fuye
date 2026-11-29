@@ -23,12 +23,16 @@ html[data-theme="dark"] .ad-smart-slot .smart-card { background: rgba(255,255,25
   .smart-card-cta { padding: 7px 11px; }
 }
 
-/* 文章页底部广告合集：4 个广告集中到页脚前，成组显示 */
-.article-ad-bottom { max-width: 780px; margin: 32px auto; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); }
-html[data-theme="dark"] .article-ad-bottom { background: rgba(255,255,255,.02); }
-.article-ad-bottom .ad-slot { margin: 14px 0; }
-.article-ad-bottom .ad-slot:first-child { margin-top: 0; }
-.article-ad-bottom .ad-slot:last-child { margin-bottom: 0; }
+/* 文章页顶部图片广告位：面包屑之前，两张图片位并排紧凑 */
+.article-ad-top { margin-bottom: 24px; }
+.article-ad-top .ad-slot { margin: 0 0 14px; }
+.article-ad-top .ad-slot:last-child { margin-bottom: 0; }
+/* 文章正文末尾横幅 */
+.article-ad-inline { margin: 24px auto; }
+/* 文章侧栏原生旗帜：280px 窄栏适配 */
+.article-side-ad { width: 100%; }
+.article-side-ad .ad-native-slot { padding: 8px; margin: 0; }
+.article-side-ad .ad-native-slot img, .article-side-ad .ad-native-slot iframe { max-width: 100% !important; height: auto !important; }
 
 /* 图片广告位：整张图可点击，弹窗按钮同款 */
 .ad-img-slot { padding: 16px; border-top: 1px solid var(--border); }

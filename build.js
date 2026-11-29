@@ -361,11 +361,8 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
     `<a href="${link(f.href, lang, prefix)}">${lang === 'en' ? f.labelEn : f.label}</a>`
   ).join('');
 
-  const isArticle = (canonicalHref || '').indexOf('/post/') === 0;
-  // 文章页 4 个广告统一集中到页脚前；门户页通栏广告在右栏底部（portalSide）
-  const adFooter = isArticle
-    ? `<section class="article-ad-bottom">${adNative()}${adSmartLink(lang, prefix)}${adPopunder(lang, prefix)}${adBanner()}</section>`
-    : '';
+  // 文章页广告已分散到正文各处（顶部图片位/正文末横幅/侧栏原生）；门户页通栏广告在右栏底部
+  const adFooter = '';
   const adTail = '';
 
   const catList = platforms.categories.slice(0, 6).map(c =>
@@ -906,6 +903,7 @@ function buildPost(post, lang) {
   const body = `
 <div class="container article-layout">
   <article class="article-main">
+    <div class="article-ad-top">${adSmartLink(lang, prefix)}${adPopunder(lang, prefix)}</div>
     <nav class="breadcrumb">
       <a href="${link('/', lang, prefix)}">${t('home', lang)}</a> <span>/</span>
       <a href="${link(`/category/${cat.slug}.html`, lang, prefix)}">${lang === 'en' ? cat.nameEn : cat.name}</a> <span>/</span>
@@ -923,6 +921,7 @@ function buildPost(post, lang) {
     </header>
     <div class="article-hero" style="--card-color:${cat.color}">${post.emoji}</div>
     <div class="article-content">${bodyHtml}</div>
+    <div class="article-ad-inline">${adBanner()}</div>
     <div class="article-share">
       <span>${t('share', lang)}:</span>
       <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(absUrlLang(canonicalHref, lang))}" target="_blank" rel="noopener" class="share-btn">𝕏</a>
@@ -938,6 +937,7 @@ function buildPost(post, lang) {
       <p>${t('tipsText', lang)}</p>
       <a href="${link('/category/scam-alerts.html', lang, prefix)}">${lang === 'en' ? 'Read more' : '了解更多'} →</a>
     </div>
+    <div class="article-side-ad">${adNative()}</div>
   </aside>
 </div>
 ${relatedHtml}`;
