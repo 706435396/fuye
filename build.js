@@ -362,8 +362,11 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
   ).join('');
 
   const isArticle = (canonicalHref || '').indexOf('/post/') === 0;
-  const adFooter = isArticle ? adBanner() : ''; // 门户页通栏广告已移入右栏底部（portalSide）
-  const adTail = ''; // 弹窗已改为文章正文末尾的引导式按钮，不再自动注入
+  // 文章页 4 个广告统一集中到页脚前；门户页通栏广告在右栏底部（portalSide）
+  const adFooter = isArticle
+    ? `<section class="article-ad-bottom">${adNative()}${adSmartLink(lang, prefix)}${adPopunder(lang, prefix)}${adBanner()}</section>`
+    : '';
+  const adTail = '';
 
   const catList = platforms.categories.slice(0, 6).map(c =>
     `<a href="${link(`/platform/${c.id}.html`, lang, prefix)}">${esc(lang === 'en' ? c.nameEn : c.name)}</a>`
@@ -882,7 +885,8 @@ function buildPost(post, lang) {
     h2Index++;
     return `<h2 id="sec-${h2Index}">${inner}</h2>`;
   });
-  bodyHtml = injectAfterNthParagraph(bodyHtml, 3, adNative());
+  // 广告统一集中到页脚前（layout 的 adFooter），正文内不再插入
+
 
   const all = sortedPosts();
   const idx = all.findIndex(p => p.id === post.id);
@@ -936,9 +940,7 @@ function buildPost(post, lang) {
     </div>
   </aside>
 </div>
-${relatedHtml}
-${adSmartLink(lang, prefix)}
-${adPopunder(lang, prefix)}`;
+${relatedHtml}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',

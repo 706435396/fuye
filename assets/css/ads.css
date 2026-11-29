@@ -23,6 +23,13 @@ html[data-theme="dark"] .ad-smart-slot .smart-card { background: rgba(255,255,25
   .smart-card-cta { padding: 7px 11px; }
 }
 
+/* 文章页底部广告合集：4 个广告集中到页脚前，成组显示 */
+.article-ad-bottom { max-width: 780px; margin: 32px auto; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); }
+html[data-theme="dark"] .article-ad-bottom { background: rgba(255,255,255,.02); }
+.article-ad-bottom .ad-slot { margin: 14px 0; }
+.article-ad-bottom .ad-slot:first-child { margin-top: 0; }
+.article-ad-bottom .ad-slot:last-child { margin-bottom: 0; }
+
 /* 图片广告位：整张图可点击，弹窗按钮同款 */
 .ad-img-slot { padding: 16px; border-top: 1px solid var(--border); }
 .ad-img-link { display: block; width: 100%; max-width: 728px; margin: 0 auto; padding: 0; border: none; background: none; cursor: pointer; line-height: 0; }
