@@ -283,10 +283,8 @@ function adNative() {
 const AD_IMG = 'assets/images/ad-placeholder.svg';
 
 function adSmartLink(lang, prefix) {
-  const label = lang === 'en' ? 'Sponsored' : '推广';
   const alt = lang === 'en' ? 'Sponsored recommendation' : '推广推荐';
   return `<div class="ad-slot ad-img-slot">
-  <span class="ad-label">${label}</span>
   <a class="ad-img-link" href="${AD_SMARTLINK_URL}" target="_blank" rel="noopener sponsored nofollow">
     <img src="${prefix}${AD_IMG}" alt="${alt}" loading="lazy" decoding="async">
   </a>
@@ -294,10 +292,9 @@ function adSmartLink(lang, prefix) {
 }
 
 function adPopunder(lang, prefix) {
-  const label = lang === 'en' ? 'Sponsored' : '推广';
   const alt = lang === 'en' ? 'Sponsored recommendation' : '推广推荐';
   const done = lang === 'en' ? 'Unlocked — keep browsing' : '已解锁，继续浏览即可';
-  return `<div class="ad-slot ad-img-slot"><span class="ad-label">${label}</span>
+  return `<div class="ad-slot ad-img-slot">
   <button type="button" class="ad-img-link ad-img-btn" id="popGateBtn">
     <img src="${prefix}${AD_IMG}" alt="${alt}" loading="lazy" decoding="async">
   </button>
