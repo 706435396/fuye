@@ -300,11 +300,11 @@ function adPopunder(lang) {
   const hint = lang === 'en' ? 'Click the button, then keep browsing' : '点击按钮后继续浏览';
   const cta = lang === 'en' ? 'Unlock →' : '解锁 →';
   const done = lang === 'en' ? 'Unlocked — keep browsing' : '已解锁，继续浏览即可';
-  return `<div class="ad-slot ad-pop-gate"><span class="ad-label">${label}</span>
-  <button type="button" class="pop-gate-btn" id="popGateBtn">
-    <span class="pgb-ico">🎁</span>
-    <span class="pgb-body"><strong>${title}</strong><small>${hint}</small></span>
-    <span class="pgb-cta">${cta}</span>
+  return `<div class="ad-slot ad-smart-slot"><span class="ad-label">${label}</span>
+  <button type="button" class="smart-card smart-card-btn" id="popGateBtn">
+    <span class="smart-card-ico">🎁</span>
+    <span class="smart-card-body"><strong>${title}</strong><small>${hint}</small></span>
+    <span class="smart-card-cta">${cta}</span>
   </button>
 </div>
 <script data-cfasync="false">
@@ -320,7 +320,7 @@ function adPopunder(lang) {
       if(capped())return;
       try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}
       btn.disabled=true;
-      var sub=btn.querySelector('.pgb-body small'); if(sub)sub.textContent='${done}';
+      var sub=btn.querySelector('.smart-card-body small'); if(sub)sub.textContent='${done}';
       var s=document.createElement('script');
       s.src='${AD_POPUNDER_SRC}';s.async=true;s.setAttribute('data-cfasync','false');
       document.head.appendChild(s);
