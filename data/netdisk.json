@@ -1,0 +1,151 @@
+{
+  "note": {
+    "zh": "以下内容仅为行业模式科普与信息整理，不构成推荐或背书，也不保证任何收益。网盘拉新本质是按效果付费的联盟推广（CPA/CPS），收入取决于你能不能持续带来真实、有效的新用户，以及渠道是否精准；各平台的单价、有效用户定义、结算周期与风控规则随时调整，请以官方后台公示为准。推广必须使用合法合规资源，切勿传播盗版、侵权内容或采用刷量等作弊手段。",
+    "en": "The following is an educational overview for general information only, not an endorsement, and promises no earnings. Cloud drive referral is a performance-based affiliate model (CPA/CPS). Results depend on steadily bringing in real, valid new users and on reaching the right audience. Rates, valid-user definitions, payout cycles and risk rules change often — always check the official dashboard. Promote only lawful content; never distribute pirated material or use fake traffic."
+  },
+  "hero": {
+    "zh": {
+      "title": "网盘拉新：CPA 联盟推广的流量变现入门",
+      "desc": "网盘拉新指推广者引导新用户注册并使用网盘，平台按「有效转化」结算佣金。它既不是点一下就赚钱，也不是躺赚，本质是一门联盟推广生意：平台出获客预算，你出内容与渠道，服务商负责统计和结算。这里讲清它怎么运作、有哪些收益类型、怎样才算有效单，以及必须避开的红线——只做信息整理，不承诺收益。"
+    },
+    "en": {
+      "title": "Cloud Drive Referral: A Beginner's Guide to CPA Affiliate Promotion",
+      "desc": "Cloud drive referral means bringing new users to register and use a cloud storage service, with the platform paying commissions for valid conversions. It is not clicking for cash, nor passive income — it is affiliate marketing: the platform buys users, you provide content and traffic, and a network handles tracking and payouts. This page explains how it works, the earning types, what counts as a valid signup, and the red lines to avoid. Information only, no earnings promises."
+    }
+  },
+  "steps": [
+    {
+      "icon": "1",
+      "title": { "zh": "理解按效果付费的本质", "en": "Understand performance-based pay" },
+      "desc": {
+        "zh": "网盘厂商有获取新用户的预算。与其投广告碰运气，不如按效果付费：用户真的注册、真的使用才结算。你赚的这笔钱，本质就是这笔获客预算的一部分。",
+        "en": "Cloud drive providers budget to acquire users. Instead of paying for ads that may not convert, they pay for results: a user must actually sign up and use the service. Your commission is a slice of that acquisition budget."
+      }
+    },
+    {
+      "icon": "2",
+      "title": { "zh": "选择正规渠道并细读规则", "en": "Choose a legitimate channel and read the rules" },
+      "desc": {
+        "zh": "优先选择能查到官方授权资质的渠道，警惕以培训费、入驻费、内部名额为名收费的项目。重点确认：什么行为算有效用户、哪些渠道禁止投放、对账周期与申诉入口。",
+        "en": "Prefer channels with verifiable official authorization. Be wary of anyone charging training, onboarding or 'exclusive slot' fees. Confirm what counts as a valid user, which channels are banned, the reconciliation cycle and how to appeal."
+      }
+    },
+    {
+      "icon": "3",
+      "title": { "zh": "准备合规、有用的资源", "en": "Prepare useful, lawful resources" },
+      "desc": {
+        "zh": "整理公开的学习笔记、办公模板、自制素材等刚需内容，用清晰的文件夹名方便检索。盗版影视、破解软件、侵权网课等是明确红线，一旦检出会被封禁并追回收益。",
+        "en": "Organize genuinely useful material — public study notes, office templates, self-made assets — with clear folder names. Pirated media, cracked software and infringing courses are hard red lines; violations can get you banned and earnings clawed back."
+      }
+    },
+    {
+      "icon": "4",
+      "title": { "zh": "用专属链接分发并引导使用", "en": "Distribute via your tracked link" },
+      "desc": {
+        "zh": "必须用后台生成的专属推广链接或口令，从网盘 App 直接复制的普通分享链接通常无法归因。结合内容平台规则自然分发，靠资源价值吸引用户，而不是硬广刷屏。",
+        "en": "Use the tracked link or code generated in your dashboard; a plain share link copied from the app usually cannot be attributed. Distribute naturally within each platform's rules, leading with resource value rather than spamming links."
+      }
+    },
+    {
+      "icon": "5",
+      "title": { "zh": "看数据、等结算、持续复盘", "en": "Track data, reconcile and refine" },
+      "desc": {
+        "zh": "在后台查看访问、注册与有效转化数据，达到提现门槛后按周期申请结算。数据以平台官方后台为准，服务商只是通道；对异常转化及时暂停复盘。",
+        "en": "Watch visits, signups and valid conversions in the dashboard, then request payout once you pass the threshold. Official platform data is the source of truth; the network is only the channel. Pause and review anything that looks abnormal."
+      }
+    }
+  ],
+  "plays": {
+    "head": [
+      { "zh": "收益类型", "en": "Earning type" },
+      { "zh": "触发方式", "en": "How it triggers" },
+      { "zh": "特点", "en": "Characteristics" },
+      { "zh": "注意点", "en": "Cautions" }
+    ],
+    "rows": [
+      [
+        { "zh": "拉新（NU）", "en": "New user (NU)" },
+        { "zh": "全新用户经专属链接注册并完成指定动作", "en": "A brand-new user signs up via your link and completes an action" },
+        { "zh": "一次性结算，通常单价相对最高", "en": "One-time payout, usually the highest unit rate" },
+        { "zh": "对「新用户」判定严格，老号注销重注册一般不算", "en": "Strict definition of new; re-registered old accounts usually do not count" }
+      ],
+      [
+        { "zh": "转存促活", "en": "Save / activation" },
+        { "zh": "用户转存你分享的文件", "en": "A user saves your shared file to their drive" },
+        { "zh": "按次结算，属于长尾收益", "en": "Paid per action; a long-tail income stream" },
+        { "zh": "同一用户、同一链接常有限次或递减规则", "en": "Often capped or decaying per user and per link" }
+      ],
+      [
+        { "zh": "会员分成（CPS）", "en": "Membership share (CPS)" },
+        { "zh": "你带来的用户开通或续费会员", "en": "A referred user buys or renews a membership" },
+        { "zh": "按比例分成，可持续累计", "en": "Percentage share that can accumulate" },
+        { "zh": "分成比例与归属期以平台规则为准", "en": "Rate and attribution window depend on platform rules" }
+      ],
+      [
+        { "zh": "其他活动奖励", "en": "Other campaign bonuses" },
+        { "zh": "平台不定期的活跃或专项活动", "en": "Occasional activity or special campaigns" },
+        { "zh": "不稳定，属于附加项", "en": "Inconsistent; treat as a bonus" },
+        { "zh": "勿把它当作主要收入来源", "en": "Do not rely on it as a core income source" }
+      ]
+    ]
+  },
+  "models": {
+    "head": [
+      { "zh": "有效单判定", "en": "Valid conversion" },
+      { "zh": "通常要求", "en": "Typical requirement" },
+      { "zh": "常见无效情形", "en": "Common invalid cases" }
+    ],
+    "rows": [
+      [
+        { "zh": "全新设备", "en": "Brand-new device" },
+        { "zh": "同一设备通常只计一次", "en": "One device generally counts once" },
+        { "zh": "多开分身、模拟器、虚拟机注册", "en": "Cloned apps, emulators or virtual environments" }
+      ],
+      [
+        { "zh": "全新账号", "en": "Brand-new account" },
+        { "zh": "从未注册过该网盘的手机号", "en": "A phone number never registered on that service" },
+        { "zh": "老账号注销重注册、已被注册的手机号", "en": "Re-registered old accounts or already-used numbers" }
+      ],
+      [
+        { "zh": "正确归因", "en": "Correct attribution" },
+        { "zh": "通过后台生成的专属链接或口令进入", "en": "Entered via your tracked link or code" },
+        { "zh": "普通分享链接、外部跳转无法统计", "en": "Plain share links or external redirects not tracked" }
+      ],
+      [
+        { "zh": "指定动作", "en": "Required action" },
+        { "zh": "在时限内完成注册、登录或首次转存", "en": "Sign up, log in or first save within a time window" },
+        { "zh": "只注册不使用、秒注册秒注销", "en": "Sign up without use, or instant sign-up and delete" }
+      ]
+    ]
+  },
+  "risks": [
+    { "zh": "收益不确定：收入取决于流量质量、转化与平台政策，前几周单量低很常见；任何稳赚、躺赚、日入过千的说法都应警惕。", "en": "Uncertain income: results depend on traffic quality, conversion and platform policy. Slow first weeks are common. Be skeptical of any guaranteed, passive or huge-daily-income claims." },
+    { "zh": "版权红线：盗版影视、破解软件、侵权网课是最高危违规项，可能导致链接失效、权限封禁与已产生收益被追回。", "en": "Copyright red line: pirated media, cracked software and infringing courses are the most serious violations, risking dead links, bans and clawed-back earnings." },
+    { "zh": "作弊红线：机刷、接码、批量注册、群控等行为一旦被识别，轻则订单无效，重则列入风控名单并清零收益。", "en": "Fraud red line: bot traffic, SMS-code services, bulk signups and device farms can void orders, get you blacklisted and wipe out earnings." },
+    { "zh": "渠道合规：不同内容平台对导流有各自规则，硬留联系方式、批量群发、刷屏式推广容易触发限流或处罚。", "en": "Channel compliance: platforms set their own rules on off-site links. Contact dumping, mass messaging and spammy promotion can trigger throttling or penalties." },
+    { "zh": "渠道选择：优先核实是否官方授权，警惕层层代理的扣量与跑路风险，凡是先收费的「内部渠道」都要远离。", "en": "Channel choice: verify official authorization. Watch for multilayer networks that shave conversions or disappear. Avoid any channel that charges you upfront." },
+    { "zh": "规则时效：单价、有效用户定义、结算周期与归因窗口都由平台决定且会调整，决策前请以官方后台最新公示为准。", "en": "Rules change: rates, valid-user definitions, payout cycles and attribution windows are set by platforms and change. Verify current terms in the official dashboard." }
+  ],
+  "faq": [
+    {
+      "q": { "zh": "网盘拉新到底是什么？", "en": "What is cloud drive referral?" },
+      "a": { "zh": "一种按效果付费的联盟推广：你分享合规资源并引导新用户注册使用网盘，平台按有效转化结算佣金。它不等于刷单，也不需要囤货发货。", "en": "A performance-based affiliate model: you share lawful resources and bring new users to a cloud drive, and the platform pays for valid conversions. It is not fake-order brushing and needs no inventory." }
+    },
+    {
+      "q": { "zh": "为什么我拉的人不算有效？", "en": "Why were my referrals not counted?" },
+      "a": { "zh": "常见原因包括：不是全新设备或全新手机号、走了普通分享链接而非专属链接、未在规定时间内完成注册或首次转存。各平台判定细节不同，请以官方规则为准。", "en": "Common causes: not a new device or phone number, using a plain share link instead of your tracked link, or failing to complete signup or the first save in time. Exact rules vary by platform." }
+    },
+    {
+      "q": { "zh": "主要有哪些收入类型？", "en": "What are the main earning types?" },
+      "a": { "zh": "通常包括拉新（一次性）、转存促活（按次）、会员分成（按比例）以及不定期活动奖励。前两种更常见，会员分成属于长尾收益。", "en": "Typically new-user signup (one-off), save/activation (per action), membership revenue share (percentage) and occasional bonuses. The first two are most common; membership share is a long-tail stream." }
+    },
+    {
+      "q": { "zh": "需要先交钱才能做吗？", "en": "Do I need to pay to start?" },
+      "a": { "zh": "正规的推广合作通常不需要缴纳培训费、入驻费或保证金。凡是要求先付费、承诺高额回报的「内部渠道」，都应高度警惕。", "en": "Legitimate programs generally do not charge training, onboarding or deposit fees. Treat any upfront-paying 'exclusive channel' promising high returns with extreme caution." }
+    },
+    {
+      "q": { "zh": "能保证赚多少钱？", "en": "Can I guarantee earnings?" },
+      "a": { "zh": "不能。收入与资源质量、渠道精准度、平台政策和对抗风控的能力相关，波动很大。不要相信稳赚、躺赚或固定日收入的宣传。", "en": "No. Earnings depend on resource quality, channel fit, platform policy and how well you follow the rules; results vary widely. Ignore claims of guaranteed or fixed daily income." }
+    }
+  ]
+}

@@ -27,6 +27,7 @@ const blogColumns = JSON.parse(fs.readFileSync(path.join(DATA, 'blog-columns.jso
 const usdt = JSON.parse(fs.readFileSync(path.join(DATA, 'usdt.json'), 'utf8'));
 const magic = JSON.parse(fs.readFileSync(path.join(DATA, 'magic.json'), 'utf8'));
 const adsterra = JSON.parse(fs.readFileSync(path.join(DATA, 'adsterra.json'), 'utf8'));
+const netdisk = JSON.parse(fs.readFileSync(path.join(DATA, 'netdisk.json'), 'utf8'));
 
 const S = site.site;
 const BASE = S.url.replace(/\/$/, '');
@@ -42,6 +43,7 @@ const CSS_HASH = assetHash('css/style.css');
 const USDT_CSS_HASH = assetHash('css/usdt.css');
 const MAGIC_CSS_HASH = assetHash('css/magic.css');
 const ADSTERRA_CSS_HASH = assetHash('css/adsterra.css');
+const NETDISK_CSS_HASH = assetHash('css/netdisk.css');
 const JS_HASH = assetHash('js/main.js');
 
 /* ---------- 工具函数 ---------- */
@@ -266,7 +268,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
   const topNav = [
     { href: '/', zh: '首页', en: 'Home', cls: 'c-blue' },
     ...site.nav.map(n => ({ href: n.href, zh: n.label, en: n.labelEn,
-      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : n.href === '/usdt.html' ? 'c-teal' : n.href === '/magic.html' ? 'c-magenta' : n.href === '/adsterra.html' ? 'c-indigo' : 'c-orange' }))
+      cls: n.href === '/platforms.html' ? 'c-green' : n.href === '/scams.html' ? 'c-red' : n.href === '/blog.html' ? 'c-purple' : n.href === '/usdt.html' ? 'c-teal' : n.href === '/magic.html' ? 'c-magenta' : n.href === '/adsterra.html' ? 'c-indigo' : n.href === '/netdisk.html' ? 'c-sky' : 'c-orange' }))
   ];
   const navHtml = topNav.map(n =>
     `<a href="${link(n.href, lang, prefix)}" class="top-link ${n.cls}${canonicalHref === n.href ? ' active' : ''}">${lang === 'en' ? n.en : n.zh}</a>`
@@ -306,6 +308,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 <link rel="stylesheet" href="${prefix}assets/css/usdt.css?v=${USDT_CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/magic.css?v=${MAGIC_CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/adsterra.css?v=${ADSTERRA_CSS_HASH}">
+<link rel="stylesheet" href="${prefix}assets/css/netdisk.css?v=${NETDISK_CSS_HASH}">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
@@ -449,6 +452,7 @@ function siteTabs(lang, prefix, current, firstHref, homePanels) {
     { key: 'usdt', zh: '泰达币搬砖', en: 'USDT Arbitrage', href: '/usdt.html' },
     { key: 'magic', zh: '魔法工具', en: 'Magic Tools', href: '/magic.html' },
     { key: 'adsterra', zh: 'Adsterra变现', en: 'Adsterra', href: '/adsterra.html' },
+    { key: 'netdisk', zh: '网盘拉新', en: 'Cloud Drive Referral', href: '/netdisk.html' },
     { key: 'submit', zh: '投稿平台', en: 'Submit', href: '/submit.html' }
   ];
   return `<nav class="portal-tabs"${homePanels ? ' id="homeTabs"' : ''}>${defs.map(d => {
@@ -639,6 +643,34 @@ function portalAdsterraRows(lang, prefix) {
     </div>`;
 }
 
+// 网盘拉新板块：入门要点紧凑行（本质/选渠道/备资源/专属链接/看数据）
+function portalNetdiskRows(lang, prefix) {
+  const L = (zh, en) => lang === 'en' ? en : zh;
+  const href = link('/netdisk.html', lang, prefix);
+  const hero = `<div class="portal-submit-hero ps-netdisk">
+      <div class="psh-icon">☁️</div>
+      <div class="psh-text">
+        <h2>${esc(L(netdisk.hero.zh.title, netdisk.hero.en.title))}</h2>
+        <p>${esc(L(netdisk.hero.zh.desc, netdisk.hero.en.desc))}</p>
+      </div>
+      <a href="${href}" class="btn btn-primary">${L('查看完整指南', 'Read the full guide')} →</a>
+    </div>`;
+  const steps = netdisk.steps.map(s => `<article class="portal-row portal-row-step">
+      <div class="pr-step-no" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)">${esc(s.icon)}</div>
+      <div class="pr-body">
+        <div class="pr-title"><h3>${esc(L(s.title.zh, s.title.en))}</h3></div>
+        <p class="pr-excerpt">${esc(L(s.desc.zh, s.desc.en))}</p>
+      </div>
+    </article>`).join('');
+  return `${hero}
+    <div class="portal-group-title">${L('拉新基本流程', 'How referral works')}</div>
+    ${steps}
+    <div class="notice-box notice-warn" style="margin-top:14px">
+      <strong>${L('风险提示', 'Risk warning')}</strong>
+      <p>${esc(L(netdisk.note.zh, netdisk.note.en))}</p>
+    </div>`;
+}
+
 // 门户框架：横幅 + 红Tab + 两栏（左侧内容 + 右侧栏）
 function portalShell({ banner, tabs, main, lang, prefix, mainClass, mainId }) {
   const cls = `portal-main${mainClass ? ' ' + mainClass : ''}`;
@@ -678,6 +710,9 @@ function buildHome(lang) {
   </div>
   <div class="portal-panel" data-panel="adsterra" hidden>
     ${portalAdsterraRows(lang, prefix)}
+  </div>
+  <div class="portal-panel" data-panel="netdisk" hidden>
+    ${portalNetdiskRows(lang, prefix)}
   </div>
   <div class="portal-panel" data-panel="submit" hidden>
     ${portalSubmitRows(lang, prefix)}
@@ -1079,6 +1114,61 @@ function buildAdsterra(lang) {
   });
 }
 
+// 网盘拉新专题页 /netdisk.html
+function buildNetdisk(lang) {
+  const prefix = lang === 'en' ? '../' : '';
+  const L = (zh, en) => lang === 'en' ? en : zh;
+
+  const stepsHtml = netdisk.steps.map(s => `<article class="netdisk-step">
+      <div class="nd-step-no">${esc(s.icon)}</div>
+      <div><h3>${esc(L(s.title.zh, s.title.en))}</h3><p>${esc(L(s.desc.zh, s.desc.en))}</p></div>
+    </article>`).join('');
+
+  const tableHtml = (t) => {
+    const head = t.head.map(h => `<th>${esc(L(h.zh, h.en))}</th>`).join('');
+    const rows = t.rows.map(r => `<tr>${r.map(c => `<td>${esc(L(c.zh, c.en))}</td>`).join('')}</tr>`).join('');
+    return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
+
+  const risksHtml = netdisk.risks.map(r => `<li>${esc(L(r.zh, r.en))}</li>`).join('');
+  const faqHtml = netdisk.faq.map(f => `<div class="netdisk-faq">
+      <h3>${esc(L(f.q.zh, f.q.en))}</h3>
+      <p>${esc(L(f.a.zh, f.a.en))}</p>
+    </div>`).join('');
+
+  const main = `<div class="portal-content netdisk-page">
+  <div class="page-hero page-hero-sm">
+    <div class="page-icon">☁️</div>
+    <h1>${esc(L(netdisk.hero.zh.title, netdisk.hero.en.title))}</h1>
+    <p>${esc(L(netdisk.hero.zh.desc, netdisk.hero.en.desc))}</p>
+  </div>
+  <div class="notice-box notice-warn">
+    <strong>${L('先看风险提示', 'Read the risk warning first')}</strong>
+    <p>${esc(L(netdisk.note.zh, netdisk.note.en))}</p>
+  </div>
+  <h2 class="netdisk-h2">${L('拉新基本流程', 'How referral works')}</h2>
+  <div class="netdisk-steps">${stepsHtml}</div>
+  <h2 class="netdisk-h2">${L('常见收益类型', 'Common earning types')}</h2>
+  ${tableHtml(netdisk.plays)}
+  <h2 class="netdisk-h2">${L('有效单判定', 'What counts as a valid conversion')}</h2>
+  ${tableHtml(netdisk.models)}
+  <h2 class="netdisk-h2">${L('主要风险与红线', 'Key risks and red lines')}</h2>
+  <ul class="netdisk-risks">${risksHtml}</ul>
+  <h2 class="netdisk-h2">${L('常见问题', 'FAQ')}</h2>
+  <div class="netdisk-faqs">${faqHtml}</div>
+</div>`;
+
+  const body = portalShell({
+    banner: `☁️ ${L('网盘拉新', 'Cloud Drive Referral')}`, tabs: siteTabs(lang, prefix, 'netdisk'), main, lang, prefix
+  });
+  return layout({
+    lang, title: L('网盘拉新', 'Cloud Drive Referral'),
+    description: L(netdisk.hero.zh.desc, netdisk.hero.en.desc),
+    keywords: '网盘拉新,云盘推广,CPA联盟,CPS分成,网盘推广,cloud drive referral,affiliate marketing',
+    canonicalHref: '/netdisk.html', prefix, body
+  });
+}
+
 // 平台分类页 /platform/{id}.html
 function buildPlatformCategory(c, lang) {
   const prefix = lang === 'en' ? '../../' : '../';
@@ -1348,6 +1438,7 @@ function buildSitemap() {
     add('/usdt.html', lang, '0.7', 'monthly');
     add('/magic.html', lang, '0.7', 'monthly');
     add('/adsterra.html', lang, '0.7', 'monthly');
+    add('/netdisk.html', lang, '0.7', 'monthly');
     add('/scams.html', lang, '0.9', 'daily');
     add('/blog.html', lang, '0.8', 'weekly');
     add('/submit.html', lang, '0.5', 'monthly');
@@ -1467,6 +1558,7 @@ function main() {
   writeFile('usdt.html', buildUsdt('zh'));
   writeFile('magic.html', buildMagic('zh'));
   writeFile('adsterra.html', buildAdsterra('zh'));
+  writeFile('netdisk.html', buildNetdisk('zh'));
   writeFile('scams.html', buildScamsIndex('zh'));
   writeFile('blog.html', buildBlogIndex('zh'));
   writeFile('submit.html', buildSubmit('zh'));
@@ -1487,6 +1579,7 @@ function main() {
   writeFile('en/usdt.html', buildUsdt('en'));
   writeFile('en/magic.html', buildMagic('en'));
   writeFile('en/adsterra.html', buildAdsterra('en'));
+  writeFile('en/netdisk.html', buildNetdisk('en'));
   writeFile('en/scams.html', buildScamsIndex('en'));
   writeFile('en/blog.html', buildBlogIndex('en'));
   writeFile('en/submit.html', buildSubmit('en'));

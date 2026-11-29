@@ -27,6 +27,7 @@
     { "label": "泰达币搬砖", "labelEn": "USDT Arbitrage", "href": "/usdt.html" },
     { "label": "魔法工具", "labelEn": "Magic Tools", "href": "/magic.html" },
     { "label": "Adsterra变现", "labelEn": "Adsterra", "href": "/adsterra.html" },
+    { "label": "网盘拉新", "labelEn": "Cloud Drive Referral", "href": "/netdisk.html" },
     { "label": "投稿", "labelEn": "Submit", "href": "/submit.html" }
   ]
 }
