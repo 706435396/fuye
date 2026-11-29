@@ -181,7 +181,8 @@ function t(key, lang) {
       home: '首页', categories: '分类', latest: '最新文章', featured: '精选',
       readMore: '阅读全文', minRead: '分钟阅读', allPosts: '全部文章',
       about: '关于我们', backHome: '返回首页', related: '相关文章',
-      toc: '本文目录', search: '搜索文章', searchPh: '输入关键词搜索...', noResult: '没有找到相关文章',
+      toc: '本文目录', latestPosts: '网站上的最新帖子', communityTitle: '社群分享入口', communityDesc: '加入社群，分享你的副业经验与项目，和大家一起交流成长。', communityBtn: '立即分享',
+      search: '搜索文章', searchPh: '输入关键词搜索...', noResult: '没有找到相关文章',
       postsIn: '下的文章', prev: '上一篇', next: '下一篇', share: '分享',
       darkMode: '切换深色模式', langSwitch: 'English', readTime: '分钟',
       copyright: '版权所有', disclaimer: '免责声明', subscribe: '订阅更新',
@@ -204,7 +205,8 @@ function t(key, lang) {
       home: 'Home', categories: 'Categories', latest: 'Latest Articles', featured: 'Featured',
       readMore: 'Read More', minRead: 'min read', allPosts: 'All Articles',
       about: 'About', backHome: 'Back Home', related: 'Related Articles',
-      toc: 'On This Page', search: 'Search articles', searchPh: 'Type keywords to search...', noResult: 'No articles found',
+      toc: 'On This Page', latestPosts: 'Latest Posts', communityTitle: 'Community Sharing', communityDesc: 'Join the community — share your side hustle experiences and projects, and grow together.', communityBtn: 'Share now',
+      search: 'Search articles', searchPh: 'Type keywords to search...', noResult: 'No articles found',
       postsIn: 'Articles in', prev: 'Previous', next: 'Next', share: 'Share',
       darkMode: 'Toggle dark mode', langSwitch: '中文', readTime: 'min',
       copyright: 'All rights reserved', disclaimer: 'Disclaimer', subscribe: 'Subscribe',
@@ -868,12 +870,12 @@ function buildPost(post, lang) {
   const content = lang === 'en' ? post.content.en : post.content.zh;
   const canonicalHref = `/post/${post.slug}.html`;
 
-  // 目录
-  const headings = content.filter(b => b.type === 'h2');
-  const tocHtml = headings.length > 1 ? `<div class="toc">
-    <div class="toc-title">📑 ${t('toc', lang)}</div>
-    <ol>${headings.map((h, i) => `<li><a href="#sec-${i}">${inline(h.text)}</a></li>`).join('')}</ol>
-  </div>` : '';
+  // 侧栏最新帖子列表（替代原本文目录）
+  const latestPosts = sortedPosts().slice(0, 8);
+  const tocHtml = `<div class="toc">
+    <div class="toc-title">📄 ${t('latestPosts', lang)}</div>
+    <ol>${latestPosts.map(p => `<li><a href="${link(`/post/${p.slug}.html`, lang, prefix)}">${esc(lang === 'en' ? (p.titleEn || p.title) : p.title)}</a></li>`).join('')}</ol>
+  </div>`;
 
   // 给 h2 加锚点 id
   let h2Index = -1;
@@ -931,9 +933,9 @@ function buildPost(post, lang) {
   <aside class="article-sidebar">
     ${tocHtml}
     <div class="sidebar-card">
-      <h4>🛡 ${t('tipsTitle', lang)}</h4>
-      <p>${t('tipsText', lang)}</p>
-      <a href="${link('/category/scam-alerts.html', lang, prefix)}">${lang === 'en' ? 'Read more' : '了解更多'} →</a>
+      <h4>🤝 ${t('communityTitle', lang)}</h4>
+      <p>${t('communityDesc', lang)}</p>
+      <a href="${link('/submit.html', lang, prefix)}">${t('communityBtn', lang)} →</a>
     </div>
     <div class="article-side-ad">${adNative()}</div>
     <div class="article-side-imgads">${adSmartLink(lang, prefix)}${adPopunder(lang, prefix)}</div>
