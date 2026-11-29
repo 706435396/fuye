@@ -339,7 +339,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
   ).join('');
 
   const isArticle = (canonicalHref || '').indexOf('/post/') === 0;
-  const adFooter = isArticle ? adBanner() : adPortalBlock();
+  const adFooter = isArticle ? adBanner() : ''; // 门户页通栏广告已移入右栏底部（portalSide）
   const adTail = isArticle ? adPopunder() : '';
 
   const catList = platforms.categories.slice(0, 6).map(c =>
@@ -501,6 +501,7 @@ function portalSide(lang, prefix) {
       <h4><span class="ps-bar" style="background:#f08c00"></span>${L('文章归档', 'Archives')}<span class="ps-dots"><i></i><i></i><i></i></span></h4>
       <div class="ps-inner"><div class="ps-arch">${archiveRows}</div></div>
     </div>
+    ${adPortalBlock()}
   </aside>`;
 }
 
