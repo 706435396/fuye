@@ -738,23 +738,26 @@ function portalNetdiskRows(lang, prefix) {
     </div>`;
 }
 
-// 面板底部分类标签条（小分类）：一行紧凑标签，点击跳转对应分类
-function portalMiniCats(lang, prefix, title, items) {
+// Tab 下方分类标签条（小分类）：一行紧凑标签，点击跳转对应分类；data-catpanel 与 Tab key 联动
+function portalMiniCats(lang, prefix, title, items, panelKey) {
   const L = (zh, en) => lang === 'en' ? en : zh;
   const chips = items.map(it => `<a href="${it.href}" class="mini-cat-chip"${it.color ? ` style="--mc-color:${it.color}"` : ''}>${it.icon ? `<span class="mc-ico">${esc(it.icon)}</span>` : ''}${esc(it.text)}</a>`).join('');
-  return `<div class="mini-cats">
+  const attr = panelKey ? ` data-catpanel="${panelKey}"` : '';
+  const hidden = panelKey && panelKey !== 'home' ? ' hidden' : '';
+  return `<div class="mini-cats"${attr}${hidden}>
     <div class="mini-cats-title">${esc(L(title.zh, title.en))}</div>
     <div class="mini-cats-list">${chips}</div>
   </div>`;
 }
 
-// 门户框架：横幅 + 红Tab + 两栏（左侧内容 + 右侧栏）
-function portalShell({ banner, tabs, main, lang, prefix, mainClass, mainId }) {
+// 门户框架：横幅 + 红Tab +（可选Tab下分类条）+ 两栏（左侧内容 + 右侧栏）
+function portalShell({ banner, tabs, tabCats, main, lang, prefix, mainClass, mainId }) {
   const cls = `portal-main${mainClass ? ' ' + mainClass : ''}`;
   const id = mainId ? ` id="${mainId}"` : '';
   return `${portalBanner(banner)}
 <div class="container">
   ${tabs}
+  ${tabCats || ''}
   <div class="portal-layout">
     <div class="${cls}"${id}>${main}</div>
     ${portalSide(lang, prefix)}
@@ -773,18 +776,10 @@ function buildHome(lang) {
   const panels = `
   <div class="portal-panel is-active" data-panel="home">
     ${portalRowsHtml(sortedPosts().slice(0, 12), lang, prefix, { firstTop: true })}
-    ${portalMiniCats(lang, prefix, { zh: '按分类浏览', en: 'Browse by category' }, categories.map(c => ({
-      text: L(c.name, c.nameEn), icon: c.icon, color: c.color,
-      href: link(`/category/${c.slug}.html`, lang, prefix)
-    })))}
     <div class="panel-more"><a href="${link('/all.html', lang, prefix)}">${L('查看全部文章', 'View all articles')} →</a></div>
   </div>
   <div class="portal-panel" data-panel="platforms" hidden>
     ${portalPlatformRows(lang, prefix)}
-    ${portalMiniCats(lang, prefix, { zh: '按平台类型', en: 'By platform type' }, platforms.categories.map(c => ({
-      text: L(c.name, c.nameEn), icon: c.icon, color: c.color,
-      href: link(`/platform/${c.id}.html`, lang, prefix)
-    })))}
     <div class="panel-more"><a href="${link('/platforms.html', lang, prefix)}">${L('进入靠谱赚钱', 'Explore legit earnings')} →</a></div>
   </div>
   <div class="portal-panel" data-panel="usdt" hidden>
@@ -792,10 +787,6 @@ function buildHome(lang) {
   </div>
   <div class="portal-panel" data-panel="magic" hidden>
     ${portalMagicRows(lang, prefix)}
-    ${portalMiniCats(lang, prefix, { zh: '按工具类型', en: 'By tool type' }, magic.categories.map((c, i) => ({
-      text: L(c.name.zh, c.name.en), icon: c.icon,
-      href: link('/magic.html', lang, prefix) + `#magic-cat-${i}`
-    })))}
   </div>
   <div class="portal-panel" data-panel="adsterra" hidden>
     ${portalAdsterraRows(lang, prefix)}
@@ -809,7 +800,23 @@ function buildHome(lang) {
   const tabs = siteTabs(lang, prefix, 'home', null, true);
   const banner = `${L('副业掘金', 'Side Hustle Hub')} · <em>${L('每日项目', 'Daily')}</em>${L('资讯简报', ' Project Brief')}`;
 
-  const body = portalShell({ banner, tabs, main: panels, lang, prefix, mainClass: 'portal-main-panels' });
+  // Tab 下方的分类标签条：与面板同 key，切换 Tab 时 JS 同步显示对应条
+  const tabCats = `<div class="portal-tab-cats" id="tabCats">
+    ${portalMiniCats(lang, prefix, { zh: '按分类浏览', en: 'Browse by category' }, categories.map(c => ({
+      text: L(c.name, c.nameEn), icon: c.icon, color: c.color,
+      href: link(`/category/${c.slug}.html`, lang, prefix)
+    })), 'home')}
+    ${portalMiniCats(lang, prefix, { zh: '按平台类型', en: 'By platform type' }, platforms.categories.map(c => ({
+      text: L(c.name, c.nameEn), icon: c.icon, color: c.color,
+      href: link(`/platform/${c.id}.html`, lang, prefix)
+    })), 'platforms')}
+    ${portalMiniCats(lang, prefix, { zh: '按工具类型', en: 'By tool type' }, magic.categories.map((c, i) => ({
+      text: L(c.name.zh, c.name.en), icon: c.icon,
+      href: link('/magic.html', lang, prefix) + `#magic-cat-${i}`
+    })), 'magic')}
+  </div>`;
+
+  const body = portalShell({ banner, tabs, tabCats, main: panels, lang, prefix, mainClass: 'portal-main-panels' });
 
   // 页脚法务入口由 layout 统一处理
   const jsonLd = {

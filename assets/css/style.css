@@ -835,8 +835,12 @@ html[data-theme="dark"] .portal-submit-hero { background: linear-gradient(120deg
 .portal-submit-mail a { color: var(--primary); }
 
 
-/* ===== 面板底部分类标签条（小分类） ===== */
+/* ===== Tab 下方分类标签条（小分类） ===== */
+.portal-tab-cats { margin: -4px 0 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.portal-tab-cats[hidden] { display: none; }
+.portal-tab-cats .mini-cats { border-top: none; padding: 13px 16px 14px; }
 .mini-cats { padding: 14px 16px 16px; border-top: 1px solid var(--border); background: var(--bg-soft); }
+.mini-cats[hidden] { display: none; }
 html[data-theme="dark"] .mini-cats { background: rgba(255,255,255,.02); }
 .mini-cats-title { font-size: .78rem; font-weight: 700; color: var(--text-3); margin-bottom: 10px; letter-spacing: .02em; }
 .mini-cats-list { display: flex; flex-wrap: wrap; gap: 8px; }

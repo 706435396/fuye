@@ -94,6 +94,7 @@
   if (homeTabs) {
     const tabLinks = homeTabs.querySelectorAll('[data-tab]');
     const panels = document.querySelectorAll('.portal-panel');
+    const catBars = document.querySelectorAll('#tabCats [data-catpanel]');
     tabLinks.forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
@@ -104,6 +105,14 @@
           p.classList.toggle('is-active', active);
           p.hidden = !active;
         });
+        let hasCat = false;
+        catBars.forEach(function (c) {
+          const active = c.getAttribute('data-catpanel') === key;
+          c.hidden = !active;
+          if (active) hasCat = true;
+        });
+        const catsWrap = document.getElementById('tabCats');
+        if (catsWrap) catsWrap.hidden = !hasCat;
         try { if (history.replaceState) history.replaceState(null, '', '#' + key); } catch (e) {}
       });
     });
