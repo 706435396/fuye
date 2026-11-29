@@ -1,0 +1,15 @@
+/* ===== 广告位（Adsterra）：轻量标注 + 移动端收敛 ===== */
+.ad-slot { margin: 20px auto; text-align: center; max-width: 100%; }
+.ad-label { display: inline-block; font-size: 11px; color: var(--text-3); letter-spacing: .08em; margin-bottom: 6px; opacity: .75; }
+.ad-banner-slot { max-width: 468px; overflow: hidden; }
+.ad-banner-slot iframe { max-width: 100%; }
+.ad-native-slot { padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; background: var(--bg-soft); }
+html[data-theme="dark"] .ad-native-slot { background: rgba(255,255,255,.02); }
+.ad-smart-slot { padding: 12px; border-top: 1px solid var(--border); }
+.ad-smart-slot a { color: var(--text-2); font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
+.ad-smart-slot a:hover { color: var(--primary); }
+
+@media (max-width: 640px) {
+  .ad-banner-slot { display: none !important; }
+  .ad-native-slot { margin: 16px 8px; padding: 8px; }
+}

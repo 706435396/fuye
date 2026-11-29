@@ -44,6 +44,7 @@ const USDT_CSS_HASH = assetHash('css/usdt.css');
 const MAGIC_CSS_HASH = assetHash('css/magic.css');
 const ADSTERRA_CSS_HASH = assetHash('css/adsterra.css');
 const NETDISK_CSS_HASH = assetHash('css/netdisk.css');
+const ADS_CSS_HASH = assetHash('css/ads.css');
 const JS_HASH = assetHash('js/main.js');
 
 /* ---------- 工具函数 ---------- */
@@ -258,6 +259,64 @@ function postCard(post, lang, prefix) {
 
 /* ---------- 公共 HTML 骨架 ---------- */
 
+/* ---------- 广告位（方案B：文章页4个 / 其他页2个） ---------- */
+const AD_POPUNDER_SRC = 'https://afders.org/1/22d68cc87f10a4d89e839bef9b9f2944';
+const AD_SMARTLINK_URL = 'https://arwf.org/4/24edb5dcbb2df1302a4864241851789a';
+
+function adBanner() {
+  return `<div class="ad-slot ad-banner-slot">
+<span class="ad-label">广告</span>
+<script>atOptions={"key":"8b64cf64ecaa85edecefe732c0518a2c","format":"iframe","height":60,"width":468,"params":{}};<\/script>
+<script data-cfasync="false" src="https://bicea.org/22/8b64cf64ecaa85edecefe732c0518a2c"><\/script>
+</div>`;
+}
+
+function adNative() {
+  return `<div class="ad-slot ad-native-slot">
+<span class="ad-label">广告</span>
+<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/5d13d6f2bfa986aed76ff2f25d843682"><\/script>
+<div id="container-5d13d6f2bfa986aed76ff2f25d843682"></div>
+</div>`;
+}
+
+function adSmartLink(lang) {
+  const label = lang === 'en' ? 'Sponsored' : '推广';
+  const text = lang === 'en' ? 'Recommended for you' : '为你推荐';
+  return `<div class="ad-slot ad-smart-slot"><span class="ad-label">${label}</span><a href="${AD_SMARTLINK_URL}" target="_blank" rel="noopener sponsored nofollow">${text}</a></div>`;
+}
+
+function adPopunder() {
+  return `<script data-cfasync="false">
+(function(){
+  try{
+    if(window.innerWidth<768||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;
+    var KEY='fuye_ad_popunder_ts',NOW=Date.now(),LAST=parseInt(localStorage.getItem(KEY)||'0',10);
+    if(NOW-LAST<86400000)return;
+    localStorage.setItem(KEY,String(NOW));
+    setTimeout(function(){
+      var s=document.createElement('script');
+      s.src='${AD_POPUNDER_SRC}';s.async=true;s.setAttribute('data-cfasync','false');
+      document.head.appendChild(s);
+    },3000);
+  }catch(e){}
+})();
+<\/script>`;
+}
+
+function adPortalBlock() {
+  return `<section class="ad-portal-block">${adBanner()}${adNative()}</section>`;
+}
+
+function injectAfterNthParagraph(html, n, insert) {
+  const re = /<\/p>/g;
+  let m, count = 0, at = -1;
+  while ((m = re.exec(html)) !== null) {
+    count++;
+    if (count === n) { at = m.index + m[0].length; break; }
+  }
+  return at < 0 ? html + insert : html.slice(0, at) + insert + html.slice(at);
+}
+
 function layout({ lang, title, description, keywords, canonicalHref, prefix, body, jsonLd, showSearch }) {
   const name = lang === 'en' ? S.nameEn : S.name;
   const tagline = lang === 'en' ? S.taglineEn : S.tagline;
@@ -278,6 +337,10 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
   const footerLinks = S.footerLinks.map(f =>
     `<a href="${link(f.href, lang, prefix)}">${lang === 'en' ? f.labelEn : f.label}</a>`
   ).join('');
+
+  const isArticle = (canonicalHref || '').indexOf('/post/') === 0;
+  const adFooter = isArticle ? adBanner() : adPortalBlock();
+  const adTail = isArticle ? adPopunder() : '';
 
   const catList = platforms.categories.slice(0, 6).map(c =>
     `<a href="${link(`/platform/${c.id}.html`, lang, prefix)}">${esc(lang === 'en' ? c.nameEn : c.name)}</a>`
@@ -309,6 +372,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 <link rel="stylesheet" href="${prefix}assets/css/magic.css?v=${MAGIC_CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/adsterra.css?v=${ADSTERRA_CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/netdisk.css?v=${NETDISK_CSS_HASH}">
+<link rel="stylesheet" href="${prefix}assets/css/ads.css?v=${ADS_CSS_HASH}">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
@@ -356,6 +420,8 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 ${body}
 </main>
 
+${adFooter}
+
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
@@ -391,6 +457,7 @@ ${body}
 
 <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 <script src="${prefix}assets/js/main.js?v=${JS_HASH}" data-lang="${lang}" data-prefix="${prefix}"></script>
+${adTail}
 </body>
 </html>`;
 }
@@ -780,10 +847,11 @@ function buildPost(post, lang) {
 
   // 给 h2 加锚点 id
   let h2Index = -1;
-  const bodyHtml = renderBlocks(content, prefix).replace(/<h2>([\s\S]*?)<\/h2>/g, (match, inner) => {
+  let bodyHtml = renderBlocks(content, prefix).replace(/<h2>([\s\S]*?)<\/h2>/g, (match, inner) => {
     h2Index++;
     return `<h2 id="sec-${h2Index}">${inner}</h2>`;
   });
+  bodyHtml = injectAfterNthParagraph(bodyHtml, 3, adNative());
 
   const all = sortedPosts();
   const idx = all.findIndex(p => p.id === post.id);
@@ -837,7 +905,8 @@ function buildPost(post, lang) {
     </div>
   </aside>
 </div>
-${relatedHtml}`;
+${relatedHtml}
+${adSmartLink(lang)}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1395,13 +1464,13 @@ function buildPrivacy(lang) {
   const paras = lang === 'en' ? [
     ['Last updated: 2026-11-19', ''],
     ['1. Information we collect', 'This is a static information site. We do not require registration and do not collect personal information such as your name, phone number or ID. If you email us, we only use that message to reply to you.'],
-    ['2. Cookies and local storage', 'We use browser local storage only to remember your light/dark theme preference. We do not use advertising or tracking cookies.'],
+    ['2. Cookies and local storage', 'We use browser local storage to remember your light/dark theme preference and to record when a popunder ad was last shown so we can limit its frequency. We work with third-party advertising partners who may use cookies or similar technologies to deliver and measure ads; you can disable them in your browser settings.'],
     ['3. Third-party links', 'Outbound links to platforms are for reference. Those sites have their own privacy policies; we are not responsible for their data practices.'],
     ['4. Contact', 'For privacy questions, email ' + S.email + '.']
   ] : [
     ['最后更新：2026-11-19', ''],
     ['1. 我们收集的信息', '本站为静态信息站点，不要求注册，不收集姓名、电话、身份证等个人信息。你通过邮件联系我们时，我们仅用该信息回复你。'],
-    ['2. Cookie 与本地存储', '我们仅用浏览器本地存储记住你的深浅色主题偏好，不使用广告或追踪 Cookie。'],
+    ['2. Cookie 与本地存储', '我们用浏览器本地存储记住你的深浅色主题偏好，并记录弹窗广告的展示时间以限制频率。本站接入第三方广告，广告方可能使用 Cookie 或类似技术投放与统计广告，你可在浏览器设置中关闭相关 Cookie。'],
     ['3. 第三方链接', '站外平台链接仅供参考，这些网站有各自的隐私政策，我们对其数据处理不承担责任。'],
     ['4. 联系方式', '隐私相关问题请发邮件至 ' + S.email + '。']
   ];
