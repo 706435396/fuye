@@ -50,7 +50,9 @@ function readJson(file, fallback) {
 }
 
 const originals = readJson(ORIGINALS, null);
-const posts = readJson(POSTS, []);
+// posts.json 顶层为对象 { posts: [...] }（Decap CMS 要求），兼容旧数组格式
+const postsData = readJson(POSTS, { posts: [] });
+const posts = Array.isArray(postsData) ? postsData : (postsData.posts || []);
 const state = readJson(STATE, { publishedIds: [], log: [] });
 const metaList = (readJson(META, { posts: [] }).posts) || [];
 
@@ -229,9 +231,9 @@ if (dry) {
   process.exit(0);
 }
 
-// 写 posts.json（追加）
+// 写 posts.json（追加，保持 { posts: [...] } 结构）
 posts.push(...newPosts);
-fs.writeFileSync(POSTS, JSON.stringify(posts, null, 2) + '\n', 'utf8');
+fs.writeFileSync(POSTS, JSON.stringify({ posts }, null, 2) + '\n', 'utf8');
 
 // 写状态
 state.publishedIds = [...published, ...picked.map(p => Number(p.id))];

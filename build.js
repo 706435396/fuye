@@ -19,8 +19,8 @@ const PUBLIC = path.join(ROOT, 'public');
 const OUT = path.join(ROOT, 'dist');
 
 const site = JSON.parse(fs.readFileSync(path.join(DATA, 'site.json'), 'utf8'));
-const categories = JSON.parse(fs.readFileSync(path.join(DATA, 'categories.json'), 'utf8'));
-const posts = JSON.parse(fs.readFileSync(path.join(DATA, 'posts.json'), 'utf8'));
+const categories = JSON.parse(fs.readFileSync(path.join(DATA, 'categories.json'), 'utf8')).categories;
+const posts = JSON.parse(fs.readFileSync(path.join(DATA, 'posts.json'), 'utf8')).posts;
 const platforms = JSON.parse(fs.readFileSync(path.join(DATA, 'platforms.json'), 'utf8'));
 const scams = JSON.parse(fs.readFileSync(path.join(DATA, 'scams.json'), 'utf8'));
 const blogColumns = JSON.parse(fs.readFileSync(path.join(DATA, 'blog-columns.json'), 'utf8'));
@@ -1633,15 +1633,22 @@ function buildSearchIndex() {
   })));
 }
 
-function copyStatic() {
-  if (fs.existsSync(PUBLIC)) {
-    for (const f of fs.readdirSync(PUBLIC)) {
-      const src = path.join(PUBLIC, f);
-      if (fs.statSync(src).isFile()) {
-        writeFile(f, fs.readFileSync(src, 'utf8'));
-      }
+// 递归复制 public 下的所有文件（含 admin/ 等子目录，供 Decap CMS 后台使用）
+function copyStaticDir(dir, relPrefix = '') {
+  if (!fs.existsSync(dir)) return;
+  for (const f of fs.readdirSync(dir)) {
+    const src = path.join(dir, f);
+    const rel = relPrefix ? `${relPrefix}/${f}` : f;
+    if (fs.statSync(src).isDirectory()) {
+      copyStaticDir(src, rel);
+    } else {
+      writeFile(rel, fs.readFileSync(src, 'utf8'));
     }
   }
+}
+
+function copyStatic() {
+  copyStaticDir(PUBLIC);
   // 拷贝 assets
   for (const dir of ['css', 'js']) {
     const srcDir = path.join(ASSETS, dir);
