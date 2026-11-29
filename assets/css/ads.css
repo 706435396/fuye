@@ -29,6 +29,22 @@ html[data-theme="dark"] .ad-smart-slot .smart-card { background: rgba(255,255,25
 .portal-side .ad-native-slot { padding: 6px; }
 .portal-side .ad-native-slot img, .portal-side .ad-native-slot iframe { max-width: 100% !important; height: auto !important; }
 
+/* 引导式弹窗入口：用户点击后才加载弹窗脚本 */
+.ad-pop-gate { padding: 6px 16px; }
+.pop-gate-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 1px dashed var(--border); border-radius: 10px; background: var(--bg-soft); text-align: left; cursor: pointer; transition: .18s; font-family: inherit; }
+html[data-theme="dark"] .pop-gate-btn { background: rgba(255,255,255,.03); }
+.pop-gate-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+.pop-gate-btn:disabled { opacity: .6; cursor: default; }
+.pgb-ico { flex-shrink: 0; width: 42px; height: 42px; display: grid; place-items: center; font-size: 1.2rem; border-radius: 10px; background: var(--bg-elevated); }
+.pgb-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pgb-body strong { font-size: .92rem; color: var(--text); }
+.pgb-body small { font-size: .76rem; color: var(--text-3); }
+.pgb-cta { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--primary); border: 1px solid var(--primary); padding: 7px 13px; border-radius: 999px; }
+@media (max-width: 480px) {
+  .pgb-body small { display: none; }
+  .pgb-cta { font-size: .75rem; padding: 6px 11px; }
+}
+
 @media (max-width: 640px) {
   .ad-banner-slot { display: none !important; }
   .ad-native-slot { margin: 16px 8px; padding: 8px; }

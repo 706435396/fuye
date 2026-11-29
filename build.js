@@ -294,19 +294,37 @@ function adSmartLink(lang) {
 </div>`;
 }
 
-function adPopunder() {
-  return `<script data-cfasync="false">
+function adPopunder(lang) {
+  const label = lang === 'en' ? 'Sponsored' : '推广';
+  const title = lang === 'en' ? 'Unlock the full resource list' : '解锁完整资源清单';
+  const hint = lang === 'en' ? 'Click the button, then keep browsing' : '点击按钮后继续浏览';
+  const cta = lang === 'en' ? 'Unlock →' : '解锁 →';
+  const done = lang === 'en' ? 'Unlocked — keep browsing' : '已解锁，继续浏览即可';
+  return `<div class="ad-slot ad-pop-gate"><span class="ad-label">${label}</span>
+  <button type="button" class="pop-gate-btn" id="popGateBtn">
+    <span class="pgb-ico">🎁</span>
+    <span class="pgb-body"><strong>${title}</strong><small>${hint}</small></span>
+    <span class="pgb-cta">${cta}</span>
+  </button>
+</div>
+<script data-cfasync="false">
 (function(){
   try{
-    if(window.innerWidth<768||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;
-    var KEY='fuye_ad_popunder_ts',NOW=Date.now(),LAST=parseInt(localStorage.getItem(KEY)||'0',10);
-    if(NOW-LAST<86400000)return;
-    localStorage.setItem(KEY,String(NOW));
-    setTimeout(function(){
+    var btn=document.getElementById('popGateBtn'); if(!btn)return;
+    var wrap=btn.parentNode;
+    var KEY='fuye_ad_popunder_ts';
+    function capped(){try{return Date.now()-parseInt(localStorage.getItem(KEY)||'0',10)<86400000;}catch(e){return false;}}
+    // 移动端或 24h 内已解锁：不展示入口
+    if(window.innerWidth<768||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||capped()){wrap.style.display='none';return;}
+    btn.addEventListener('click',function(){
+      if(capped())return;
+      try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}
+      btn.disabled=true;
+      var sub=btn.querySelector('.pgb-body small'); if(sub)sub.textContent='${done}';
       var s=document.createElement('script');
       s.src='${AD_POPUNDER_SRC}';s.async=true;s.setAttribute('data-cfasync','false');
       document.head.appendChild(s);
-    },3000);
+    });
   }catch(e){}
 })();
 <\/script>`;
@@ -349,7 +367,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 
   const isArticle = (canonicalHref || '').indexOf('/post/') === 0;
   const adFooter = isArticle ? adBanner() : ''; // 门户页通栏广告已移入右栏底部（portalSide）
-  const adTail = isArticle ? adPopunder() : '';
+  const adTail = ''; // 弹窗已改为文章正文末尾的引导式按钮，不再自动注入
 
   const catList = platforms.categories.slice(0, 6).map(c =>
     `<a href="${link(`/platform/${c.id}.html`, lang, prefix)}">${esc(lang === 'en' ? c.nameEn : c.name)}</a>`
@@ -923,7 +941,8 @@ function buildPost(post, lang) {
   </aside>
 </div>
 ${relatedHtml}
-${adSmartLink(lang)}`;
+${adSmartLink(lang)}
+${adPopunder(lang)}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
