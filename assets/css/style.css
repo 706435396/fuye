@@ -833,3 +833,13 @@ html[data-theme="dark"] .portal-submit-hero { background: linear-gradient(120deg
 .portal-submit-hero .btn { white-space: nowrap; }
 .portal-submit-mail { padding: 14px 18px; font-size: .82rem; color: var(--text-3); }
 .portal-submit-mail a { color: var(--primary); }
+
+
+/* ===== 面板底部分类标签条（小分类） ===== */
+.mini-cats { padding: 14px 16px 16px; border-top: 1px solid var(--border); background: var(--bg-soft); }
+html[data-theme="dark"] .mini-cats { background: rgba(255,255,255,.02); }
+.mini-cats-title { font-size: .78rem; font-weight: 700; color: var(--text-3); margin-bottom: 10px; letter-spacing: .02em; }
+.mini-cats-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.mini-cat-chip { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; line-height: 1.4; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-2); text-decoration: none; transition: .18s; }
+.mini-cat-chip:hover { border-color: var(--mc-color, var(--primary)); color: var(--mc-color, var(--primary)); transform: translateY(-1px); }
+.mini-cat-chip .mc-ico { font-size: .9rem; }

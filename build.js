@@ -671,6 +671,16 @@ function portalNetdiskRows(lang, prefix) {
     </div>`;
 }
 
+// 面板底部分类标签条（小分类）：一行紧凑标签，点击跳转对应分类
+function portalMiniCats(lang, prefix, title, items) {
+  const L = (zh, en) => lang === 'en' ? en : zh;
+  const chips = items.map(it => `<a href="${it.href}" class="mini-cat-chip"${it.color ? ` style="--mc-color:${it.color}"` : ''}>${it.icon ? `<span class="mc-ico">${esc(it.icon)}</span>` : ''}${esc(it.text)}</a>`).join('');
+  return `<div class="mini-cats">
+    <div class="mini-cats-title">${esc(L(title.zh, title.en))}</div>
+    <div class="mini-cats-list">${chips}</div>
+  </div>`;
+}
+
 // 门户框架：横幅 + 红Tab + 两栏（左侧内容 + 右侧栏）
 function portalShell({ banner, tabs, main, lang, prefix, mainClass, mainId }) {
   const cls = `portal-main${mainClass ? ' ' + mainClass : ''}`;
@@ -696,10 +706,18 @@ function buildHome(lang) {
   const panels = `
   <div class="portal-panel is-active" data-panel="home">
     ${portalRowsHtml(sortedPosts().slice(0, 12), lang, prefix, { firstTop: true })}
+    ${portalMiniCats(lang, prefix, { zh: '按分类浏览', en: 'Browse by category' }, categories.map(c => ({
+      text: L(c.name, c.nameEn), icon: c.icon, color: c.color,
+      href: link(`/category/${c.slug}.html`, lang, prefix)
+    })))}
     <div class="panel-more"><a href="${link('/all.html', lang, prefix)}">${L('查看全部文章', 'View all articles')} →</a></div>
   </div>
   <div class="portal-panel" data-panel="platforms" hidden>
     ${portalPlatformRows(lang, prefix)}
+    ${portalMiniCats(lang, prefix, { zh: '按平台类型', en: 'By platform type' }, platforms.categories.map(c => ({
+      text: L(c.name, c.nameEn), icon: c.icon, color: c.color,
+      href: link(`/platform/${c.id}.html`, lang, prefix)
+    })))}
     <div class="panel-more"><a href="${link('/platforms.html', lang, prefix)}">${L('进入靠谱赚钱', 'Explore legit earnings')} →</a></div>
   </div>
   <div class="portal-panel" data-panel="usdt" hidden>
@@ -707,6 +725,10 @@ function buildHome(lang) {
   </div>
   <div class="portal-panel" data-panel="magic" hidden>
     ${portalMagicRows(lang, prefix)}
+    ${portalMiniCats(lang, prefix, { zh: '按工具类型', en: 'By tool type' }, magic.categories.map((c, i) => ({
+      text: L(c.name.zh, c.name.en), icon: c.icon,
+      href: link('/magic.html', lang, prefix) + `#magic-cat-${i}`
+    })))}
   </div>
   <div class="portal-panel" data-panel="adsterra" hidden>
     ${portalAdsterraRows(lang, prefix)}
@@ -1012,13 +1034,13 @@ function buildMagic(lang) {
   const prefix = lang === 'en' ? '../' : '';
   const L = (zh, en) => lang === 'en' ? en : zh;
 
-  const catsHtml = magic.categories.map(cat => {
+  const catsHtml = magic.categories.map((cat, ci) => {
     const tools = cat.tools.map(t => `<article class="magic-tool">
         <div class="mt-head"><h3>${esc(t.name)}</h3><span class="mt-type">${esc(L(t.type.zh, t.type.en))}</span></div>
         <div class="mt-spec"><span>💲 ${esc(L(t.cost.zh, t.cost.en))}</span></div>
         <p class="mt-note">${esc(L(t.note.zh, t.note.en))}</p>
       </article>`).join('');
-    return `<section class="magic-cat">
+    return `<section class="magic-cat" id="magic-cat-${ci}">
       <h2 class="magic-cat-title"><span class="mct-icon">${cat.icon}</span>${esc(L(cat.name.zh, cat.name.en))}</h2>
       <p class="magic-cat-desc">${esc(L(cat.desc.zh, cat.desc.en))}</p>
       <div class="magic-tools">${tools}</div>
