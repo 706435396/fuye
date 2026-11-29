@@ -279,33 +279,29 @@ function adNative() {
 </div>`;
 }
 
-function adSmartLink(lang) {
+// 图片广告统一路径（占位图，后续替换文件内容即可，无需改代码）
+const AD_IMG = 'assets/images/ad-placeholder.svg';
+
+function adSmartLink(lang, prefix) {
   const label = lang === 'en' ? 'Sponsored' : '推广';
-  const title = lang === 'en' ? 'Recommended for you' : '为你推荐';
-  const desc = lang === 'en' ? 'Handpicked tools and resources — take a look' : '精选实用工具与资源，点击查看';
-  const cta = lang === 'en' ? 'View now →' : '立即查看 →';
-  return `<div class="ad-slot ad-smart-slot">
+  const alt = lang === 'en' ? 'Sponsored recommendation' : '推广推荐';
+  return `<div class="ad-slot ad-img-slot">
   <span class="ad-label">${label}</span>
-  <a class="smart-card" href="${AD_SMARTLINK_URL}" target="_blank" rel="noopener sponsored nofollow">
-    <span class="smart-card-ico">✨</span>
-    <span class="smart-card-body"><strong>${title}</strong><small>${desc}</small></span>
-    <span class="smart-card-cta">${cta}</span>
+  <a class="ad-img-link" href="${AD_SMARTLINK_URL}" target="_blank" rel="noopener sponsored nofollow">
+    <img src="${prefix}${AD_IMG}" alt="${alt}" loading="lazy" decoding="async">
   </a>
 </div>`;
 }
 
-function adPopunder(lang) {
+function adPopunder(lang, prefix) {
   const label = lang === 'en' ? 'Sponsored' : '推广';
-  const title = lang === 'en' ? 'Unlock the full resource list' : '解锁完整资源清单';
-  const hint = lang === 'en' ? 'Click the button, then keep browsing' : '点击按钮后继续浏览';
-  const cta = lang === 'en' ? 'Unlock →' : '解锁 →';
+  const alt = lang === 'en' ? 'Sponsored recommendation' : '推广推荐';
   const done = lang === 'en' ? 'Unlocked — keep browsing' : '已解锁，继续浏览即可';
-  return `<div class="ad-slot ad-smart-slot"><span class="ad-label">${label}</span>
-  <button type="button" class="smart-card smart-card-btn" id="popGateBtn">
-    <span class="smart-card-ico">🎁</span>
-    <span class="smart-card-body"><strong>${title}</strong><small>${hint}</small></span>
-    <span class="smart-card-cta">${cta}</span>
+  return `<div class="ad-slot ad-img-slot"><span class="ad-label">${label}</span>
+  <button type="button" class="ad-img-link ad-img-btn" id="popGateBtn">
+    <img src="${prefix}${AD_IMG}" alt="${alt}" loading="lazy" decoding="async">
   </button>
+  <div class="ad-img-hint" id="popGateHint"></div>
 </div>
 <script data-cfasync="false">
 (function(){
@@ -320,7 +316,7 @@ function adPopunder(lang) {
       if(capped())return;
       try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}
       btn.disabled=true;
-      var sub=btn.querySelector('.smart-card-body small'); if(sub)sub.textContent='${done}';
+      var hint=document.getElementById('popGateHint'); if(hint)hint.textContent='${done}';
       var s=document.createElement('script');
       s.src='${AD_POPUNDER_SRC}';s.async=true;s.setAttribute('data-cfasync','false');
       document.head.appendChild(s);
@@ -941,8 +937,8 @@ function buildPost(post, lang) {
   </aside>
 </div>
 ${relatedHtml}
-${adSmartLink(lang)}
-${adPopunder(lang)}`;
+${adSmartLink(lang, prefix)}
+${adPopunder(lang, prefix)}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
