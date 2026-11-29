@@ -5,9 +5,20 @@
 .ad-banner-slot iframe { max-width: 100%; }
 .ad-native-slot { padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; background: var(--bg-soft); }
 html[data-theme="dark"] .ad-native-slot { background: rgba(255,255,255,.02); }
-.ad-smart-slot { padding: 12px; border-top: 1px solid var(--border); }
-.ad-smart-slot a { color: var(--text-2); font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
-.ad-smart-slot a:hover { color: var(--primary); }
+.ad-smart-slot { padding: 16px; border-top: 1px solid var(--border); }
+/* 智能链接推荐卡片：广告标识 + 图标 + 标题/描述 + CTA */
+.ad-smart-slot .smart-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); text-decoration: none; transition: .18s; }
+html[data-theme="dark"] .ad-smart-slot .smart-card { background: rgba(255,255,255,.03); }
+.ad-smart-slot .smart-card:hover { border-color: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.smart-card-ico { flex-shrink: 0; width: 42px; height: 42px; display: grid; place-items: center; font-size: 1.3rem; border-radius: 10px; background: linear-gradient(135deg,#e5484d,#f08c00); }
+.smart-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.smart-card-body strong { font-size: .95rem; color: var(--text); }
+.smart-card-body small { font-size: .78rem; color: var(--text-3); }
+.smart-card-cta { flex-shrink: 0; font-size: .82rem; font-weight: 700; color: #fff; background: var(--primary); padding: 8px 14px; border-radius: 999px; }
+@media (max-width: 480px) {
+  .smart-card-body small { display: none; }
+  .smart-card-cta { padding: 7px 11px; }
+}
 
 /* 右栏底部广告块：窄栏（290px）自适应 */
 .portal-side .ad-portal-block { margin: 0; padding: 12px 10px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }

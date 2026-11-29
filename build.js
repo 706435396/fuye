@@ -281,8 +281,17 @@ function adNative() {
 
 function adSmartLink(lang) {
   const label = lang === 'en' ? 'Sponsored' : '推广';
-  const text = lang === 'en' ? 'Recommended for you' : '为你推荐';
-  return `<div class="ad-slot ad-smart-slot"><span class="ad-label">${label}</span><a href="${AD_SMARTLINK_URL}" target="_blank" rel="noopener sponsored nofollow">${text}</a></div>`;
+  const title = lang === 'en' ? 'Recommended for you' : '为你推荐';
+  const desc = lang === 'en' ? 'Handpicked tools and resources — take a look' : '精选实用工具与资源，点击查看';
+  const cta = lang === 'en' ? 'View now →' : '立即查看 →';
+  return `<div class="ad-slot ad-smart-slot">
+  <span class="ad-label">${label}</span>
+  <a class="smart-card" href="${AD_SMARTLINK_URL}" target="_blank" rel="noopener sponsored nofollow">
+    <span class="smart-card-ico">✨</span>
+    <span class="smart-card-body"><strong>${title}</strong><small>${desc}</small></span>
+    <span class="smart-card-cta">${cta}</span>
+  </a>
+</div>`;
 }
 
 function adPopunder() {
