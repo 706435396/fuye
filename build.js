@@ -265,17 +265,17 @@ function postCard(post, lang, prefix) {
 const AD_POPUNDER_SRC = 'https://afders.org/1/22d68cc87f10a4d89e839bef9b9f2944';
 const AD_SMARTLINK_URL = 'https://arwf.org/4/24edb5dcbb2df1302a4864241851789a';
 
-function adBanner() {
+function adBanner(lang) {
   return `<div class="ad-slot ad-banner-slot">
-<span class="ad-label">广告</span>
+<span class="ad-label">${lang === 'en' ? 'AD' : '广告'}</span>
 <script>atOptions={"key":"8b64cf64ecaa85edecefe732c0518a2c","format":"iframe","height":60,"width":468,"params":{}};<\/script>
 <script data-cfasync="false" src="https://bicea.org/22/8b64cf64ecaa85edecefe732c0518a2c"><\/script>
 </div>`;
 }
 
-function adNative() {
+function adNative(lang) {
   return `<div class="ad-slot ad-native-slot">
-<span class="ad-label">广告</span>
+<span class="ad-label">${lang === 'en' ? 'AD' : '广告'}</span>
 <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/5d13d6f2bfa986aed76ff2f25d843682"><\/script>
 <div id="container-5d13d6f2bfa986aed76ff2f25d843682"></div>
 </div>`;
@@ -327,8 +327,8 @@ function adPopunder(lang, prefix) {
 <\/script>`;
 }
 
-function adPortalBlock() {
-  return `<section class="ad-portal-block">${adBanner()}${adNative()}</section>`;
+function adPortalBlock(lang) {
+  return `<section class="ad-portal-block">${adBanner(lang)}${adNative(lang)}</section>`;
 }
 
 function injectAfterNthParagraph(html, n, insert) {
@@ -525,7 +525,7 @@ function portalSide(lang, prefix) {
       <h4><span class="ps-bar" style="background:#f08c00"></span>${L('文章归档', 'Archives')}<span class="ps-dots"><i></i><i></i><i></i></span></h4>
       <div class="ps-inner"><div class="ps-arch">${archiveRows}</div></div>
     </div>
-    ${adPortalBlock()}
+    ${adPortalBlock(lang)}
   </aside>`;
 }
 
@@ -921,7 +921,7 @@ function buildPost(post, lang) {
     </header>
     <div class="article-hero" style="--card-color:${cat.color}">${post.emoji}</div>
     <div class="article-content">${bodyHtml}</div>
-    <div class="article-ad-inline">${adBanner()}</div>
+    <div class="article-ad-inline">${adBanner(lang)}</div>
     <div class="article-share">
       <span>${t('share', lang)}:</span>
       <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(absUrlLang(canonicalHref, lang))}" target="_blank" rel="noopener" class="share-btn">𝕏</a>
@@ -937,7 +937,7 @@ function buildPost(post, lang) {
       <p>${t('communityDesc', lang)}</p>
       <a href="${link('/submit.html', lang, prefix)}">${t('communityBtn', lang)} →</a>
     </div>
-    <div class="article-side-ad">${adNative()}</div>
+    <div class="article-side-ad">${adNative(lang)}</div>
     <div class="article-side-imgads">${adSmartLink(lang, prefix)}${adPopunder(lang, prefix)}</div>
   </aside>
 </div>
