@@ -22,98 +22,101 @@ collections:
   - name: posts
     label: 📝 文章
     label_singular: 文章
-    file: data/posts.json
     description: 全部文章（标题、摘要、正文）。正文按段落块编辑。
-    fields:
-      - label: 文章列表
-        name: posts
-        widget: list
-        summary: '{{fields.title}}（{{fields.slug}}）'
-        collapsed: true
+    files:
+      - name: posts
+        label: 📝 文章
+        file: data/posts.json
         fields:
-          - { label: 'ID', name: id, widget: number, value_type: int }
-          - { label: 'Slug（英文短名）', name: slug, widget: string, hint: '用于文章链接，如 best-side-hustles-2026' }
-          - { label: '分类 slug', name: category, widget: string, hint: '如 side-hustles / scams' }
-          - { label: '中文标题', name: title, widget: string }
-          - { label: '英文标题', name: titleEn, widget: string }
-          - { label: '中文摘要', name: excerpt, widget: text }
-          - { label: '英文摘要', name: excerptEn, widget: text }
-          - { label: '日期', name: date, widget: date, format: 'YYYY-MM-DD' }
-          - { label: '阅读时长（分钟）', name: readTime, widget: number, value_type: int }
-          - { label: '精选', name: featured, widget: boolean, default: false }
-          - { label: 'Emoji', name: emoji, widget: string }
-          - label: 中文标签
-            name: tags
+          - label: 文章列表
+            name: posts
             widget: list
-            field: { label: 标签, name: tag, widget: string }
-          - label: 英文标签
-            name: tagsEn
-            widget: list
-            field: { label: Tag, name: tag, widget: string }
-          - label: 正文（中英段落块）
-            name: content
-            widget: object
+            summary: '{{fields.title}}（{{fields.slug}}）'
+            collapsed: true
             fields:
-              - label: 中文段落
-                name: zh
+              - { label: 'ID', name: id, widget: number, value_type: int }
+              - { label: 'Slug（英文短名）', name: slug, widget: string, hint: '用于文章链接，如 best-side-hustles-2026' }
+              - { label: '分类 slug', name: category, widget: string, hint: '如 side-hustles / scams' }
+              - { label: '中文标题', name: title, widget: string }
+              - { label: '英文标题', name: titleEn, widget: string }
+              - { label: '中文摘要', name: excerpt, widget: text }
+              - { label: '英文摘要', name: excerptEn, widget: text }
+              - { label: '日期', name: date, widget: date, format: 'YYYY-MM-DD' }
+              - { label: '阅读时长（分钟）', name: readTime, widget: number, value_type: int }
+              - { label: '精选', name: featured, widget: boolean, default: false }
+              - { label: 'Emoji', name: emoji, widget: string }
+              - label: 中文标签
+                name: tags
                 widget: list
-                summary: '{{fields.type}}: {{fields.text}}'
-                collapsed: true
-                fields:
-                  - label: 类型
-                    name: type
-                    widget: select
-                    options: [p, h2, ul, ol, tip, table, img]
-                  - { label: 文本, name: text, widget: text, required: false }
-                  - { label: 提示框标题, name: title, widget: string, required: false }
-                  - label: 列表项
-                    name: items
-                    widget: list
-                    field: { label: 项, name: item, widget: string }
-                    required: false
-                  - { label: 表头, name: head, widget: list, field: { label: 列, name: col, widget: string }, required: false }
-                  - label: 表格行
-                    name: rows
-                    widget: list
-                    required: false
-                    field:
-                      label: 行
-                      name: row
-                      widget: list
-                      field: { label: 单元格, name: cell, widget: string }
-                  - { label: 图片路径, name: src, widget: string, required: false }
-                  - { label: 图片说明, name: caption, widget: string, required: false }
-              - label: English paragraphs
-                name: en
+                field: { label: 标签, name: tag, widget: string }
+              - label: 英文标签
+                name: tagsEn
                 widget: list
-                summary: '{{fields.type}}: {{fields.text}}'
-                collapsed: true
+                field: { label: Tag, name: tag, widget: string }
+              - label: 正文（中英段落块）
+                name: content
+                widget: object
                 fields:
-                  - label: 类型
-                    name: type
-                    widget: select
-                    options: [p, h2, ul, ol, tip, table, img]
-                  - { label: 文本, name: text, widget: text, required: false }
-                  - { label: 提示框标题, name: title, widget: string, required: false }
-                  - label: 列表项
-                    name: items
+                  - label: 中文段落
+                    name: zh
                     widget: list
-                    field: { label: 项, name: item, widget: string }
-                    required: false
-                  - { label: 表头, name: head, widget: list, field: { label: 列, name: col, widget: string }, required: false }
-                  - label: 表格行
-                    name: rows
+                    summary: '{{fields.type}}: {{fields.text}}'
+                    collapsed: true
+                    fields:
+                      - label: 类型
+                        name: type
+                        widget: select
+                        options: [p, h2, ul, ol, tip, table, img]
+                      - { label: 文本, name: text, widget: text, required: false }
+                      - { label: 提示框标题, name: title, widget: string, required: false }
+                      - label: 列表项
+                        name: items
+                        widget: list
+                        field: { label: 项, name: item, widget: string }
+                        required: false
+                      - { label: 表头, name: head, widget: list, field: { label: 列, name: col, widget: string }, required: false }
+                      - label: 表格行
+                        name: rows
+                        widget: list
+                        required: false
+                        field:
+                          label: 行
+                          name: row
+                          widget: list
+                          field: { label: 单元格, name: cell, widget: string }
+                      - { label: 图片路径, name: src, widget: string, required: false }
+                      - { label: 图片说明, name: caption, widget: string, required: false }
+                  - label: English paragraphs
+                    name: en
                     widget: list
-                    required: false
-                    field:
-                      label: 行
-                      name: row
-                      widget: list
-                      field: { label: 单元格, name: cell, widget: string }
-                  - { label: 图片路径, name: src, widget: string, required: false }
-                  - { label: 图片说明, name: caption, widget: string, required: false }
+                    summary: '{{fields.type}}: {{fields.text}}'
+                    collapsed: true
+                    fields:
+                      - label: 类型
+                        name: type
+                        widget: select
+                        options: [p, h2, ul, ol, tip, table, img]
+                      - { label: 文本, name: text, widget: text, required: false }
+                      - { label: 提示框标题, name: title, widget: string, required: false }
+                      - label: 列表项
+                        name: items
+                        widget: list
+                        field: { label: 项, name: item, widget: string }
+                        required: false
+                      - { label: 表头, name: head, widget: list, field: { label: 列, name: col, widget: string }, required: false }
+                      - label: 表格行
+                        name: rows
+                        widget: list
+                        required: false
+                        field:
+                          label: 行
+                          name: row
+                          widget: list
+                          field: { label: 单元格, name: cell, widget: string }
+                      - { label: 图片路径, name: src, widget: string, required: false }
+                      - { label: 图片说明, name: caption, widget: string, required: false }
 
-  # ---------- 2. 站点配置 ----------
+      # ---------- 2. 站点配置 ----------
   - name: site
     label: ⚙️ 站点设置
     files:
@@ -171,481 +174,184 @@ collections:
   # ---------- 3. 分类 ----------
   - name: categories
     label: 🗂️ 文章分类
-    file: data/categories.json
-    fields:
-      - label: 分类列表
-        name: categories
-        widget: list
-        summary: '{{fields.name}}（{{fields.slug}}）'
+    files:
+      - name: categories
+        label: 🗂️ 文章分类
+        file: data/categories.json
         fields:
-          - { label: Slug, name: slug, widget: string }
-          - { label: 名称（中）, name: name, widget: string }
-          - { label: 名称（英）, name: nameEn, widget: string }
-          - { label: 描述（中）, name: description, widget: string }
-          - { label: 描述（英）, name: descriptionEn, widget: string }
-          - { label: Icon, name: icon, widget: string }
-          - { label: 颜色, name: color, widget: string }
+          - label: 分类列表
+            name: categories
+            widget: list
+            summary: '{{fields.name}}（{{fields.slug}}）'
+            fields:
+              - { label: Slug, name: slug, widget: string }
+              - { label: 名称（中）, name: name, widget: string }
+              - { label: 名称（英）, name: nameEn, widget: string }
+              - { label: 描述（中）, name: description, widget: string }
+              - { label: 描述（英）, name: descriptionEn, widget: string }
+              - { label: Icon, name: icon, widget: string }
+              - { label: 颜色, name: color, widget: string }
 
-  # ---------- 4. 靠谱赚钱 ----------
+      # ---------- 4. 靠谱赚钱 ----------
   - name: platforms
     label: 💰 靠谱赚钱
-    file: data/platforms.json
-    fields:
-      - { label: 说明, name: note, widget: text }
-      - label: 平台分类
-        name: categories
-        widget: list
-        summary: '{{fields.name}}'
-        collapsed: true
+    files:
+      - name: platforms
+        label: 💰 靠谱赚钱
+        file: data/platforms.json
         fields:
-          - { label: ID, name: id, widget: string }
-          - { label: Icon, name: icon, widget: string }
-          - { label: 颜色, name: color, widget: string }
-          - { label: 分类名（中）, name: name, widget: string }
-          - { label: 分类名（英）, name: nameEn, widget: string }
-          - { label: 分类说明（中）, name: desc, widget: text }
-          - { label: 分类说明（英）, name: descEn, widget: text }
-          - label: 平台列表
-            name: platforms
+          - { label: 说明, name: note, widget: text }
+          - label: 平台分类
+            name: categories
             widget: list
             summary: '{{fields.name}}'
             collapsed: true
             fields:
-              - { label: 平台名, name: name, widget: string }
-              - { label: 类型（中）, name: type, widget: string }
-              - { label: 类型（英）, name: typeEn, widget: string }
-              - { label: 提现门槛（中）, name: minWithdraw, widget: string }
-              - { label: 提现门槛（英）, name: minWithdrawEn, widget: string }
-              - { label: 币种（中）, name: currency, widget: string, required: false }
-              - { label: 币种（英）, name: currencyEn, widget: string, required: false }
-              - { label: 结算方式（中）, name: settle, widget: string, required: false }
-              - { label: 结算方式（英）, name: settleEn, widget: string, required: false }
-              - label: 优点（中）
-                name: pros
+              - { label: ID, name: id, widget: string }
+              - { label: Icon, name: icon, widget: string }
+              - { label: 颜色, name: color, widget: string }
+              - { label: 分类名（中）, name: name, widget: string }
+              - { label: 分类名（英）, name: nameEn, widget: string }
+              - { label: 分类说明（中）, name: desc, widget: text }
+              - { label: 分类说明（英）, name: descEn, widget: text }
+              - label: 平台列表
+                name: platforms
                 widget: list
-                field: { label: 项, name: item, widget: string }
-              - label: 优点（英）
-                name: prosEn
-                widget: list
-                field: { label: 项, name: item, widget: string }
-              - label: 缺点（中）
-                name: cons
-                widget: list
-                field: { label: 项, name: item, widget: string }
-              - label: 缺点（英）
-                name: consEn
-                widget: list
-                field: { label: 项, name: item, widget: string }
-              - { label: 定位（中）, name: level, widget: string, required: false }
-              - { label: 定位（英）, name: levelEn, widget: string, required: false }
+                summary: '{{fields.name}}'
+                collapsed: true
+                fields:
+                  - { label: 平台名, name: name, widget: string }
+                  - { label: 类型（中）, name: type, widget: string }
+                  - { label: 类型（英）, name: typeEn, widget: string }
+                  - { label: 提现门槛（中）, name: minWithdraw, widget: string }
+                  - { label: 提现门槛（英）, name: minWithdrawEn, widget: string }
+                  - { label: 币种（中）, name: currency, widget: string, required: false }
+                  - { label: 币种（英）, name: currencyEn, widget: string, required: false }
+                  - { label: 结算方式（中）, name: settle, widget: string, required: false }
+                  - { label: 结算方式（英）, name: settleEn, widget: string, required: false }
+                  - label: 优点（中）
+                    name: pros
+                    widget: list
+                    field: { label: 项, name: item, widget: string }
+                  - label: 优点（英）
+                    name: prosEn
+                    widget: list
+                    field: { label: 项, name: item, widget: string }
+                  - label: 缺点（中）
+                    name: cons
+                    widget: list
+                    field: { label: 项, name: item, widget: string }
+                  - label: 缺点（英）
+                    name: consEn
+                    widget: list
+                    field: { label: 项, name: item, widget: string }
+                  - { label: 定位（中）, name: level, widget: string, required: false }
+                  - { label: 定位（英）, name: levelEn, widget: string, required: false }
 
-  # ---------- 5. 骗局拆解 ----------
+      # ---------- 5. 骗局拆解 ----------
   - name: scams
     label: 🛡️ 骗局拆解
-    file: data/scams.json
-    fields:
-      - { label: 说明, name: note, widget: text }
-      - label: 骗局列表
-        name: scams
-        widget: list
-        summary: '{{fields.title}}'
-        collapsed: true
+    files:
+      - name: scams
+        label: 🛡️ 骗局拆解
+        file: data/scams.json
         fields:
-          - { label: ID, name: id, widget: string }
-          - { label: Icon, name: icon, widget: string }
-          - { label: 颜色, name: color, widget: string }
-          - { label: 日期, name: date, widget: string }
-          - { label: 标题（中）, name: title, widget: string }
-          - { label: 标题（英）, name: titleEn, widget: string }
-          - { label: 摘要（中）, name: summary, widget: text }
-          - { label: 摘要（英）, name: summaryEn, widget: text }
-          - label: 套路步骤
-            name: steps
+          - { label: 说明, name: note, widget: text }
+          - label: 骗局列表
+            name: scams
             widget: list
-            field: { label: 步骤, name: step, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-          - label: 危险信号（中）
-            name: redFlags
-            widget: list
-            field: { label: 项, name: item, widget: string }
-          - label: 危险信号（英）
-            name: redFlagsEn
-            widget: list
-            field: { label: 项, name: item, widget: string }
-          - { label: 结论（中）, name: verdict, widget: text }
-          - { label: 结论（英）, name: verdictEn, widget: text }
+            summary: '{{fields.title}}'
+            collapsed: true
+            fields:
+              - { label: ID, name: id, widget: string }
+              - { label: Icon, name: icon, widget: string }
+              - { label: 颜色, name: color, widget: string }
+              - { label: 日期, name: date, widget: string }
+              - { label: 标题（中）, name: title, widget: string }
+              - { label: 标题（英）, name: titleEn, widget: string }
+              - { label: 摘要（中）, name: summary, widget: text }
+              - { label: 摘要（英）, name: summaryEn, widget: text }
+              - label: 套路步骤
+                name: steps
+                widget: list
+                field: { label: 步骤, name: step, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+              - label: 危险信号（中）
+                name: redFlags
+                widget: list
+                field: { label: 项, name: item, widget: string }
+              - label: 危险信号（英）
+                name: redFlagsEn
+                widget: list
+                field: { label: 项, name: item, widget: string }
+              - { label: 结论（中）, name: verdict, widget: text }
+              - { label: 结论（英）, name: verdictEn, widget: text }
 
-  # ---------- 6. 博客专栏 ----------
+      # ---------- 6. 博客专栏 ----------
   - name: blog_columns
     label: 📚 博客专栏
-    file: data/blog-columns.json
-    fields:
-      - { label: 说明, name: note, widget: text }
-      - label: 专栏列表
-        name: columns
-        widget: list
-        summary: '{{fields.name}}'
-        collapsed: true
+    files:
+      - name: blog_columns
+        label: 📚 博客专栏
+        file: data/blog-columns.json
         fields:
-          - { label: ID, name: id, widget: string }
-          - { label: Icon, name: icon, widget: string }
-          - { label: 颜色, name: color, widget: string }
-          - { label: 名称（中）, name: name, widget: string }
-          - { label: 名称（英）, name: nameEn, widget: string }
-          - { label: 说明（中）, name: desc, widget: text }
-          - { label: 说明（英）, name: descEn, widget: text }
-          - label: 文章 slug 列表
-            name: slugs
-            widget: list
-            field: { label: Slug, name: slug, widget: string }
-
-  # ---------- 专题: 🪙 泰达币搬砖 ----------
-  - name: usdt
-    label: 🪙 泰达币搬砖
-    file: data/usdt.json
-    fields:
-      - label: 免责声明
-        name: note
-        widget: object
-        fields:
-          - { label: 中文, name: zh, widget: text }
-          - { label: English, name: en, widget: text }
-      - label: 头部
-        name: hero
-        widget: object
-        fields:
-          - label: 中文
-            name: zh
-            widget: object
-            fields:
-              - { label: 标题, name: title, widget: string }
-              - { label: 描述, name: desc, widget: text }
-          - label: English
-            name: en
-            widget: object
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Description, name: desc, widget: text }
-      - label: 步骤
-        name: steps
-        widget: list
-        summary: '{{fields.icon}} {{fields.title.zh}}'
-        collapsed: true
-        fields:
-          - { label: Icon, name: icon, widget: string }
-          - label: 标题
-            name: title
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 说明
-            name: desc
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: text }
-              - { label: English, name: en, widget: text }
-      - label: 玩法/格式表
-        name: plays
-        widget: object
-        fields:
-          - label: 表头
-            name: head
-            widget: list
-            field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
-          - label: 表格行
-            name: rows
-            widget: list
-            field:
-              label: 行
-              name: row
-              widget: list
-              field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: 风险提示
-        name: risks
-        widget: list
-        field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: FAQ
-        name: faq
-        widget: list
-        summary: '{{fields.q.zh}}'
-        collapsed: true
-        fields:
-          - label: 问题
-            name: q
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 回答
-            name: a
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: text }
-              - { label: English, name: en, widget: text }
-
-  # ---------- 专题: 📣 Adsterra变现 ----------
-  - name: adsterra
-    label: 📣 Adsterra变现
-    file: data/adsterra.json
-    fields:
-      - label: 免责声明
-        name: note
-        widget: object
-        fields:
-          - { label: 中文, name: zh, widget: text }
-          - { label: English, name: en, widget: text }
-      - label: 头部
-        name: hero
-        widget: object
-        fields:
-          - label: 中文
-            name: zh
-            widget: object
-            fields:
-              - { label: 标题, name: title, widget: string }
-              - { label: 描述, name: desc, widget: text }
-          - label: English
-            name: en
-            widget: object
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Description, name: desc, widget: text }
-      - label: 步骤
-        name: steps
-        widget: list
-        summary: '{{fields.icon}} {{fields.title.zh}}'
-        collapsed: true
-        fields:
-          - { label: Icon, name: icon, widget: string }
-          - label: 标题
-            name: title
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 说明
-            name: desc
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: text }
-              - { label: English, name: en, widget: text }
-      - label: 玩法/格式表
-        name: plays
-        widget: object
-        fields:
-          - label: 表头
-            name: head
-            widget: list
-            field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
-          - label: 表格行
-            name: rows
-            widget: list
-            field:
-              label: 行
-              name: row
-              widget: list
-              field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: 计费/判定表
-        name: models
-        widget: object
-        fields:
-          - label: 表头
-            name: head
-            widget: list
-            field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
-          - label: 表格行
-            name: rows
-            widget: list
-            field:
-              label: 行
-              name: row
-              widget: list
-              field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: 风险提示
-        name: risks
-        widget: list
-        field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: FAQ
-        name: faq
-        widget: list
-        summary: '{{fields.q.zh}}'
-        collapsed: true
-        fields:
-          - label: 问题
-            name: q
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 回答
-            name: a
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: text }
-              - { label: English, name: en, widget: text }
-
-  # ---------- 专题: ☁️ 网盘拉新 ----------
-  - name: netdisk
-    label: ☁️ 网盘拉新
-    file: data/netdisk.json
-    fields:
-      - label: 免责声明
-        name: note
-        widget: object
-        fields:
-          - { label: 中文, name: zh, widget: text }
-          - { label: English, name: en, widget: text }
-      - label: 头部
-        name: hero
-        widget: object
-        fields:
-          - label: 中文
-            name: zh
-            widget: object
-            fields:
-              - { label: 标题, name: title, widget: string }
-              - { label: 描述, name: desc, widget: text }
-          - label: English
-            name: en
-            widget: object
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Description, name: desc, widget: text }
-      - label: 步骤
-        name: steps
-        widget: list
-        summary: '{{fields.icon}} {{fields.title.zh}}'
-        collapsed: true
-        fields:
-          - { label: Icon, name: icon, widget: string }
-          - label: 标题
-            name: title
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 说明
-            name: desc
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: text }
-              - { label: English, name: en, widget: text }
-      - label: 玩法/格式表
-        name: plays
-        widget: object
-        fields:
-          - label: 表头
-            name: head
-            widget: list
-            field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
-          - label: 表格行
-            name: rows
-            widget: list
-            field:
-              label: 行
-              name: row
-              widget: list
-              field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: 计费/判定表
-        name: models
-        widget: object
-        fields:
-          - label: 表头
-            name: head
-            widget: list
-            field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
-          - label: 表格行
-            name: rows
-            widget: list
-            field:
-              label: 行
-              name: row
-              widget: list
-              field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: 风险提示
-        name: risks
-        widget: list
-        field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: FAQ
-        name: faq
-        widget: list
-        summary: '{{fields.q.zh}}'
-        collapsed: true
-        fields:
-          - label: 问题
-            name: q
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 回答
-            name: a
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: text }
-              - { label: English, name: en, widget: text }
-
-  # ---------- 专题: 魔法工具 ----------
-  - name: magic
-    label: 🪄 魔法工具
-    file: data/magic.json
-    fields:
-      - label: 免责声明
-        name: note
-        widget: object
-        fields:
-          - { label: 中文, name: zh, widget: text }
-          - { label: English, name: en, widget: text }
-      - label: 头部
-        name: hero
-        widget: object
-        fields:
-          - label: 中文
-            name: zh
-            widget: object
-            fields:
-              - { label: 标题, name: title, widget: string }
-              - { label: 描述, name: desc, widget: text }
-          - label: English
-            name: en
-            widget: object
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Description, name: desc, widget: text }
-      - label: 工具分类
-        name: categories
-        widget: list
-        summary: '{{fields.name.zh}}'
-        collapsed: true
-        fields:
-          - { label: Icon, name: icon, widget: string }
-          - label: 分类名
-            name: name
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 说明
-            name: desc
-            widget: object
-            fields:
-              - { label: 中文, name: zh, widget: text }
-              - { label: English, name: en, widget: text }
-          - label: 工具列表
-            name: tools
+          - { label: 说明, name: note, widget: text }
+          - label: 专栏列表
+            name: columns
             widget: list
             summary: '{{fields.name}}'
             collapsed: true
             fields:
-              - { label: 工具名, name: name, widget: string }
-              - label: 类型
-                name: type
+              - { label: ID, name: id, widget: string }
+              - { label: Icon, name: icon, widget: string }
+              - { label: 颜色, name: color, widget: string }
+              - { label: 名称（中）, name: name, widget: string }
+              - { label: 名称（英）, name: nameEn, widget: string }
+              - { label: 说明（中）, name: desc, widget: text }
+              - { label: 说明（英）, name: descEn, widget: text }
+              - label: 文章 slug 列表
+                name: slugs
+                widget: list
+                field: { label: Slug, name: slug, widget: string }
+
+      # ---------- 专题: 🪙 泰达币搬砖 ----------
+  - name: usdt
+    label: 🪙 泰达币搬砖
+    files:
+      - name: usdt
+        label: 🪙 泰达币搬砖
+        file: data/usdt.json
+        fields:
+          - label: 免责声明
+            name: note
+            widget: object
+            fields:
+              - { label: 中文, name: zh, widget: text }
+              - { label: English, name: en, widget: text }
+          - label: 头部
+            name: hero
+            widget: object
+            fields:
+              - label: 中文
+                name: zh
                 widget: object
                 fields:
-                  - { label: 中文, name: zh, widget: string }
-                  - { label: English, name: en, widget: string }
-              - label: 收费
-                name: cost
+                  - { label: 标题, name: title, widget: string }
+                  - { label: 描述, name: desc, widget: text }
+              - label: English
+                name: en
+                widget: object
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: desc, widget: text }
+          - label: 步骤
+            name: steps
+            widget: list
+            summary: '{{fields.icon}} {{fields.title.zh}}'
+            collapsed: true
+            fields:
+              - { label: Icon, name: icon, widget: string }
+              - label: 标题
+                name: title
                 widget: object
                 fields:
                   - { label: 中文, name: zh, widget: string }
@@ -656,25 +362,346 @@ collections:
                 fields:
                   - { label: 中文, name: zh, widget: text }
                   - { label: English, name: en, widget: text }
-      - label: 使用原则
-        name: principles
-        widget: list
-        field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
-      - label: FAQ
-        name: faq
-        widget: list
-        summary: '{{fields.q.zh}}'
-        collapsed: true
-        fields:
-          - label: 问题
-            name: q
+          - label: 玩法/格式表
+            name: plays
             widget: object
             fields:
-              - { label: 中文, name: zh, widget: string }
-              - { label: English, name: en, widget: string }
-          - label: 回答
-            name: a
+              - label: 表头
+                name: head
+                widget: list
+                field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
+              - label: 表格行
+                name: rows
+                widget: list
+                field:
+                  label: 行
+                  name: row
+                  widget: list
+                  field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: 风险提示
+            name: risks
+            widget: list
+            field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: FAQ
+            name: faq
+            widget: list
+            summary: '{{fields.q.zh}}'
+            collapsed: true
+            fields:
+              - label: 问题
+                name: q
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: 回答
+                name: a
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: text }
+                  - { label: English, name: en, widget: text }
+
+      # ---------- 专题: 📣 Adsterra变现 ----------
+  - name: adsterra
+    label: 📣 Adsterra变现
+    files:
+      - name: adsterra
+        label: 📣 Adsterra变现
+        file: data/adsterra.json
+        fields:
+          - label: 免责声明
+            name: note
             widget: object
             fields:
               - { label: 中文, name: zh, widget: text }
               - { label: English, name: en, widget: text }
+          - label: 头部
+            name: hero
+            widget: object
+            fields:
+              - label: 中文
+                name: zh
+                widget: object
+                fields:
+                  - { label: 标题, name: title, widget: string }
+                  - { label: 描述, name: desc, widget: text }
+              - label: English
+                name: en
+                widget: object
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: desc, widget: text }
+          - label: 步骤
+            name: steps
+            widget: list
+            summary: '{{fields.icon}} {{fields.title.zh}}'
+            collapsed: true
+            fields:
+              - { label: Icon, name: icon, widget: string }
+              - label: 标题
+                name: title
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: 说明
+                name: desc
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: text }
+                  - { label: English, name: en, widget: text }
+          - label: 玩法/格式表
+            name: plays
+            widget: object
+            fields:
+              - label: 表头
+                name: head
+                widget: list
+                field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
+              - label: 表格行
+                name: rows
+                widget: list
+                field:
+                  label: 行
+                  name: row
+                  widget: list
+                  field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: 计费/判定表
+            name: models
+            widget: object
+            fields:
+              - label: 表头
+                name: head
+                widget: list
+                field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
+              - label: 表格行
+                name: rows
+                widget: list
+                field:
+                  label: 行
+                  name: row
+                  widget: list
+                  field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: 风险提示
+            name: risks
+            widget: list
+            field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: FAQ
+            name: faq
+            widget: list
+            summary: '{{fields.q.zh}}'
+            collapsed: true
+            fields:
+              - label: 问题
+                name: q
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: 回答
+                name: a
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: text }
+                  - { label: English, name: en, widget: text }
+
+      # ---------- 专题: ☁️ 网盘拉新 ----------
+  - name: netdisk
+    label: ☁️ 网盘拉新
+    files:
+      - name: netdisk
+        label: ☁️ 网盘拉新
+        file: data/netdisk.json
+        fields:
+          - label: 免责声明
+            name: note
+            widget: object
+            fields:
+              - { label: 中文, name: zh, widget: text }
+              - { label: English, name: en, widget: text }
+          - label: 头部
+            name: hero
+            widget: object
+            fields:
+              - label: 中文
+                name: zh
+                widget: object
+                fields:
+                  - { label: 标题, name: title, widget: string }
+                  - { label: 描述, name: desc, widget: text }
+              - label: English
+                name: en
+                widget: object
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: desc, widget: text }
+          - label: 步骤
+            name: steps
+            widget: list
+            summary: '{{fields.icon}} {{fields.title.zh}}'
+            collapsed: true
+            fields:
+              - { label: Icon, name: icon, widget: string }
+              - label: 标题
+                name: title
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: 说明
+                name: desc
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: text }
+                  - { label: English, name: en, widget: text }
+          - label: 玩法/格式表
+            name: plays
+            widget: object
+            fields:
+              - label: 表头
+                name: head
+                widget: list
+                field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
+              - label: 表格行
+                name: rows
+                widget: list
+                field:
+                  label: 行
+                  name: row
+                  widget: list
+                  field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: 计费/判定表
+            name: models
+            widget: object
+            fields:
+              - label: 表头
+                name: head
+                widget: list
+                field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: string }, { label: English, name: en, widget: string }] }
+              - label: 表格行
+                name: rows
+                widget: list
+                field:
+                  label: 行
+                  name: row
+                  widget: list
+                  field: { label: 单元格, name: cell, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: 风险提示
+            name: risks
+            widget: list
+            field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: FAQ
+            name: faq
+            widget: list
+            summary: '{{fields.q.zh}}'
+            collapsed: true
+            fields:
+              - label: 问题
+                name: q
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: 回答
+                name: a
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: text }
+                  - { label: English, name: en, widget: text }
+
+      # ---------- 专题: 魔法工具 ----------
+  - name: magic
+    label: 🪄 魔法工具
+    files:
+      - name: magic
+        label: 🪄 魔法工具
+        file: data/magic.json
+        fields:
+          - label: 免责声明
+            name: note
+            widget: object
+            fields:
+              - { label: 中文, name: zh, widget: text }
+              - { label: English, name: en, widget: text }
+          - label: 头部
+            name: hero
+            widget: object
+            fields:
+              - label: 中文
+                name: zh
+                widget: object
+                fields:
+                  - { label: 标题, name: title, widget: string }
+                  - { label: 描述, name: desc, widget: text }
+              - label: English
+                name: en
+                widget: object
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: desc, widget: text }
+          - label: 工具分类
+            name: categories
+            widget: list
+            summary: '{{fields.name.zh}}'
+            collapsed: true
+            fields:
+              - { label: Icon, name: icon, widget: string }
+              - label: 分类名
+                name: name
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: 说明
+                name: desc
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: text }
+                  - { label: English, name: en, widget: text }
+              - label: 工具列表
+                name: tools
+                widget: list
+                summary: '{{fields.name}}'
+                collapsed: true
+                fields:
+                  - { label: 工具名, name: name, widget: string }
+                  - label: 类型
+                    name: type
+                    widget: object
+                    fields:
+                      - { label: 中文, name: zh, widget: string }
+                      - { label: English, name: en, widget: string }
+                  - label: 收费
+                    name: cost
+                    widget: object
+                    fields:
+                      - { label: 中文, name: zh, widget: string }
+                      - { label: English, name: en, widget: string }
+                  - label: 说明
+                    name: desc
+                    widget: object
+                    fields:
+                      - { label: 中文, name: zh, widget: text }
+                      - { label: English, name: en, widget: text }
+          - label: 使用原则
+            name: principles
+            widget: list
+            field: { label: 条目, name: item, widget: object, fields: [{ label: 中文, name: zh, widget: text }, { label: English, name: en, widget: text }] }
+          - label: FAQ
+            name: faq
+            widget: list
+            summary: '{{fields.q.zh}}'
+            collapsed: true
+            fields:
+              - label: 问题
+                name: q
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: string }
+                  - { label: English, name: en, widget: string }
+              - label: 回答
+                name: a
+                widget: object
+                fields:
+                  - { label: 中文, name: zh, widget: text }
+                  - { label: English, name: en, widget: text }
