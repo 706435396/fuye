@@ -903,7 +903,6 @@ function buildPost(post, lang) {
   const body = `
 <div class="container article-layout">
   <article class="article-main">
-    <div class="article-ad-top">${adSmartLink(lang, prefix)}${adPopunder(lang, prefix)}</div>
     <nav class="breadcrumb">
       <a href="${link('/', lang, prefix)}">${t('home', lang)}</a> <span>/</span>
       <a href="${link(`/category/${cat.slug}.html`, lang, prefix)}">${lang === 'en' ? cat.nameEn : cat.name}</a> <span>/</span>
@@ -938,6 +937,7 @@ function buildPost(post, lang) {
       <a href="${link('/category/scam-alerts.html', lang, prefix)}">${lang === 'en' ? 'Read more' : '了解更多'} →</a>
     </div>
     <div class="article-side-ad">${adNative()}</div>
+    <div class="article-side-imgads">${adSmartLink(lang, prefix)}${adPopunder(lang, prefix)}</div>
   </aside>
 </div>
 ${relatedHtml}`;

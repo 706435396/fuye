@@ -24,18 +24,18 @@ html[data-theme="dark"] .ad-smart-slot .smart-card { background: rgba(255,255,25
 }
 
 /* 文章页顶部图片广告位：面包屑之前，两张图片位并排紧凑 */
-/* 文章页顶部图片广告位：面包屑之前，两张图左右双栏并排（高度减半） */
-.article-ad-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
-.article-ad-top .ad-slot { margin: 0; }
-@media (max-width: 640px) {
-  .article-ad-top { grid-template-columns: 1fr; }
-}
+/* 文章页顶部广告位已移入侧栏（article-side-imgads），见下方侧栏样式 */
 /* 文章正文末尾横幅 */
 .article-ad-inline { margin: 24px auto; }
 /* 文章侧栏原生旗帜：280px 窄栏适配 */
 .article-side-ad { width: 100%; }
 .article-side-ad .ad-native-slot { padding: 8px; margin: 0; }
 .article-side-ad .ad-native-slot img, .article-side-ad .ad-native-slot iframe { max-width: 100% !important; height: auto !important; }
+/* 侧栏两张图片广告位：上下堆叠，280px 窄栏自适应 */
+.article-side-imgads { width: 100%; }
+.article-side-imgads .ad-slot { margin: 0 0 12px; padding: 10px; }
+.article-side-imgads .ad-slot:last-child { margin-bottom: 0; }
+.article-side-imgads .ad-img-link img { border-radius: 6px; }
 
 /* 图片广告位：整张图可点击，弹窗按钮同款 */
 .ad-img-slot { padding: 16px; border-top: 1px solid var(--border); }
