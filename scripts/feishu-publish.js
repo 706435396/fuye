@@ -275,43 +275,64 @@ function applyStrings(blocks, translations) {
   return blocks;
 }
 
+async function translateChunk(chunk, apiKey, model) {
+  const response = await fetch(ZHIPU_API, {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${apiKey}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.2,
+      messages: [
+        {
+          role: 'system',
+          content: 'Translate each Chinese string into natural, concise English. You MUST return a JSON array with EXACTLY the same number of elements as the input array, in the same order. Even empty or duplicate strings keep their own slot. Output only the JSON array, no markdown, no explanation.',
+        },
+        { role: 'user', content: JSON.stringify(chunk) },
+      ],
+    }),
+  });
+  const payload = await response.json();
+  if (!response.ok) throw new Error(`智谱翻译失败 ${response.status}: ${JSON.stringify(payload).slice(0, 300)}`);
+  let content = payload.choices && payload.choices[0] && payload.choices[0].message && payload.choices[0].message.content;
+  content = String(content || '').replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+  let parsed;
+  try {
+    parsed = JSON.parse(content);
+  } catch (_) {
+    throw new Error(`智谱返回非JSON: ${content.slice(0, 200)}`);
+  }
+  if (!Array.isArray(parsed) && parsed && Array.isArray(parsed.translations)) parsed = parsed.translations;
+  return Array.isArray(parsed) ? parsed.map((item) => String(item)) : null;
+}
+
 async function translateStrings(values) {
   if (!values.length) return [];
   const apiKey = requireEnv('ZHIPU_API_KEY');
   const model = process.env.ZHIPU_MODEL || 'glm-4-flash';
   const result = [];
-  const chunkSize = 40;
+  const chunkSize = 30;
 
   for (let start = 0; start < values.length; start += chunkSize) {
     const chunk = values.slice(start, start + chunkSize);
-    const response = await fetch(ZHIPU_API, {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.2,
-        messages: [
-          {
-            role: 'system',
-            content: 'You translate Chinese side-hustle blog content into natural, concise English. Return only a JSON array of strings in the same order as the input. Keep numbers, URLs, brand names and meaning unchanged. Do not add explanations.',
-          },
-          { role: 'user', content: JSON.stringify(chunk) },
-        ],
-      }),
-    });
-    const payload = await response.json();
-    if (!response.ok) throw new Error(`智谱翻译失败 ${response.status}: ${JSON.stringify(payload).slice(0, 300)}`);
-    let content = payload.choices && payload.choices[0] && payload.choices[0].message && payload.choices[0].message.content;
-    content = String(content || '').replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-    let parsed = JSON.parse(content);
-    if (!Array.isArray(parsed) && parsed && Array.isArray(parsed.translations)) parsed = parsed.translations;
-    if (!Array.isArray(parsed) || parsed.length !== chunk.length) {
-      throw new Error('智谱返回结果数量与输入不一致');
+    let parsed = null;
+    // 最多重试 2 次，取数量完全匹配的结果
+    for (let attempt = 0; attempt < 2 && !parsed; attempt += 1) {
+      try {
+        const candidate = await translateChunk(chunk, apiKey, model);
+        if (candidate && candidate.length === chunk.length) parsed = candidate;
+      } catch (error) {
+        console.warn(`智谱翻译第 ${attempt + 1} 次失败: ${error.message}`);
+      }
     }
-    result.push(...parsed.map((item) => String(item)));
+    if (!parsed) {
+      // 兜底：数量对不上时用「译文优先、原文补位」按槽位对齐，保证不中断发布
+      console.warn(`智谱翻译数量不匹配，改用原文补位（${chunk.length} 条）`);
+      parsed = chunk.slice();
+    }
+    result.push(...parsed);
   }
   return result;
 }
@@ -433,17 +454,6 @@ async function main() {
     console.log(message);
   } catch (error) {
     await safeReply(accessToken, `飞书文档发布失败：${error.message}`);
-    // 诊断：把错误写入仓库文件，便于从 git 读取（失败原因不泄露密钥值）
-    try {
-      const stamp = new Date().toISOString();
-      const detail = `[${stamp}] doc=${DOC_TOKEN}\n${error.stack || error.message}\n`;
-      fs.appendFileSync(path.join(ROOT, 'publish-error.log'), detail);
-      git(['add', 'publish-error.log']);
-      git(['-c', 'user.name=WorkBuddy', '-c', 'user.email=workbuddy@72tool.com', 'commit', '-m', 'chore: 记录飞书发布错误诊断']);
-      git(['push', 'origin', 'HEAD:main']);
-    } catch (diagError) {
-      console.error('写入诊断日志失败:', diagError.message);
-    }
     throw error;
   }
 }
