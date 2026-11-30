@@ -1094,27 +1094,22 @@ function crumb(lang, prefix, items) {
 // 靠谱赚钱总览 /platforms.html
 function buildPlatformsIndex(lang) {
   const prefix = lang === 'en' ? '../' : '';
-  const catHtml = platforms.categories.map(c => {
-    const count = c.platforms.length;
-    return `<a href="${link(`/platform/${c.id}.html`, lang, prefix)}" class="nav-cat-card" style="--cat-color:${c.color}">
-      <div class="nc-icon">${c.icon}</div>
-      <h3>${esc(lang === 'en' ? c.nameEn : c.name)}</h3>
-      <p>${esc(lang === 'en' ? c.descEn : c.desc)}</p>
-      <span class="nc-count">${count} ${lang === 'en' ? 'platforms' : '个平台'} →</span>
-    </a>`;
-  }).join('');
+  const L = (zh, en) => lang === 'en' ? en : zh;
+  // 分类改成首页同款紧凑标签条（截图2样式），主体只放帖子
+  const catChips = portalMiniCats(lang, prefix, { zh: '按平台类型', en: 'By platform type' }, platforms.categories.map(c => ({
+    text: L(c.name, c.nameEn), icon: c.icon, color: c.color,
+    href: link(`/platform/${c.id}.html`, lang, prefix)
+  })));
+  // 板块有归属文章则显示板块帖子；否则回退显示全站最新文章，页面不留空
+  const sectionPosts = postsForSection('platforms');
+  const postList = sectionPosts.length
+    ? sectionPostsBlock('platforms', lang, prefix)
+    : `<div class="portal-group-title section-posts-title">📰 ${L('最新文章', 'Latest articles')}<a class="pgt-more" href="${link('/all.html', lang, prefix)}">${L('全部', 'All')} →</a></div>
+  ${portalRowsHtml(sortedPosts().slice(0, 12), lang, prefix, { firstTop: true })}`;
   const main = `<div class="portal-content">
-  <div class="page-hero page-hero-sm">
-    <div class="page-icon">🧭</div>
-    <h1>${lang === 'en' ? 'Legit Earnings · Side Hustle Platform Directory' : '靠谱赚钱 · 正规副业平台目录'}</h1>
-    <p>${lang === 'en' ? 'Each platform is listed with its type, minimum withdrawal, currency, settlement method, pros and real downsides. Most are pocket-money channels — set realistic expectations.' : '每个平台都写清类型、最低提现、结算币种与方式、优点与真实坑点。多数属于零花钱渠道，请建立合理预期。'}</p>
-  </div>
-  <div class="notice-box notice-warn">
-    <strong>${lang === 'en' ? 'Read this first' : '先看这里'}</strong>
-    <p>${lang === 'en' ? 'We do not promise guaranteed income. Any platform asking for an upfront deposit, membership fee or "unlock" payment before withdrawal is a red flag.' : '本站不承诺收益。凡是要求先交押金、会员费、解冻费才能提现的，一律高度警惕。'}</p>
-  </div>
-  <div class="nav-cat-grid">${catHtml}</div>
-  ${sectionPostsBlock('platforms', lang, prefix)}
+  <h1 class="section-page-title">${L('靠谱赚钱', 'Legit Earnings')}</h1>
+  ${catChips}
+  ${postList}
 </div>`;
   const body = portalShell({
     banner: `🧭 ${lang === 'en' ? 'Legit Earnings' : '靠谱赚钱'}`, tabs: siteTabs(lang, prefix, 'platforms'), main, lang, prefix
