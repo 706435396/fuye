@@ -138,16 +138,25 @@ function imageExt(contentType) {
 }
 
 async function downloadImage(accessToken, fileToken, slug, index) {
-  const response = await fetch(`${FEISHU_API}/drive/v1/medias/${encodeURIComponent(fileToken)}/download`, {
-    headers: { authorization: `Bearer ${accessToken}` },
-  });
-  if (!response.ok) throw new Error(`下载图片失败 ${response.status}: ${fileToken}`);
-  const ext = imageExt(response.headers.get('content-type'));
-  const relative = `assets/images/feishu/${slug}/${String(index).padStart(2, '0')}.${ext}`;
-  const absolute = path.join(ROOT, relative);
-  fs.mkdirSync(path.dirname(absolute), { recursive: true });
-  fs.writeFileSync(absolute, Buffer.from(await response.arrayBuffer()));
-  return relative;
+  try {
+    const response = await fetch(`${FEISHU_API}/drive/v1/medias/${encodeURIComponent(fileToken)}/download`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+    });
+    if (!response.ok) {
+      // 常见原因：应用未开通 docs:document.media:download 权限（HTTP 400/403）
+      console.warn(`跳过图片 ${fileToken}: 下载失败 HTTP ${response.status}（请确认应用已开通「下载云文档中的图片和附件」权限 docs:document.media:download）`);
+      return null;
+    }
+    const ext = imageExt(response.headers.get('content-type'));
+    const relative = `assets/images/feishu/${slug}/${String(index).padStart(2, '0')}.${ext}`;
+    const absolute = path.join(ROOT, relative);
+    fs.mkdirSync(path.dirname(absolute), { recursive: true });
+    fs.writeFileSync(absolute, Buffer.from(await response.arrayBuffer()));
+    return relative;
+  } catch (error) {
+    console.warn(`跳过图片 ${fileToken}: ${error.message}`);
+    return null;
+  }
 }
 
 async function buildChineseBlocks(topBlocks, byId, accessToken, slug) {
@@ -200,6 +209,10 @@ async function buildChineseBlocks(topBlocks, byId, accessToken, slug) {
       if (token) {
         imageIndex += 1;
         const src = await downloadImage(accessToken, token, slug, imageIndex);
+        if (!src) {
+          result.push({ type: 'tip', title: '图片', text: '（原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发）' });
+          continue;
+        }
         const caption = typeof image.caption === 'string'
           ? image.caption
           : elementsText(image.caption);
