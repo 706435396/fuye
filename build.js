@@ -1707,17 +1707,22 @@ function copyStatic() {
       }
     }
   }
-  // 拷贝 images（二进制，直接复制）
+  // 拷贝 images（二进制，递归复制，含 feishu/ 等子目录）
   const imgDir = path.join(ASSETS, 'images');
   if (fs.existsSync(imgDir)) {
-    const outImgDir = path.join(OUT, 'assets/images');
-    ensureDir(outImgDir);
-    for (const f of fs.readdirSync(imgDir)) {
-      const src = path.join(imgDir, f);
-      if (fs.statSync(src).isFile() && /\.(png|jpe?g|webp|gif|svg)$/i.test(f)) {
-        fs.copyFileSync(src, path.join(outImgDir, f));
+    const copyImagesRec = (srcDir, outDir) => {
+      ensureDir(outDir);
+      for (const f of fs.readdirSync(srcDir)) {
+        const src = path.join(srcDir, f);
+        const dst = path.join(outDir, f);
+        if (fs.statSync(src).isDirectory()) {
+          copyImagesRec(src, dst);
+        } else if (/\.(png|jpe?g|webp|gif|svg)$/i.test(f)) {
+          fs.copyFileSync(src, dst);
+        }
       }
-    }
+    };
+    copyImagesRec(imgDir, path.join(OUT, 'assets/images'));
   }
   // OG 默认图（SVG）
   writeFile('assets/og-default.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><text x="600" y="300" font-size="120" text-anchor="middle">💰</text><text x="600" y="420" font-size="56" fill="#fff" font-family="sans-serif" font-weight="bold" text-anchor="middle">${esc(S.name)} · ${esc(S.nameEn)}</text><text x="600" y="480" font-size="28" fill="#e0e7ff" font-family="sans-serif" text-anchor="middle">${esc(S.tagline)}</text></svg>`);
