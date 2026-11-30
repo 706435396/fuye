@@ -743,6 +743,9 @@ html[data-theme="dark"] .header-search button { background: #4b5568; }
 .portal-content .filter-bar { margin: 16px 0; }
 .portal-content .static-page { max-width: none; }
 .portal-content .not-found { text-align: center; padding: 40px 10px; }
+/* 专题页精简标题：只放文章列表时的板块标题 */
+.section-page-title { font-size: 1.55rem; font-weight: 700; line-height: 1.3; margin: 2px 0 18px; padding-left: 12px; border-left: 4px solid var(--accent, #6366f1); }
+.section-posts-empty { padding: 26px 16px; text-align: center; color: #888; font-size: .95rem; border: 1px dashed #d7dbe3; border-radius: 10px; margin-top: 10px; }
 
 /* 门户内容页主区（分类/平台/专栏/投稿/静态页套C模板） */
 .portal-content { padding: 20px 22px 28px; }

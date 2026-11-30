@@ -587,8 +587,11 @@ function postsForSection(key) {
 function sectionPostsBlock(key, lang, prefix, limit) {
   const L = (zh, en) => lang === 'en' ? en : zh;
   const list = postsForSection(key).slice(0, limit || 8);
-  if (!list.length) return '';
   const name = SECTION_NAMES[key] || { zh: '相关文章', en: 'Related articles' };
+  if (!list.length) {
+    return `<div class="section-posts-title">📰 ${L(name.zh, name.en)} · ${L('文章', 'Articles')}</div>
+  <div class="section-posts-empty">${L('该板块暂无文章，欢迎投稿。', 'No articles in this section yet. Stay tuned.')}</div>`;
+  }
   return `<div class="portal-group-title section-posts-title">📰 ${L(name.zh, name.en)} · ${L('文章', 'Articles')}<a class="pgt-more" href="${link('/all.html', lang, prefix)}">${L('全部', 'All')} →</a></div>
   ${portalRowsHtml(list, lang, prefix)}`;
 }
@@ -1146,23 +1149,7 @@ function buildUsdt(lang) {
     </div>`).join('');
 
   const main = `<div class="portal-content usdt-page">
-  <div class="page-hero page-hero-sm">
-    <div class="page-icon">₮</div>
-    <h1>${esc(L(usdt.hero.zh.title, usdt.hero.en.title))}</h1>
-    <p>${esc(L(usdt.hero.zh.desc, usdt.hero.en.desc))}</p>
-  </div>
-  <div class="notice-box notice-warn">
-    <strong>${L('先看风险提示', 'Read the risk warning first')}</strong>
-    <p>${esc(L(usdt.note.zh, usdt.note.en))}</p>
-  </div>
-  <h2 class="usdt-h2">${L('搬砖基本流程', 'How arbitrage works')}</h2>
-  <div class="usdt-steps">${stepsHtml}</div>
-  <h2 class="usdt-h2">${L('常见玩法与风险', 'Common approaches and their risks')}</h2>
-  <div class="table-wrap"><table><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>
-  <h2 class="usdt-h2">${L('主要风险清单', 'Key risks')}</h2>
-  <ul class="usdt-risks">${risksHtml}</ul>
-  <h2 class="usdt-h2">${L('常见问题', 'FAQ')}</h2>
-  <div class="usdt-faqs">${faqHtml}</div>
+  <h1 class="section-page-title">${L('泰达币搬砖', 'USDT Arbitrage')}</h1>
   ${sectionPostsBlock('usdt', lang, prefix)}
 </div>`;
 
@@ -1202,20 +1189,7 @@ function buildMagic(lang) {
     </div>`).join('');
 
   const main = `<div class="portal-content magic-page">
-  <div class="page-hero page-hero-sm">
-    <div class="page-icon">🪄</div>
-    <h1>${esc(L(magic.hero.zh.title, magic.hero.en.title))}</h1>
-    <p>${esc(L(magic.hero.zh.desc, magic.hero.en.desc))}</p>
-  </div>
-  <div class="notice-box notice-warn">
-    <strong>${L('先看使用提醒', 'Read this first')}</strong>
-    <p>${esc(L(magic.note.zh, magic.note.en))}</p>
-  </div>
-  ${catsHtml}
-  <h2 class="usdt-h2">${L('选用原则', 'How to choose')}</h2>
-  <ul class="usdt-risks">${principlesHtml}</ul>
-  <h2 class="usdt-h2">${L('常见问题', 'FAQ')}</h2>
-  <div class="usdt-faqs">${faqHtml}</div>
+  <h1 class="section-page-title">${L('魔法工具', 'Magic Tools')}</h1>
   ${sectionPostsBlock('magic', lang, prefix)}
 </div>`;
 
@@ -1253,25 +1227,7 @@ function buildAdsterra(lang) {
     </div>`).join('');
 
   const main = `<div class="portal-content adsterra-page">
-  <div class="page-hero page-hero-sm">
-    <div class="page-icon">📣</div>
-    <h1>${esc(L(adsterra.hero.zh.title, adsterra.hero.en.title))}</h1>
-    <p>${esc(L(adsterra.hero.zh.desc, adsterra.hero.en.desc))}</p>
-  </div>
-  <div class="notice-box notice-warn">
-    <strong>${L('先看风险提示', 'Read the risk warning first')}</strong>
-    <p>${esc(L(adsterra.note.zh, adsterra.note.en))}</p>
-  </div>
-  <h2 class="adsterra-h2">${L('变现基本流程', 'How monetization works')}</h2>
-  <div class="adsterra-steps">${stepsHtml}</div>
-  <h2 class="adsterra-h2">${L('常见广告格式', 'Common ad formats')}</h2>
-  ${tableHtml(adsterra.plays)}
-  <h2 class="adsterra-h2">${L('计费方式', 'Pricing models')}</h2>
-  ${tableHtml(adsterra.models)}
-  <h2 class="adsterra-h2">${L('主要风险与注意点', 'Key risks and cautions')}</h2>
-  <ul class="adsterra-risks">${risksHtml}</ul>
-  <h2 class="adsterra-h2">${L('常见问题', 'FAQ')}</h2>
-  <div class="adsterra-faqs">${faqHtml}</div>
+  <h1 class="section-page-title">${L('Adsterra变现', 'Adsterra Monetization')}</h1>
   ${sectionPostsBlock('adsterra', lang, prefix)}
 </div>`;
 
@@ -1309,25 +1265,7 @@ function buildNetdisk(lang) {
     </div>`).join('');
 
   const main = `<div class="portal-content netdisk-page">
-  <div class="page-hero page-hero-sm">
-    <div class="page-icon">☁️</div>
-    <h1>${esc(L(netdisk.hero.zh.title, netdisk.hero.en.title))}</h1>
-    <p>${esc(L(netdisk.hero.zh.desc, netdisk.hero.en.desc))}</p>
-  </div>
-  <div class="notice-box notice-warn">
-    <strong>${L('先看风险提示', 'Read the risk warning first')}</strong>
-    <p>${esc(L(netdisk.note.zh, netdisk.note.en))}</p>
-  </div>
-  <h2 class="netdisk-h2">${L('拉新基本流程', 'How referral works')}</h2>
-  <div class="netdisk-steps">${stepsHtml}</div>
-  <h2 class="netdisk-h2">${L('常见收益类型', 'Common earning types')}</h2>
-  ${tableHtml(netdisk.plays)}
-  <h2 class="netdisk-h2">${L('有效单判定', 'What counts as a valid conversion')}</h2>
-  ${tableHtml(netdisk.models)}
-  <h2 class="netdisk-h2">${L('主要风险与红线', 'Key risks and red lines')}</h2>
-  <ul class="netdisk-risks">${risksHtml}</ul>
-  <h2 class="netdisk-h2">${L('常见问题', 'FAQ')}</h2>
-  <div class="netdisk-faqs">${faqHtml}</div>
+  <h1 class="section-page-title">${L('网盘拉新', 'Cloud Drive Referral')}</h1>
   ${sectionPostsBlock('netdisk', lang, prefix)}
 </div>`;
 
