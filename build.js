@@ -556,6 +556,43 @@ function siteTabs(lang, prefix, current, firstHref, homePanels) {
   }).join('')}</nav>`;
 }
 
+// ---------- 板块文章归属（按主题分配） ----------
+// 显式 sections 优先；未标注时按分类推断默认板块，老文章也能进对应板块
+const SECTION_NAMES = {
+  platforms: { zh: '靠谱赚钱', en: 'Legit Earnings' },
+  usdt: { zh: '泰达币搬砖', en: 'USDT Arbitrage' },
+  magic: { zh: '魔法工具', en: 'Magic Tools' },
+  adsterra: { zh: 'Adsterra变现', en: 'Adsterra' },
+  netdisk: { zh: '网盘拉新', en: 'Cloud Drive Referral' },
+  submit: { zh: '投稿平台', en: 'Submit' }
+};
+const CATEGORY_TO_SECTIONS = {
+  'side-hustles': ['platforms'],
+  'affiliate-marketing': ['adsterra'],
+  freelancing: ['platforms'],
+  'content-monetization': ['platforms'],
+  ecommerce: ['platforms'],
+  'passive-income': ['platforms'],
+  'tool-reviews': ['magic'],
+  'scam-alerts': ['platforms']
+};
+function postSections(p) {
+  if (Array.isArray(p.sections)) return p.sections;
+  return CATEGORY_TO_SECTIONS[p.category] || [];
+}
+function postsForSection(key) {
+  return sortedPosts().filter(p => postSections(p).includes(key));
+}
+// 板块内文章列表：首页面板与专题页共用
+function sectionPostsBlock(key, lang, prefix, limit) {
+  const L = (zh, en) => lang === 'en' ? en : zh;
+  const list = postsForSection(key).slice(0, limit || 8);
+  if (!list.length) return '';
+  const name = SECTION_NAMES[key] || { zh: '相关文章', en: 'Related articles' };
+  return `<div class="portal-group-title section-posts-title">📰 ${L(name.zh, name.en)} · ${L('文章', 'Articles')}<a class="pgt-more" href="${link('/all.html', lang, prefix)}">${L('全部', 'All')} →</a></div>
+  ${portalRowsHtml(list, lang, prefix)}`;
+}
+
 // 紧凑文章行列表（缩略图 + 标签 + 标题 + 摘要 + 元信息）
 function portalRowsHtml(list, lang, prefix, opts) {
   opts = opts || {};
@@ -594,7 +631,7 @@ function portalPlatformRows(lang, prefix) {
       </article>`);
     });
   });
-  return rows.join('');
+  return rows.join('') + sectionPostsBlock('platforms', lang, prefix);
 }
 
 // 副业博客板块：按专栏分组的紧凑文章行
@@ -646,7 +683,8 @@ function portalSubmitRows(lang, prefix) {
     </div>
     <div class="portal-group-title">${L('投稿流程', 'How it works')}</div>
     ${rows}
-    <div class="portal-submit-mail">${L('邮箱', 'Email')}: <a href="mailto:${esc(mail)}">${esc(mail)}</a></div>`;
+    <div class="portal-submit-mail">${L('邮箱', 'Email')}: <a href="mailto:${esc(mail)}">${esc(mail)}</a></div>
+    ${sectionPostsBlock('submit', lang, prefix)}`;
 }
 
 // 泰达币搬砖板块：要点紧凑行（原理/算成本/小额验证/控风险/合规）
@@ -674,7 +712,8 @@ function portalUsdtRows(lang, prefix) {
     <div class="notice-box notice-warn" style="margin-top:14px">
       <strong>${L('风险提示', 'Risk warning')}</strong>
       <p>${esc(L(usdt.note.zh, usdt.note.en))}</p>
-    </div>`;
+    </div>
+    ${sectionPostsBlock('usdt', lang, prefix)}`;
 }
 
 // 魔法工具板块：工具分类紧凑行（每个分类展示代表工具 + 用途）
@@ -704,7 +743,8 @@ function portalMagicRows(lang, prefix) {
     <div class="notice-box notice-warn" style="margin-top:14px">
       <strong>${L('使用提醒', 'A note')}</strong>
       <p>${esc(L(magic.note.zh, magic.note.en))}</p>
-    </div>`;
+    </div>
+    ${sectionPostsBlock('magic', lang, prefix)}`;
 }
 
 // Adsterra 变现板块：入门要点紧凑行（本质/注册/选格式/看数据/合规）
@@ -732,7 +772,8 @@ function portalAdsterraRows(lang, prefix) {
     <div class="notice-box notice-warn" style="margin-top:14px">
       <strong>${L('风险提示', 'Risk warning')}</strong>
       <p>${esc(L(adsterra.note.zh, adsterra.note.en))}</p>
-    </div>`;
+    </div>
+    ${sectionPostsBlock('adsterra', lang, prefix)}`;
 }
 
 // 网盘拉新板块：入门要点紧凑行（本质/选渠道/备资源/专属链接/看数据）
@@ -760,7 +801,8 @@ function portalNetdiskRows(lang, prefix) {
     <div class="notice-box notice-warn" style="margin-top:14px">
       <strong>${L('风险提示', 'Risk warning')}</strong>
       <p>${esc(L(netdisk.note.zh, netdisk.note.en))}</p>
-    </div>`;
+    </div>
+    ${sectionPostsBlock('netdisk', lang, prefix)}`;
 }
 
 // Tab 下方分类标签条（小分类）：一行紧凑标签，点击跳转对应分类；data-catpanel 与 Tab key 联动
@@ -1069,6 +1111,7 @@ function buildPlatformsIndex(lang) {
     <p>${lang === 'en' ? 'We do not promise guaranteed income. Any platform asking for an upfront deposit, membership fee or "unlock" payment before withdrawal is a red flag.' : '本站不承诺收益。凡是要求先交押金、会员费、解冻费才能提现的，一律高度警惕。'}</p>
   </div>
   <div class="nav-cat-grid">${catHtml}</div>
+  ${sectionPostsBlock('platforms', lang, prefix)}
 </div>`;
   const body = portalShell({
     banner: `🧭 ${lang === 'en' ? 'Legit Earnings' : '靠谱赚钱'}`, tabs: siteTabs(lang, prefix, 'platforms'), main, lang, prefix
@@ -1120,6 +1163,7 @@ function buildUsdt(lang) {
   <ul class="usdt-risks">${risksHtml}</ul>
   <h2 class="usdt-h2">${L('常见问题', 'FAQ')}</h2>
   <div class="usdt-faqs">${faqHtml}</div>
+  ${sectionPostsBlock('usdt', lang, prefix)}
 </div>`;
 
   const body = portalShell({
@@ -1172,6 +1216,7 @@ function buildMagic(lang) {
   <ul class="usdt-risks">${principlesHtml}</ul>
   <h2 class="usdt-h2">${L('常见问题', 'FAQ')}</h2>
   <div class="usdt-faqs">${faqHtml}</div>
+  ${sectionPostsBlock('magic', lang, prefix)}
 </div>`;
 
   const body = portalShell({
@@ -1227,6 +1272,7 @@ function buildAdsterra(lang) {
   <ul class="adsterra-risks">${risksHtml}</ul>
   <h2 class="adsterra-h2">${L('常见问题', 'FAQ')}</h2>
   <div class="adsterra-faqs">${faqHtml}</div>
+  ${sectionPostsBlock('adsterra', lang, prefix)}
 </div>`;
 
   const body = portalShell({
@@ -1282,6 +1328,7 @@ function buildNetdisk(lang) {
   <ul class="netdisk-risks">${risksHtml}</ul>
   <h2 class="netdisk-h2">${L('常见问题', 'FAQ')}</h2>
   <div class="netdisk-faqs">${faqHtml}</div>
+  ${sectionPostsBlock('netdisk', lang, prefix)}
 </div>`;
 
   const body = portalShell({
@@ -1485,6 +1532,7 @@ function buildSubmit(lang) {
     <a href="${mailto}" class="btn btn-primary btn-lg">✉️ ${lang === 'en' ? 'Email your submission' : '邮件提交投稿'} →</a>
     <p class="muted">${lang === 'en' ? 'Or copy this address:' : '或复制邮箱地址：'} <code>${mail}</code></p>
   </div>
+  ${sectionPostsBlock('submit', lang, prefix)}
 </div>` });
   return layout({
     lang, title: lang === 'en' ? 'Submit a Platform' : '投稿平台',

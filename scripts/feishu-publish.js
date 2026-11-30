@@ -11,6 +11,13 @@ const ZHIPU_API = 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
 const DOC_TOKEN = process.env.DOC_TOKEN || '';
 const CHAT_ID = process.env.CHAT_ID || '';
 const CATEGORY_HINT = (process.env.CATEGORY || '').trim();
+const SECTIONS_HINT = (process.env.SECTIONS || '').trim();
+
+const VALID_SECTIONS = ['platforms', 'usdt', 'magic', 'adsterra', 'netdisk', 'submit'];
+function parseSections(value) {
+  const values = String(value || '').split(/[,，]/).map(s => s.trim()).filter(s => VALID_SECTIONS.includes(s));
+  return Array.from(new Set(values));
+}
 
 function requireEnv(name) {
   const value = process.env[name] || '';
@@ -367,6 +374,7 @@ async function publish(accessToken) {
     id: nextId,
     slug,
     category: validCategory,
+    sections: parseSections(SECTIONS_HINT),
     tags: ['飞书导入'],
     tagsEn: ['Feishu import'],
     date: todayCST(),

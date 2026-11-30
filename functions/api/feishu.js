@@ -2,6 +2,22 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const MAX_SKEW_MS = 5 * 60 * 1000;
 
+const SECTION_ALIASES = {
+  platforms: 'platforms', '靠谱赚钱': 'platforms', '平台': 'platforms',
+  usdt: 'usdt', '泰达币': 'usdt', '泰达币搬砖': 'usdt',
+  magic: 'magic', '魔法工具': 'magic',
+  adsterra: 'adsterra',
+  netdisk: 'netdisk', '网盘拉新': 'netdisk',
+  submit: 'submit', '投稿平台': 'submit', '投稿': 'submit'
+};
+
+function parseSections(text) {
+  const match = String(text || '').match(/#板块[:：]\s*([^\s#]+)/);
+  if (!match) return '';
+  const values = match[1].split(/[,，]/).map(s => SECTION_ALIASES[s.trim()] || '').filter(Boolean);
+  return Array.from(new Set(values)).join(',');
+}
+
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -166,6 +182,7 @@ export async function onRequest(context) {
       chatId: (event.message && event.message.chat_id) || '',
       senderOpenId: senderId,
       category: categoryMatch ? categoryMatch[1] : '',
+      sections: parseSections(content),
       eventId: header.event_id || '',
     };
     await dispatchGitHub(env, payload);

@@ -37,6 +37,19 @@ collections:
               - { label: 'ID', name: id, widget: number, value_type: int }
               - { label: 'Slug（英文短名）', name: slug, widget: string, hint: '用于文章链接，如 best-side-hustles-2026' }
               - { label: '分类 slug', name: category, widget: string, hint: '如 side-hustles / scams' }
+              - label: 所属板块（可多选，决定文章出现在哪些板块）
+                name: sections
+                widget: select
+                multiple: true
+                required: false
+                hint: '不选则按分类自动归档；选了则只出现在所选板块。留空数组 [] 表示不进任何板块。'
+                options:
+                  - { value: platforms, label: 靠谱赚钱 }
+                  - { value: usdt, label: 泰达币搬砖 }
+                  - { value: magic, label: 魔法工具 }
+                  - { value: adsterra, label: Adsterra变现 }
+                  - { value: netdisk, label: 网盘拉新 }
+                  - { value: submit, label: 投稿平台 }
               - { label: '中文标题', name: title, widget: string }
               - { label: '英文标题', name: titleEn, widget: string }
               - { label: '中文摘要', name: excerpt, widget: text }

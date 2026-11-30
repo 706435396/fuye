@@ -35,4 +35,5 @@ jobs:
           DOC_TOKEN: ${{ github.event.client_payload.docToken }}
           CHAT_ID: ${{ github.event.client_payload.chatId }}
           CATEGORY: ${{ github.event.client_payload.category }}
+          SECTIONS: ${{ github.event.client_payload.sections }}
         run: node scripts/feishu-publish.js
