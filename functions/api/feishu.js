@@ -83,7 +83,17 @@ function extractDocTokens(value) {
 
 function messageText(content) {
   if (!content) return '';
-  if (typeof content === 'string') return content;
+  if (typeof content === 'string') {
+    // 飞书 text 消息的 content 是 JSON 字符串 '{"text":"..."}'，需先解析出纯文本，
+    // 否则 #板块/#分类 正则会匹配到尾部引号（如 netdisk"}）导致解析失败。
+    try {
+      const parsed = JSON.parse(content);
+      if (parsed && typeof parsed.text === 'string') return parsed.text;
+    } catch (_) {
+      // 非 JSON 的纯文本，原样返回
+    }
+    return content;
+  }
   if (typeof content.text === 'string') return content.text;
   return JSON.stringify(content);
 }

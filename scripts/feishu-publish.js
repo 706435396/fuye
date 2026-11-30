@@ -398,9 +398,16 @@ async function publish(accessToken) {
   if (!zhBlocks.length) throw new Error('文档中未提取到可发布内容');
 
   const firstHeading = zhBlocks.find((block) => block.type === 'h2' || block.type === 'h3');
-  // docx 标题在 page block 的 page.title（elements 数组）里，elementsText 只认 .elements，故单独提取
+  // 标题优先取文档元数据接口 /docx/v1/documents/{token} 的 title（最可靠），
+  // 其次 page block 的 page.title，最后回退首个标题。
   let docTitle = '';
-  if (page) {
+  try {
+    const docMeta = await feishuRequest(`/docx/v1/documents/${encodeURIComponent(DOC_TOKEN)}`, accessToken);
+    if (docMeta && typeof docMeta.title === 'string') docTitle = docMeta.title.trim();
+  } catch (error) {
+    console.warn('获取文档元数据标题失败:', error.message);
+  }
+  if (!docTitle && page) {
     const titleContainer = (page.page && (page.page.title || page.page.elements)) || page.title;
     docTitle = elementsText(titleContainer);
   }
