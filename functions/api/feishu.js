@@ -131,6 +131,7 @@ export async function onRequest(context) {
 
     const encryptKey = env.FEISHU_ENCRYPT_KEY || '';
     const verificationToken = env.FEISHU_VERIFICATION_TOKEN || '';
+    const eventTokenValue = eventToken(body);
 
     if (encryptKey) {
       const signature = request.headers.get('X-Lark-Signature') || '';
@@ -141,9 +142,11 @@ export async function onRequest(context) {
         return json({ ok: false, error: 'invalid signature' }, 401);
       }
       if (body && body.encrypt) body = await decryptEvent(body.encrypt, encryptKey);
-    } else if (verificationToken && eventToken(body) !== verificationToken) {
+    } else if (verificationToken && eventTokenValue && eventTokenValue !== verificationToken) {
       return json({ ok: false, error: 'invalid verification token' }, 401);
     }
+    // 飞书后台关闭 Encrypt Key / Verification Token 后，事件不带 token，
+    // 此时跳过校验；白名单 open_id 仍是唯一放行门槛。
 
     if (!body || typeof body !== 'object') {
       return json({ ok: false, error: 'invalid event body' }, 400);
