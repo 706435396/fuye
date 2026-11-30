@@ -36,17 +36,4 @@ jobs:
           CHAT_ID: ${{ github.event.client_payload.chatId }}
           CATEGORY: ${{ github.event.client_payload.category }}
           SECTIONS: ${{ github.event.client_payload.sections }}
-        run: |
-          set -o pipefail
-          node scripts/feishu-publish.js 2>&1 | tee publish.log || true
-          {
-            echo "### Feishu publish output"
-            echo '```'
-            cat publish.log
-            echo '```'
-            echo "FEISHU_APP_ID set: ${{ secrets.FEISHU_APP_ID != '' }}"
-            echo "FEISHU_APP_SECRET set: ${{ secrets.FEISHU_APP_SECRET != '' }}"
-            echo "ZHIPU_API_KEY set: ${{ secrets.ZHIPU_API_KEY != '' }}"
-          } >> "$GITHUB_STEP_SUMMARY"
-          # 若脚本失败则以非零退出，保留原失败语义
-          grep -q '飞书文档发布失败\|Error:' publish.log && exit 1 || true
+        run: node scripts/feishu-publish.js
