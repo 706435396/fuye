@@ -1,6 +1,73 @@
 {
   "posts": [
     {
+      "id": 26,
+      "slug": "feishu-bazsc9zcxnub",
+      "category": "side-hustles",
+      "sections": [],
+      "tags": [
+        "飞书导入"
+      ],
+      "tagsEn": [
+        "Feishu import"
+      ],
+      "date": "2026-11-30",
+      "readTime": 3,
+      "featured": false,
+      "emoji": "📄",
+      "title": "飞书文档 c9ZcXnUb",
+      "titleEn": "Feishu Document c9ZcXnUb",
+      "excerpt": "（原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发） （原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发） （原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发） （原图未能导出，请",
+      "excerptEn": "(Original image could not be exported, please resend after enabling the 'Download images and attachments in cloud documents' permission in the Feishu app) (Original image could not be exported, please resend after enabling the 'Download images and attachments in cloud documents' permission in the Feishu app) (Original image could not be exported, please resend after enabling the 'Download images and attachments in cloud documents' permission in the Feishu app) (Original image could not be exported, please)",
+      "sourceDocToken": "GRBkdQ9c3oHoeNxBaZsc9ZcXnUb",
+      "content": {
+        "zh": [
+          {
+            "type": "tip",
+            "title": "图片",
+            "text": "（原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发）"
+          },
+          {
+            "type": "tip",
+            "title": "图片",
+            "text": "（原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发）"
+          },
+          {
+            "type": "tip",
+            "title": "图片",
+            "text": "（原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发）"
+          },
+          {
+            "type": "tip",
+            "title": "图片",
+            "text": "（原图未能导出，请在飞书应用开通「下载云文档中的图片和附件」权限后重发）"
+          }
+        ],
+        "en": [
+          {
+            "type": "tip",
+            "title": "Image",
+            "text": "(Original image could not be exported, please resend after enabling the 'Download images and attachments in cloud documents' permission in the Feishu app)"
+          },
+          {
+            "type": "tip",
+            "title": "Image",
+            "text": "(Original image could not be exported, please resend after enabling the 'Download images and attachments in cloud documents' permission in the Feishu app)"
+          },
+          {
+            "type": "tip",
+            "title": "Image",
+            "text": "(Original image could not be exported, please resend after enabling the 'Download images and attachments in cloud documents' permission in the Feishu app)"
+          },
+          {
+            "type": "tip",
+            "title": "Image",
+            "text": "(Original image could not be exported, please resend after enabling the 'Download images and attachments in cloud documents' permission in the Feishu app)"
+          }
+        ]
+      }
+    },
+    {
       "id": 1,
       "slug": "best-side-hustles-2026",
       "category": "side-hustles",
