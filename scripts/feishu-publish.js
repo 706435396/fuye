@@ -433,6 +433,17 @@ async function main() {
     console.log(message);
   } catch (error) {
     await safeReply(accessToken, `飞书文档发布失败：${error.message}`);
+    // 诊断：把错误写入仓库文件，便于从 git 读取（失败原因不泄露密钥值）
+    try {
+      const stamp = new Date().toISOString();
+      const detail = `[${stamp}] doc=${DOC_TOKEN}\n${error.stack || error.message}\n`;
+      fs.appendFileSync(path.join(ROOT, 'publish-error.log'), detail);
+      git(['add', 'publish-error.log']);
+      git(['-c', 'user.name=WorkBuddy', '-c', 'user.email=workbuddy@72tool.com', 'commit', '-m', 'chore: 记录飞书发布错误诊断']);
+      git(['push', 'origin', 'HEAD:main']);
+    } catch (diagError) {
+      console.error('写入诊断日志失败:', diagError.message);
+    }
     throw error;
   }
 }
