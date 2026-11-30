@@ -1,6 +1,8 @@
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const MAX_SKEW_MS = 5 * 60 * 1000;
+// 站点所有者 open_id：当 CF 未配置 FEISHU_ALLOWED_OPEN_IDS 时作为默认白名单
+const DEFAULT_ALLOWED_OPEN_ID = 'ou_643bafb526b0b4e3303017fdfa54cadc';
 
 const SECTION_ALIASES = {
   platforms: 'platforms', '靠谱赚钱': 'platforms', '平台': 'platforms',
@@ -163,10 +165,8 @@ export async function onRequest(context) {
 
     const event = body.event || {};
     const senderId = (event.sender && event.sender.sender_id && event.sender.sender_id.open_id) || '';
-    const allowlist = (env.FEISHU_ALLOWED_OPEN_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
-    if (!allowlist.length) {
-      return json({ ok: false, error: 'FEISHU_ALLOWED_OPEN_IDS 未配置' }, 500);
-    }
+    const configured = (env.FEISHU_ALLOWED_OPEN_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const allowlist = configured.length ? configured : [DEFAULT_ALLOWED_OPEN_ID];
     if (!allowlist.includes(senderId)) {
       return json({ ok: true, ignored: 'sender not allowed' });
     }
