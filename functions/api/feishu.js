@@ -16,7 +16,11 @@ const SECTION_ALIASES = {
 function parseSections(text) {
   const match = String(text || '').match(/#板块[:：]\s*([^\s#]+)/);
   if (!match) return '';
-  const values = match[1].split(/[,，]/).map(s => SECTION_ALIASES[s.trim()] || '').filter(Boolean);
+  // 剥离 JSON 串尾部的引号/花括号等噪声：netdisk"} -> netdisk
+  const values = match[1].split(/[,，]/).map(s => {
+    const clean = String(s).replace(/["'}\]\\]+$/g, '').trim();
+    return SECTION_ALIASES[clean] || '';
+  }).filter(Boolean);
   return Array.from(new Set(values)).join(',');
 }
 

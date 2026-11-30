@@ -403,7 +403,9 @@ async function publish(accessToken) {
   let docTitle = '';
   try {
     const docMeta = await feishuRequest(`/docx/v1/documents/${encodeURIComponent(DOC_TOKEN)}`, accessToken);
-    if (docMeta && typeof docMeta.title === 'string') docTitle = docMeta.title.trim();
+    // 飞书返回结构：data.document.title（不是 data.title）
+    const metaTitle = docMeta && docMeta.document && docMeta.document.title;
+    if (typeof metaTitle === 'string' && metaTitle.trim()) docTitle = metaTitle.trim();
   } catch (error) {
     console.warn('获取文档元数据标题失败:', error.message);
   }
