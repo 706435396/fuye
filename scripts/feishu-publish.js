@@ -33,6 +33,13 @@ function todayCST() {
 function elementsText(container) {
   if (!container) return '';
   if (typeof container === 'string') return container;
+  if (Array.isArray(container)) {
+    return container.map((element) => {
+      if (element && element.text_run) return element.text_run.text || '';
+      if (element && element.mention) return element.mention.user_name || element.mention.name || '';
+      return '';
+    }).join('').trim();
+  }
   const elements = Array.isArray(container.elements) ? container.elements : [];
   return elements.map((element) => {
     if (element.text_run) return element.text_run.text || '';
@@ -391,7 +398,13 @@ async function publish(accessToken) {
   if (!zhBlocks.length) throw new Error('文档中未提取到可发布内容');
 
   const firstHeading = zhBlocks.find((block) => block.type === 'h2' || block.type === 'h3');
-  const title = (page && elementsText(page.page)) || (firstHeading && firstHeading.text) || `飞书文档 ${DOC_TOKEN.slice(-8)}`;
+  // docx 标题在 page block 的 page.title（elements 数组）里，elementsText 只认 .elements，故单独提取
+  let docTitle = '';
+  if (page) {
+    const titleContainer = (page.page && (page.page.title || page.page.elements)) || page.title;
+    docTitle = elementsText(titleContainer);
+  }
+  const title = docTitle || (firstHeading && firstHeading.text) || `飞书文档 ${DOC_TOKEN.slice(-8)}`;
   const excerpt = plainText(zhBlocks).slice(0, 120);
   const sourceStrings = [title, excerpt, ...collectStrings(zhBlocks)];
   const translated = await translateStrings(sourceStrings);
