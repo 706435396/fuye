@@ -35,14 +35,14 @@ function elementsText(container) {
   if (typeof container === 'string') return container;
   if (Array.isArray(container)) {
     return container.map((element) => {
-      if (element && element.text_run) return element.text_run.text || '';
+      if (element && element.text_run) return element.text_run.text || element.text_run.content || '';
       if (element && element.mention) return element.mention.user_name || element.mention.name || '';
       return '';
     }).join('').trim();
   }
   const elements = Array.isArray(container.elements) ? container.elements : [];
   return elements.map((element) => {
-    if (element.text_run) return element.text_run.text || '';
+    if (element.text_run) return element.text_run.text || element.text_run.content || '';
     if (element.mention) return element.mention.user_name || element.mention.name || '';
     if (element.equation) return element.equation.content || '';
     if (element.inline_block) return '';
@@ -402,6 +402,10 @@ async function publish(accessToken) {
       return `t${b.block_type}|p:${String(b.parent_id || '-').slice(-6)}|${preview}`;
     }).join('\n');
     await safeReply(accessToken, `【诊断】总块数=${blocks.length} 顶层=${ordered.length}\n${diag}`);
+    const firstT2 = blocks.find((b) => b.block_type === 2);
+    if (firstT2) {
+      await safeReply(accessToken, `【诊断T2结构】${JSON.stringify(firstT2).slice(0, 700)}`);
+    }
   } catch (_) {}
 
   const zhBlocks = await buildChineseBlocks(ordered, byId, accessToken, DOC_TOKEN.toLowerCase().slice(-12));
