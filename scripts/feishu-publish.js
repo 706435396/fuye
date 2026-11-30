@@ -394,6 +394,16 @@ async function publish(accessToken) {
   const byId = new Map(blocks.map((block) => [block.block_id, block]));
   const page = blocks.find((block) => block.block_type === 1);
   const ordered = topLevelBlocks(blocks);
+
+  // 诊断：把块结构摘要回执到群，便于定位正文丢失问题
+  try {
+    const diag = blocks.slice(0, 14).map((b) => {
+      const preview = (blockText(b) || '').slice(0, 40);
+      return `t${b.block_type}|p:${String(b.parent_id || '-').slice(-6)}|${preview}`;
+    }).join('\n');
+    await safeReply(accessToken, `【诊断】总块数=${blocks.length} 顶层=${ordered.length}\n${diag}`);
+  } catch (_) {}
+
   const zhBlocks = await buildChineseBlocks(ordered, byId, accessToken, DOC_TOKEN.toLowerCase().slice(-12));
   if (!zhBlocks.length) throw new Error('文档中未提取到可发布内容');
 
