@@ -364,7 +364,8 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 
   // 文章页广告已分散到正文各处（顶部图片位/正文末横幅/侧栏原生）；门户页通栏广告在右栏底部
   const adFooter = '';
-  const adTail = '';
+  // 静态广告位：替代 alliance-inject Worker 的尾部脚本注入
+  const adTail = '<script src="https://pan.72tool.com/assets/alliance.js" data-current="fuye" defer></script>';
 
   const catList = platforms.categories.slice(0, 6).map(c =>
     `<a href="${link(`/platform/${c.id}.html`, lang, prefix)}">${esc(lang === 'en' ? c.nameEn : c.name)}</a>`
@@ -398,6 +399,7 @@ function layout({ lang, title, description, keywords, canonicalHref, prefix, bod
 <link rel="stylesheet" href="${prefix}assets/css/netdisk.css?v=${NETDISK_CSS_HASH}">
 <link rel="stylesheet" href="${prefix}assets/css/ads.css?v=${ADS_CSS_HASH}">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7370751493045536" crossorigin="anonymous"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">${lang === 'en' ? 'Skip to content' : '跳转到正文'}</a>
@@ -1723,6 +1725,9 @@ function main() {
     writeFile(`category/${c.slug}.html`, buildCategory(c, 'zh'));
     writeFile(`en/category/${c.slug}.html`, buildCategory(c, 'en'));
   }
+
+  // AdSense 域名验证文件
+  writeFile('ads.txt', 'google.com, pub-7370751493045536, DIRECT, f08c47fec0942fa0\n');
 
   // SEO / 搜索
   writeFile('sitemap.xml', buildSitemap());
